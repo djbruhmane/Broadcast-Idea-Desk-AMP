@@ -1,0 +1,35 @@
+0000000000000000000000000000000000000000 e65c7da8be3bb69ab4fc17528bb838e93d788bf7 Hermes <hermes@local> 1795099741 -0500	commit (initial): baseline: Idea Desk SOUL.md + seeded ledger (full rule set from cron a3a67230a3c7, Signal house pattern)
+e65c7da8be3bb69ab4fc17528bb838e93d788bf7 0000000000000000000000000000000000000000 unknown <CowMan64@DESKTOP-JAVVM3S.(none)> 1795099772 -0500	Branch: renamed refs/heads/master to refs/heads/main
+0000000000000000000000000000000000000000 e65c7da8be3bb69ab4fc17528bb838e93d788bf7 unknown <CowMan64@DESKTOP-JAVVM3S.(none)> 1795099772 -0500	Branch: renamed refs/heads/master to refs/heads/main
+e65c7da8be3bb69ab4fc17528bb838e93d788bf7 4a342ee6c4afeb8419fe2f19fbdfdc6ea5539a0a Hermes <hermes@local> 1795101260 -0500	commit: desk 2026-11-19: home card (Gabe ladder, beverage embargo), ledger line, cron prompt
+4a342ee6c4afeb8419fe2f19fbdfdc6ea5539a0a e759794b2dfddcf9ca155d1086cb392b2487a65c Hermes <hermes@local> 1795102347 -0500	commit: desk 2026-11-19 second run: Bookie Bucks + The Cheese Is an Entity (Chill Killa back-half mine), ledger line
+e759794b2dfddcf9ca155d1086cb392b2487a65c 597e8cfca5e694fbf3bc7a1a89d580f2d8f578de Hermes <hermes@local> 1795102874 -0500	commit: portal updater cron prompt: hub curation + rebuild flow, scoped commits, receipt-defect guards
+597e8cfca5e694fbf3bc7a1a89d580f2d8f578de c723eff825c6828d271b166dfd03686faa02fcfc Hermes <hermes@local> 1795126322 -0500	commit: portal updater prompt: hub card cron retired 11-19, deleted-dir fallback, successor feed pending Drew
+c723eff825c6828d271b166dfd03686faa02fcfc 8f6c03d2a3b7af762b8b62aa0240b13708e25b9c Hermes <hermes@local> 1795225124 -0500	commit: Idea Desk 2026-11-20: Eggbot Funeral, Point Migration (manual completion of failed 429 cron)
+8f6c03d2a3b7af762b8b62aa0240b13708e25b9c 45f65816b399a69d27f91f21b229533e4cd16a5e Hermes <hermes@local> 1795296892 -0500	commit: Idea Desk 2026-11-21: Slander Man; They Call Me the Moon
+45f65816b399a69d27f91f21b229533e4cd16a5e 3c03e7cd426d7bdeece7d0875f4c24988db8966a Hermes <hermes@local> 1795308458 -0500	commit: Idea Desk 2026-11-21 second run: Big Government, I Love Spies
+3c03e7cd426d7bdeece7d0875f4c24988db8966a 81556583b60ae7a2ef786afd4fd933d6648ed2cc Hermes <hermes@local> 1795383291 -0500	commit: Idea Desk 2026-11-22: Grand Theft transcript capture + two NEW levers
+81556583b60ae7a2ef786afd4fd933d6648ed2cc 6c50a2e8d9d8f23925ab1a66d16129778e2e1bda Hermes <hermes@local> 1795383397 -0500	commit: Fix 11-22 KILL receipt: cite DSX quote as 2:22:50-2:22:59 span (was mis-cited 2:22:59)
+6c50a2e8d9d8f23925ab1a66d16129778e2e1bda f537a54372b374bb096a6942ecd3d52a251539ca Hermes <hermes@local> 1795469672 -0500	commit: Idea Desk 2026-11-23: GTA 7 prediction + sledge deflation
+f537a54372b374bb096a6942ecd3d52a251539ca 2c2d47be77b690a3b2808bfc727a7657756276d1 Hermes <hermes@local> 1795478615 -0500	commit: Consolidate portal into home desk: 7 daily cards render, dual-format parser, cron repointed
+2c2d47be77b690a3b2808bfc727a7657756276d1 e8bbfc844e1fc56d41b644326c4f18890b9226a6 Hermes <hermes@local> 1795556191 -0500	commit: Idea Desk 2026-11-24: Billion Cajillion, The Emo Baddaddy
+e8bbfc844e1fc56d41b644326c4f18890b9226a6 91bb6e8124f1f9cb44e4db0c03e6808995517be9 Hermes <hermes@local> 1795557878 -0500	commit: portal update 2026-11-24
+91bb6e8124f1f9cb44e4db0c03e6808995517be9 7424ecba4440be63a62161a002e107794ece31bc Hermes <hermes@local> 1795666288 -0500	commit: portal update 2026-11-25
+7424ecba4440be63a62161a002e107794ece31bc ec9d9c9b6f934b7843155cfd222332493c0dbc42 Hermes <hermes@local> 1795666411 -0500	commit: Idea Desk 2026-11-25: Steven Waters segue, arguing with control panel
+ec9d9c9b6f934b7843155cfd222332493c0dbc42 723b009eade2f334ff8476ad34947a34954d34d4 Hermes <hermes@local> 1795666973 -0500	commit: Fix 11-25 L2 Why: cut unsourced 'validated on wheel' tier claim
+723b009eade2f334ff8476ad34947a34954d34d4 3fe90dcc20ec54975d0c47c14fa15e2759b6c5c8 Hermes <hermes@local> 1795667269 -0500	commit: portal update 2026-11-25
+3fe90dcc20ec54975d0c47c14fa15e2759b6c5c8 432d61d3b152d89ab345bd65ca3821b9a1be789d Hermes <hermes@local> 1795729140 -0500	commit: Idea Desk 2026-11-26: vibe-coded teammate, NPC eulogy
+432d61d3b152d89ab345bd65ca3821b9a1be789d d2b4b5b3531077571df4c888557a75d21e04cc7e Hermes <hermes@local> 1795730684 -0500	commit: portal update 2026-11-26
+d2b4b5b3531077571df4c888557a75d21e04cc7e 75ee97fbcef5c1c5a7838e2432071a31fda5bc29 Hermes <hermes@local> 1795815205 -0500	commit: Idea Desk 2026-11-27: That's All You Need to Know; I'll Take the Credit
+75ee97fbcef5c1c5a7838e2432071a31fda5bc29 dd7ffea6d101033503c2bb58a142ed21a39a2c12 Hermes <hermes@local> 1795817055 -0500	commit: portal update 2026-11-27
+dd7ffea6d101033503c2bb58a142ed21a39a2c12 f7fd01cc9deac8a87c304d84e5494edc5f443d3c Hermes <hermes@local> 1795901655 -0500	commit: Idea Desk 2026-11-28: Certify Being a Legend; I'm Calling the Cops
+f7fd01cc9deac8a87c304d84e5494edc5f443d3c 1ec5599ac0954f71231b626a0421e6a1454d70b9 Hermes <hermes@local> 1795903452 -0500	commit: portal update 2026-11-28
+1ec5599ac0954f71231b626a0421e6a1454d70b9 b5d3a43da01bd29f1bdc13b79ab66af16a91d943 Hermes <hermes@local> 1795988122 -0500	commit: Idea Desk 2026-11-29: Say Something Original; The Second Mikey
+b5d3a43da01bd29f1bdc13b79ab66af16a91d943 cf436b48d8a36f46147843a7eb80694bae8fd7d8 Hermes <hermes@local> 1795989894 -0500	commit: portal update 2026-11-29
+cf436b48d8a36f46147843a7eb80694bae8fd7d8 fe2dab6e3ea1149367d0599203c73b05a9ca30b4 Idea Desk <idea-desk@local> 1796426777 -0500	commit: migrate idea desk to on-demand OpenCode workflow
+fe2dab6e3ea1149367d0599203c73b05a9ca30b4 5900ac742ba87abb50dd7ff79f605a0db902383f Idea Desk <idea-desk@local> 1796427162 -0500	commit: daily idea desk 2026-12-04 (12/01 coverage)
+5900ac742ba87abb50dd7ff79f605a0db902383f db5852079e001eb6f2a0dbb347d75b30f02132bf Idea Desk <idea-desk@local> 1796430556 -0500	commit: portal update 2026-12-04
+db5852079e001eb6f2a0dbb347d75b30f02132bf e81df9996338b4208e2553a2d016a4f8d0a0c508 Idea Desk <idea-desk@local> 1796688359 -0500	commit: clarify NO AMMUNITION no-op rule in daily runbook
+e81df9996338b4208e2553a2d016a4f8d0a0c508 e498ff944afda4f47d733e65d10cb03c2ecf32bf Idea Desk <idea-desk@local> 1796689049 -0500	commit: add CULTURE RADAR lane and Evidence field to daily desk
+e498ff944afda4f47d733e65d10cb03c2ecf32bf 9151ecf64ca96bbec2bdb425992c2ea4e632a87d Idea Desk <idea-desk@local> 1796689052 -0500	commit: daily idea desk 2026-12-07 (CULTURE RADAR: The Building Inspector)
+9151ecf64ca96bbec2bdb425992c2ea4e632a87d 865bf754600c1ed43397c959ae3ba9917745d3f3 Idea Desk <idea-desk@local> 1796689071 -0500	commit (amend): daily idea desk 2026-12-07 (CULTURE RADAR: The Building Inspector)
