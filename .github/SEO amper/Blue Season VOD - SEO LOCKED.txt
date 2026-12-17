@@ -1,0 +1,194 @@
+(SlEEp) Blue Season VOD — IHLh_qV7vN0
+Audited 2026-11-17 · VOD length 6:44:03 · Published 2026-11-16 19:25 PT
+Status: PROPOSAL ONLY — nothing applied to YouTube.
+
+============================================================
+LIVE SNAPSHOT (verified on the public page, 2026-11-17)
+============================================================
+TITLE:   Blue Season Fortress 2 (SlEEp)            (30 chars)
+LENGTH:  6:44:03 (24,243s)
+VIEWS:   173 · LIKES: 6
+DESC:    965 chars
+CHAPTERS: 4 parse — but mixed padding (0:00:00 / 05:15 / 2:21:42 / 4:53:33)
+HASHTAGS: 15 — includes #BuckshotRoulette (not played this stream)
+TAGS:    37 (per showrunner) — see diff below
+
+============================================================
+WHAT IS COSTING THIS VOD
+============================================================
+1. TITLE — the whole problem in one line.
+   "Blue Season Fortress 2 (SlEEp)" has no literal "TF2" token, no reaction,
+   no Silver Pines, and the brand sits at the end. A stranger gets a pun and
+   nothing else. The Nov 14 backlog already proved the house pattern:
+   TF2 <theme> Fortress 2 (SlEEp): <games/hook>.
+   That pattern is currently ranking #1 for "tf2 vod", #2 for
+   "tf2 horror reaction", #3 for "tf2 friday the 13th".
+
+2. HASHTAGS — one is factually wrong.
+   #BuckshotRoulette is a leftover from the 13th Friday package. Buckshot
+   was not played this stream. Replace it with the two games that were:
+   TF2 Classic/Classified and Silver Pines.
+
+3. TAGS — a regression vs the previous VOD.
+   Previous had: metroidvania, tf2 classified, cheese rolling.
+   Current has: dj4, rant show, UNDERGROUND, and no metroidvania or
+   tf2 classified. Cheese Rolling is correctly out (not played).
+   metroidvania + tf2 classified are directly relevant and should not
+   have been dropped. dj4 is inside drewdj4; rant show and UNDERGROUND
+   have no query demand.
+
+4. CHAPTERS — they parse, but the format is mixed and TF2 Classified is
+   buried inside a 2h16m "TF2 TIME" block. No exact Classified stamp was
+   available (no captions yet), so this package does not invent one.
+
+5. DESCRIPTION ORDER — links and point block currently sit above the
+   chapters. Brand order is: title line → hook → chapters → GOD BLESS +
+   links → point system → site → TL;DR → hashtags.
+
+============================================================
+TITLE — PICK ONE
+============================================================
+RECOMMENDED (house pattern, keeps the night's name + Fortress 2 trademark)
+TF2 Blue Season Fortress 2 (SlEEp): Don't Join Team RED Part 9 Act 2 + Silver Pines
+83 chars · first 60 = "TF2 Blue Season Fortress 2 (SlEEp): Don't Join Team RED Part"
+
+MAX REACH (differentiates from the Nov 13 reaction; "finishing" angle)
+TF2 FINISHING Don't Join Team RED Part 9 Act 2 (SlEEp): Classified & Silver Pines
+81 chars · first 60 = "TF2 FINISHING Don't Join Team RED Part 9 Act 2 (SlEEp): Clas"
+
+CLASSIFIED-FIRST (mod keyword up front)
+TF2 Classified Fortress 2 (SlEEp): Don't Join Team RED Part 9 Act 2 & Silver Pines
+82 chars · first 60 = "TF2 Classified Fortress 2 (SlEEp): Don't Join Team RED Part "
+
+EXACT QUERY (puts the reaction in the first 20 characters)
+TF2 Don't Join Team RED Part 9 Act 2 Reaction (SlEEp): Classified & Silver Pines
+80 chars · first 60 = "TF2 Don't Join Team RED Part 9 Act 2 Reaction (SlEEp): Class"
+
+SHORT / PUNCHY (browse + curiosity; drops Act 2 and Silver Pines)
+TF2 Blue Season Fortress 2 (SlEEp): We Finished Don't Join Team RED Part 9
+74 chars · first 60 = "TF2 Blue Season Fortress 2 (SlEEp): We Finished Don't Join T"
+
+NOTE: if you pick a different title, change line 1 of the description to match.
+
+============================================================
+DESCRIPTION (1,458 chars — paste exactly, for the RECOMMENDED title)
+============================================================
+TF2 Blue Season Fortress 2 (SlEEp): Don't Join Team RED Part 9 Act 2 + Silver Pines
+
+TF2 and TF2 Classified run the booth, then we finish what Friday started: Don't Join Team RED Part 9: DOWNFALL (Act Two), the TF2 SFM horror act that had the timeline locked in. Silver Pines closes the night with the town hall bells and the first step into the sewers. The sewers are next stream.
+
+00:00 TUNE
+00:05:15 TF2 Time (TF2 & TF2 Classified)
+02:21:42 REACTION: Don't Join Team RED Part 9 — DOWNFALL (Act Two)
+04:53:33 Silver Pines: Town Hall Bells & Sewers Start
+
+▶ NEXT STREAM: Silver Pines — The Sewers. SUB + hit the bell so you're in the room.
+
+GOD BLESS
+SUB: https://www.youtube.com/channel/UCOO1k_PDmTEQT6TGnuIFuDA?sub_confirmation=1
+TIP: https://streamelements.com/drewdj45/tip
+CHECK OUT MY TWITCH: https://www.twitch.tv/drewdj4
+
+AYO YO YO! We got a Point System set up in chat for anyone to have fun with and interact with the stream. You gain a point every minute you watch as long as you are subbed, liked, and are engaging with the stream!!!
+**Need the full list in chat?** Type !Command or !C anytime.
+
+https://djbruhmane.github.io/
+
+**TL;DR:** Watch, chat, earn points, spend 'em on chaos, show control. Have fun with it, that's what we're here for. 🎉
+
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #TF2 #TF2Classic #SilverPines
+
+============================================================
+CHAPTERS (4 · ascending · all >10s · zero-padded)
+============================================================
+00:00 TUNE
+00:05:15 TF2 Time (TF2 & TF2 Classified)
+02:21:42 REACTION: Don't Join Team RED Part 9 — DOWNFALL (Act Two)
+04:53:33 Silver Pines: Town Hall Bells & Sewers Start
+
+OPTIONAL 5-CHAPTER UPGRADE — only if you give me the exact Classified stamp:
+00:00 TUNE
+00:05:15 TF2 Time
+HH:MM:SS TF2 Classified (Custom Weapons)
+02:21:42 REACTION: Don't Join Team RED Part 9 — DOWNFALL (Act Two)
+04:53:33 Silver Pines: Town Hall Bells & Sewers Start
+Do not guess this stamp. A wrong chapter boundary is worse than a merged one.
+
+============================================================
+TAGS (36 / 440 chars — paste tight, NO spaces after commas)
+============================================================
+drewdj4,sleep night show,tf2,team fortress 2,tf2 classified,tf2 classic,tf2 horror,don't join team red,tf2 funny moments,silver pines,metroidvania,survival horror,indie horror,horror games,scary games,funny gaming,funny moments,comedy,troll show,variety streamer,livestream,late night gaming,song requests,music requests,video requests,old head internet,internet culture,memes,dank memes,slavic gamer,sfm,tf2 vod,God,Loves,OG,tf2 sfm horror
+
+Studio estimate: ~490/500 (based on your own observed 548/500 for the 492-char bank).
+If Studio reads over 500: remove God,Loves,OG first (frees 12 chars).
+
+KEEP (32):
+drewdj4, sleep night show, tf2, team fortress 2, don't join team red, tf2 horror,
+tf2 funny moments, silver pines, survival horror, indie horror, horror games, scary games,
+funny gaming, funny moments, comedy, troll show, variety streamer, livestream,
+late night gaming, song requests, music requests, video requests, old head internet,
+internet culture, memes, dank memes, slavic gamer, sfm, God, Loves, OG, tf2 classic
+
+REMOVE (5):
+dj4 ................ redundant substring of drewdj4, no independent demand
+rant show .......... no search volume, generic
+talk show .......... redundant with the show format, no query intent
+late night talk show  long, low-intent format label; variety streamer + late night gaming cover it
+UNDERGROUND ........ generic all-caps carryover from the 13th Friday package, no query intent
+
+ADD (4):
+tf2 classified ..... current name of the mod; missing from the live box (wiki confirms TF2 Classic was renamed TF2 Classified)
+metroidvania ....... restored; Silver Pines is a metroidvania and this was in the previous VOD's tags
+tf2 vod ............ real query; your 13th Friday VOD is currently #1 for it
+tf2 sfm horror ..... exact autocomplete cluster for the Don't Join Team RED reaction
+
+NOTE: Four Horsemen stalker/cgm/oni/yomi are out — no query demand for this VOD and the Studio budget is the binding constraint. If the lock is non-negotiable, put stalker back and drop tf2 vod.
+
+============================================================
+HASHTAGS (15/15 — core 12 + 3 game seats)
+============================================================
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #TF2 #TF2Classic #SilverPines
+
+CHANGED FROM LIVE:
+OUT: #TF2Horror (covered by the title/description), #BuckshotRoulette (not played)
+IN:  #TF2Classic, #SilverPines
+First 3 remain locked in order. 15 is the hard cap.
+
+============================================================
+KEYWORD TARGETS (from live YouTube autocomplete, 2026-11-17)
+============================================================
+TF2 CLASSIFIED
+  tf2 classified · tf2 classified custom weapons · tf2 classified weapons
+  tf2 classified gameplay · tf2 classified update · tf2 classified mvm
+  team fortress 2 classified
+  Use "custom weapons" only if the VOD actually shows them.
+
+DON'T JOIN TEAM RED
+  don't join team red part 9 act 2
+  don't join team red part 9 downfall reaction
+  don't join team red reaction · don't join team red ending
+  Title/hook already hit the first two. Do not chase "final trailer reaction"
+  (that query is about the trailer, not a full watch-along).
+
+SILVER PINES
+  silver pines · silver pines gameplay · silver pines walkthrough · silver pines endings
+  silver pines town hall (boss, lock box, clock, code, boss fight, bell)
+  silver pines sewers (walkthrough, puzzle, guide, flow control)
+  NEXT STREAM: put "Silver Pines Sewers" early in the title and use
+  "walkthrough" or "puzzle" if the segment delivers it. This is the biggest
+  next-stream opportunity in the cluster.
+
+TF2 / VOD
+  tf2 vod · tf2 horror · tf2 horror reaction · tf2 sfm horror
+  tf2 sfm horror reaction · tf2 funny moments
+  You already rank #1 for "tf2 vod" on the 13th Friday VOD. Defend it with
+  the tf2 vod tag and keep "TF2" as the first token in every title.
+
+============================================================
+APPLY ORDER
+============================================================
+1. Title  2. Description  3. Tags  4. Save  5. Reload and verify
+Nothing here changes visibility, monetization, or the video file.
+
+OPEN ITEM: the exact TF2 Classified switch timestamp. Give me the stamp and
+I will drop the 5th chapter in without touching the other four.

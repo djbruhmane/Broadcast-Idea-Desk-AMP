@@ -1,0 +1,214 @@
+PROPOSAL ONLY — 2026-11-21 — (SlEEp) NIGHT SHOW — i-cLHOfiWmI
+Status: NOT APPLIED. No Studio field was edited. Public watch page re-read 2026-11-21 07:19 EST.
+Source: live public page + Drew's rundown (TF2 -> TF2 Classic -> Silver Pines; rants, trolling, GTA 6 drama talk).
+
+=====================================================================
+LIVE SNAPSHOT (verified this session)
+=====================================================================
+TITLE:    Grand Theft Fortress 2 (SlEEp)                        30 chars
+LENGTH:   8:04:05 (29,045 s)
+VIEWS:    186 · Published 2026-11-18 10:59 PT · age 2.7 days (<7: no performance verdict)
+DESC:     926 chars — starts at GOD BLESS, no title line, no hook, chapters after TL;DR
+CHAPTERS: 4, parsing: 0:00:00 / 0:05:56 / 2:42:22 / 4:37:03 — mixed padding + dashes
+TAGS:     36 / 440 raw chars
+HASHTAGS: 15 — #drewdj4 #sleepnightshow #trollshow + core 12 + #TF2 #TF2Classic #SilverPines
+THUMB:    raw Silver Pines save-slot menu ("CHOOSE SLOT FOR SAVE DATA") — no brand, no hook
+CAPTIONS: none (0 tracks) — no transcript to mine; no invented lines
+
+=====================================================================
+WHAT IS COSTING THIS VOD
+=====================================================================
+1. TITLE — 30 characters, all pun. No literal TF2 token, no game names, no hook.
+   "Grand Theft Fortress 2" reads as a GTA game, which this video is not.
+   The house pattern that ranks (13th Friday, Blue Season) is:
+   TF2 <theme> Fortress 2 (SlEEp): <games / hook>.
+
+2. THUMBNAIL — a raw in-game save menu. At 120 px it is a dark rectangle.
+   No (SlEEp) mark, no text, no focal point, and it shows Silver Pines while
+   the title promises Grand Theft. Three different promises on one upload.
+   Note: the newest save slot reads 11/21/2026 6:23 AM, so this thumbnail
+   appears to have been captured/replaced today. It is still a raw menu.
+
+3. DESCRIPTION — first 150 characters are GOD BLESS + links. No title line,
+   no hook, no games. Chapters sit after the TL;DR. Links and point block
+   are intact and exact; the order is the problem.
+
+4. TAGS — 3 confirmed ghosts left over from the Don't Join Team RED reaction:
+   tf2 horror · don't join team red · tf2 sfm horror. This VOD has no DJTR/SFM
+   segment (Drew's rundown + the chapter list both confirm it).
+   Missing: the two long-tail gameplay tags the actual games earn.
+
+5. CHAPTERS — 4 valid stamps, but "Tf2 Time" is a placeholder, padding and
+   dashes are mixed, and the GTA 6 drama segment has no stamp. The final
+   Silver Pines block runs 3:27:02 without a turn.
+
+=====================================================================
+TITLE — PICK ONE (<=100 chars; hook + games inside first 60)
+=====================================================================
+A (LEAD, 75)
+TF2 Grand Theft Fortress 2 (SlEEp): GTA 6 Drama, TF2 Classic & Silver Pines
+First 60: "TF2 Grand Theft Fortress 2 (SlEEp): GTA 6 Drama, TF2 Classic"
+Why A: keeps the night's name and the GTA pun, adds the literal TF2 token and
+all three games. "GTA 6 drama" is a live autocomplete cluster. This is the
+straight amp of what is live, not a new format.
+
+B (69)
+TF2 Salty Fortress 2 (SlEEp): GTA 6 Drama, TF2 Classic & Silver Pines
+First 60: "TF2 Salty Fortress 2 (SlEEp): GTA 6 Drama, TF2 Classic & Sil"
+Why B: shorter, leads with the rant emotion, matches Drew's own chapter label
+"Salty Tf2 Classic." Wins if the GTA drama is a smaller slice than the salt.
+
+Stretch (88, only if the rant is the whole identity):
+TF2 Grand Theft Fortress 2 (SlEEp): GTA 6 Drama Had Me Salty, TF2 Classic & Silver Pines
+
+If you pick B, change line 1 of the description to match.
+
+=====================================================================
+DESCRIPTION — 1,283 chars, paste-ready
+=====================================================================
+TF2 Grand Theft Fortress 2 (SlEEp): GTA 6 Drama, TF2 Classic & Silver Pines
+
+GTA 6 drama, a salty TF2 Classic session, and Silver Pines Church Hill sledge time. Eight hours of rants, trolling, and chat chaos.
+
+TF2 opens the night, then TF2 Classic turns the salt up. Silver Pines closes it at Church Hill — survival horror metroidvania, sledge in hand. Somewhere in there we got into the new GTA 6 drama and we had opinions. If the night hits, spread us around like some butter.
+
+00:00:00 TUNE
+00:05:56 TF2 TIME (CASUAL CHAOS)
+02:42:22 TF2 CLASSIC: SALTY SESSION
+04:37:03 SILVER PINES: CHURCH HILL SLEDGE TIME
+
+GOD BLESS
+SUB: https://www.youtube.com/channel/UCOO1k_PDmTEQT6TGnuIFuDA?sub_confirmation=1
+TIP: https://streamelements.com/drewdj45/tip
+CHECK OUT MY TWITCH: https://www.twitch.tv/drewdj4
+
+AYO YO YO! We got a Point System set up in chat for anyone to have fun with and interact with the stream. You gain a point every minute you watch as long as you are subbed, liked, and are engaging with the stream!!!
+**Need the full list in chat?** Type !Command or !C anytime.
+
+https://djbruhmane.github.io/
+
+**TL;DR:** Watch, chat, earn points, spend 'em on chaos, show control. Have fun with it, that's what we're here for. 🎉
+
+#drewdj4 #sleepnightshow #TF2 #TF2Classic #SilverPines
+
+First 150 chars: title line + "GTA 6 drama, a salty TF2 Classic session, and Silver Pines Church Hill sl..."
+Block order: title line -> hook -> chapters -> GOD BLESS + links -> point system -> site -> TL;DR -> hashtags.
+
+=====================================================================
+TAGS — 35 tags / 437 raw chars (Studio counter ~487; verify on save)
+=====================================================================
+drewdj4,sleep night show,tf2,team fortress 2,tf2 classified,tf2 classic,tf2 funny moments,silver pines,metroidvania,survival horror,indie horror,horror games,scary games,funny gaming,funny moments,comedy,troll show,variety streamer,livestream,late night gaming,song requests,music requests,video requests,old head internet,internet culture,memes,dank memes,slavic gamer,sfm,tf2 vod,God,Loves,OG,silver pines gameplay,tf2 classic gameplay
+
+REMOVE (3 — GHOST, no DJTR/SFM segment this VOD):
+  tf2 horror ............. ghost; belongs to the Don't Join Team RED reaction
+  don't join team red .... ghost; no reaction segment in this VOD
+  tf2 sfm horror ......... ghost; no SFM horror segment
+
+ADD (2 — live autocomplete clusters, both games actually played):
+  silver pines gameplay .. silver pines -> review, gameplay, walkthrough, endings
+  tf2 classic gameplay ... tf2 classic -> custom weapons, weapons, gameplay, sniper
+
+WHY NOT:
+  gta 6 .................. discussed, not played; a bare gameplay tag pulls
+                           GTA searchers who bounce. GTA lives in the title,
+                           where "Drama" sets the context.
+  talk show / late night talk show ... "tf2 talk show" autocomplete returns
+                           only "tf2 tv show." No query intent; do not re-add.
+
+Studio estimate uses the observed 1.11x raw-to-counter ratio (440 raw read 490
+in Studio on the previous package). If the field reads over 500, drop
+"tf2 classic gameplay" first (21 raw chars).
+
+=====================================================================
+HASHTAGS — 15 -> 5 (v3 doctrine: 3-5, niche-first)
+=====================================================================
+PROPOSED (5):
+#drewdj4 #sleepnightshow #TF2 #TF2Classic #SilverPines
+
+Why: first three are what YouTube shows above the title. Right now the third
+slot is #trollshow; moving TF2 into the visible three puts the game in front
+of the browse/suggested viewer. The other 10 broad tags add no discovery at
+this size.
+
+CONFLICT, STATED OUT LOUD: the old channel-rules lock 15 hashtags with
+#drewdj4 #sleepnightshow #trollshow as the permanent first three. SOUL v3
+supersedes that with 3-5 niche-first. This is the one place the new rulebook
+breaks an old lock. If you want continuity, keep the live 15 block unchanged
+and skip this section — it is not a top-3 fix either way.
+
+=====================================================================
+CHAPTERS — 4 valid; labels fixed, stamps untouched
+=====================================================================
+00:00:00 TUNE
+00:05:56 TF2 TIME (CASUAL CHAOS)
+02:42:22 TF2 CLASSIC: SALTY SESSION
+04:37:03 SILVER PINES: CHURCH HILL SLEDGE TIME
+
+All four parse today. Changes are labels + zero padding, no new stamps.
+MISSING: a GTA 6 drama chapter. Give me the exact stamp where the GTA 6 talk
+starts and I will add:
+  HH:MM:SS GTA 6 DRAMA & CHAT RANTS
+Do not guess it. A wrong boundary is worse than a merged block.
+
+=====================================================================
+THUMBNAIL BRIEF (build separately; do not ship the save menu)
+=====================================================================
+One focal element: a Silver Pines Church Hill frame with the sledge visible
+(character + sledge silhouette, warm rim light against the dark horror set).
+Text: "SLEDGE TIME" — 2 words, huge, high contrast, one corner.
+Brand: small (SlEEp) mark in the opposite corner.
+Do NOT put "GTA 6" on it: no GTA gameplay in the video; that is the fake-
+promise line. Do not reuse the save-slot menu, no red circles, no arrows.
+Test at 120 px: the sledge silhouette and the two words must still read.
+
+=====================================================================
+PINNED COMMENT (proposal)
+=====================================================================
+Chat, settle it — GTA 6 drama, TF2 Classic salt, or the sledge? Three words, go.
+
+Real question the video raises, answerable in three words, no link, persona voice.
+
+=====================================================================
+PLAYLIST / END SCREEN (Studio unread — proposals, not observations)
+=====================================================================
+PLAYLIST: TF2 series playlist, newest first; add to the Silver Pines playlist
+if one exists. Exact playlist names need a Studio read.
+END SCREEN: previous upload IHLh_qV7vN0 (Blue Season: TF2 Classic + Silver
+Pines Town Hall) + Subscribe. It is the continuation a Silver Pines viewer
+actually wants next.
+
+=====================================================================
+RISKS
+=====================================================================
+- "GTA 6 Drama" can pull GTA gameplay seekers. Mitigated by TF2 first and by
+  "Drama" naming the talk, not gameplay. If 7-day CTR is under median with a
+  high bounce, swap to title B or drop GTA from the title.
+- Hashtag change is a doctrine call, not a proven win. Reversible in one paste.
+- Tag counter: raw 437 is not Studio's number. Verify the field's own counter
+  before saving; drop "tf2 classic gameplay" if it reads over 500.
+- Description adds "spread us around like some butter" (persona share line).
+  It is canon voice, but it is new to the description block. Say the word to
+  cut it.
+- No captions exist, so no transcript-mined line and no ghost-tag check beyond
+  the rundown + chapters. Anything unconfirmed stays out.
+
+=====================================================================
+APPLY
+=====================================================================
+APPLY: title A / title B / description / tags / hashtags / all
+Named approval must include the video and the exact fields. Partial approval
+applies only the named fields. Then re-read and verify.
+
+=====================================================================
+EVIDENCE
+=====================================================================
+- Live fields, views, length, publish date, tags, chapters: public watch page,
+  read 2026-11-21 07:19 EST.
+- Thumbnail: maxresdefault read this session (save menu, four slots).
+- Captions: 0 tracks in the player response.
+- Autocomplete, 2026-11-21: gta 6 drama (leak / relationship / leaker drama);
+  silver pines (review, gameplay, walkthrough, endings, full game);
+  tf2 classic (custom weapons, weapons, gameplay, sniper, medic);
+  tf2 vod; tf2 salty players; tf2 talk show -> only "tf2 tv show."
+- House pattern: 13th Friday + Blue Season packages; 13th Friday ranks #1 for
+  "tf2 vod" after the TF2-first retitle (recorded 2026-11-14).

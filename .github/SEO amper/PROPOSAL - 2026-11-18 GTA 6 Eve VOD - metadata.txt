@@ -1,0 +1,98 @@
+PROPOSAL ONLY — 2026-11-18 — GTA 6 EVE / (SlEEp) NIGHT SHOW
+NOT APPLIED. No Studio field was read or edited. No VOD exists yet at draft time.
+Source: Drew's rundown + verified web receipts (see EVIDENCE below).
+
+=====================================================================
+TITLE OPTIONS — all <=100 chars, hook inside first 60, house pattern
+TF2 <theme> Fortress 2 (SlEEp): <played games / hook>
+=====================================================================
+1. (LEAD) TF2 GTA 6 Eve Fortress 2 (SlEEp): GTA 5 Goes Retro, Silver Pines & TF2   [70]
+2. TF2 Last Night Fortress 2 (SlEEp): GTA 5 Before GTA 6, Silver Pines & TF2        [73]
+3. TF2 GOTY Rage Fortress 2 (SlEEp): GTA 5's Last Night, Silver Pines & TF2         [72]
+4. TF2 Midnight Eve Fortress 2 (SlEEp): GTA 5's Last Night, Silver Pines, TF2       [74]
+5. TF2 Countdown Fortress 2 (SlEEp): GTA 5 Goes Retro, Silver Pines & TF2           [70]
+
+Title/thumbnail split: title carries "GTA 5 Goes Retro" + game names; thumbnail
+takes the countdown / midnight clock. Never repeat the title's words on it.
+
+=====================================================================
+DESCRIPTION — paste-ready except the CHAPTERS block (see warning)
+Hook paragraph = 149 chars, lands intact before Show more.
+=====================================================================
+TF2 GTA 6 Eve Fortress 2 (SlEEp): GTA 5 Goes Retro, Silver Pines & TF2
+
+GTA 5's last night on the throne. GTA 6 unlocks at midnight ET with eight Game Awards noms, including GOTY. Silver Pines and TF2 round out the night.
+
+After tonight, GTA 5 is a retro game. Thirteen years on top, one last night before the sequel takes the crown, and the awards jury already voted two days early. We're watching the regional unlock roll in, arguing about whether a game can be GOTY-nominated before anyone outside review copies has played it, and asking what happens to a 13-year-old online economy when Rockstar says the sequel isn't replacing it yet.
+
+Silver Pines is the esoteric corner: survival horror, hidden paths, lore you only catch with a trained eye. Combat isn't the best, but the dread is doing work. Then TF2 to cool off, post-Scream Fortress, bots clogging queue slots, and the MvM update that's still "taking far longer than expected."
+
+!! CHAPTERS — DO NOT PUBLISH THIS BLOCK AS-IS !!
+Fill real stamps from the finished VOD, delete this warning, then paste.
+First stamp 00:00:00, strictly ascending, 10s+ each, zero-padded HH:MM:SS.
+
+00:00:00 COLD OPEN — GTA 5 DIES IN X HOURS
+[STAMP] SILVER PINES (SURVIVAL HORROR METROIDVANIA)
+[STAMP] GTA 5 LAST NIGHT / GTA 6 MIDNIGHT UNLOCK WATCH / GOTY DEBATE
+[STAMP] TF2 POST-SCREAM FORTRESS DECOMPRESSION + BOT RANT
+
+GOD BLESS
+SUB: https://www.youtube.com/channel/UCOO1k_PDmTEQT6TGnuIFuDA?sub_confirmation=1
+TIP: https://streamelements.com/drewdj45/tip
+CHECK OUT MY TWITCH: https://www.twitch.tv/drewdj4
+
+AYO YO YO! We got a Point System set up in chat for anyone to have fun with and interact with the stream. You gain a point every minute you watch as long as you are subbed, liked, and are engaging with the stream!!!
+**Need the full list in chat?** Type !Command or !C anytime.
+
+https://djbruhmane.github.io/
+
+**TL;DR:** Watch, chat, earn points, spend 'em on chaos, show control. Have fun with it, that's what we're here for. 🎉
+
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #GTA5 #SilverPines #TF2
+
+=====================================================================
+HASHTAGS — 15/15 (12 locked core in fixed order + 3 game seats)
+=====================================================================
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #GTA5 #SilverPines #TF2
+
+=====================================================================
+TAGS — 36 tags / 429 raw chars (standard 36 base minus two dead event
+seats, plus GTA seats). Studio's counter scores higher than raw: the
+same base has read 447 raw -> 499 Studio. Verify the field's own counter
+before saving; if it reads over, drop "gta 6" first.
+=====================================================================
+drewdj4,sleep night show,tf2,team fortress 2,tf2 funny moments,silver pines,metroidvania,survival horror,indie horror,horror games,scary games,funny gaming,funny moments,comedy,troll show,talk show,late night talk show,variety streamer,livestream,late night gaming,song requests,music requests,video requests,old head internet,internet culture,memes,dank memes,slavic gamer,sfm,God,Loves,OG,tf2 classified,tf2 classic,gta 5,gta 6
+
+=====================================================================
+DECISIONS / JUDGMENT CALLS — one line each
+=====================================================================
+- "Silver Pawns" in the rundown is SILVER PINES (Wych Elm / Team17, Oct 8
+  2026). Used the real name; it is also the locked tag and hashtag. If the
+  nickname was deliberate, say so and I will swap the copy back.
+- Assumed GTA 5 is actually played, not just discussed. If the segment is
+  talk-only, drop "GTA 5"/"Goes Retro" from the titles, #GTA5, and "gta 5".
+- Dropped "scream fortress" and "tf2 halloween" tags: the event ended Nov 7.
+  Keep them if you replay SF maps tonight.
+- Omitted rundown numbers $1.1B / 11.3M preorders, 212 GB, $80/$100 and the
+  3,294-day count. Stale or unverified. Verified figures: ~14.94M preorders
+  / ~$1.45B (Sensor Tower via Vice, Nov 16); Jungle Inferno was 3,316 days
+  before 2026-11-18.
+- Kept the Fortress 2 trademark per house style. Say the word to drop it.
+- The packaged "43-tag bank / 492 chars" in the older audit skill is VOID
+  (Studio scored it 548/500). Used channel-rules 36-tag canonical base.
+- No chapters invented. Stamps come from the finished VOD, not a guess.
+
+=====================================================================
+EVIDENCE
+=====================================================================
+- GTA 6 launch Nov 19, US/Canada unlock 05:00 UTC = midnight ET (9PM PT):
+  CNBC 2026-11-14; Economic Times; bitsfrombytes launch-window report.
+- TGA 2026 noms announced Nov 17, GTA 6 leads with 8 incl. GOTY; Manni L.
+  Perez Best Performance as Lucia; eligibility until Nov 20 9PM PT:
+  Variety, Complex, games.gg, The Daily Star, PC Gamer (all Nov 17).
+- Scream Fortress XVIII ended Nov 7, 2026; Zombie Infection spawn picker
+  rework verified: teamfortress.com updates, TF2 Wiki, SenseOS.
+- MvM update "taking longer than planned" stated July 16, 2026: SenseOS.
+- Silver Pines identity: PlayStation Store, Xbox, Nintendo, SteamDB.
+- House rules: Z:/HERMES/Hermes/channel-rules/drewdj4-night-show.md,
+  tag-bank-canonical.md (both 2026-11-17).
