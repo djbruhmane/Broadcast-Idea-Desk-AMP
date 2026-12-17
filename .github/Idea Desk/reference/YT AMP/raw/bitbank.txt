@@ -1,0 +1,172 @@
+BIT BANK — exact counts across three full transcripts (cow 2026-08-03, chillon 2026-08-31, hallows 2026-10-31)
+
+spread_butter: total=7 | cow=3, chillon=3, hallows=1
+   [cow 59:35] Don't forget to like and sub. Help a brother out. Spread us around like some butter, please. Let people know about us. All right.
+   [chillon 1:19:34] If y'all been enjoying the stream, man, can y'all please, for the love of God, like this sub uh spread us around like some butter. Spread us around th
+   [hallows 1:18:59] But I'm switching this game on over here. Y'all been enjoying the show tonight. Don't forget to, you know, like, subs, spread around, like some butter
+
+big_vibing: total=4 | cow=3, chillon=1, hallows=0
+   [cow 3:20] Well, well, well. boys and girls, everybody mine. Hope y'all big vibing out there on this uh on this Monday night.
+   [chillon 4:42] Well, everybody might. Yo [music] yo yo, boys and girls, everybody mine. I hope y'all big vibing be. Even if not, we're about to make it a little bit 
+
+big_chilling: total=4 | cow=4, chillon=0, hallows=0
+   [cow 14:56] What's up? Yo, what's good, Jer? Uh Jeroff, what's good, broki? How you doing tonight, man? Hope you big chilling. Hope you're enjoying your night. An
+
+spooky_variant: total=4 | cow=0, chillon=0, hallows=4
+   [hallows 9:35] I hope y'all getting a little bit spooky out there. But even if not,
+
+never_happened: total=5 | cow=1, chillon=3, hallows=1
+   [cow 1:07:12] that. Holy [ __ ] That was a critical one tap kill. That That's never happened.
+   [chillon 1:20:56] That's never happened. That's never happened.
+   [hallows 1:04:43] I've never seen a pistol one-shot someone ever. That's I That's never happened.
+
+gabe: total=1 | cow=1, chillon=0, hallows=0
+   [cow 17:18] Gabe Newell, please make it big. Make it juicy.
+
+make_it_big: total=1 | cow=1, chillon=0, hallows=0
+   [cow 17:18] Gabe Newell, please make it big. Make it juicy.
+
+make_it_juicy: total=1 | cow=1, chillon=0, hallows=0
+   [cow 17:18] Gabe Newell, please make it big. Make it juicy.
+
+dialogue_monologue: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 45:31] dialogue. This ain't a monologue. This is a dialogue. This ain't an orange.
+
+orange_door: total=3 | cow=0, chillon=3, hallows=0
+   [chillon 45:31] dialogue. This ain't a monologue. This is a dialogue. This ain't an orange.
+
+calling_it_a_night: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 4:03:02] calling it a night. GGS sleep well gamers.
+
+sleep_well_gamers: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 4:03:02] calling it a night. GGS sleep well gamers.
+
+ggs: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 4:03:02] calling it a night. GGS sleep well gamers.
+
+wheel_of_chaos: total=10 | cow=0, chillon=10, hallows=0
+   [chillon 36:34] But no, uh, one of the main things that we have is a spinny wheel. But congratulations. You you ran a Ponzi scheme and you you got yourself some good 
+
+tax_chat: total=23 | cow=1, chillon=11, hallows=11
+   [cow 14:37] Cuz listen, I I got a I got the audit. I got the law book. I got the tax book and everything, okay? I'm I I'm checking the logs after if anyone's if a
+   [chillon 39:34] uh points which they put down gets put into the the scratch card and whenever I do taxes the taxes also get put into the
+   [hallows 3:06:02] Yo, if y'all keep doing this misbehaving stuff, I'm going to tax y'all. You're lucky I haven't done any taxing yet.
+
+who_put_this_together: total=18 | cow=0, chillon=10, hallows=8
+   [chillon 1:05:08] What are we bumping? Who put this thing together? N congratulations on the dubki there.
+   [hallows 1:11:06] Are you a beast? A man that has no control over himself is nothing more than a monster. Who put this thing together?
+
+swear_to_god: total=41 | cow=1, chillon=6, hallows=34
+   [cow 2:04:46] Like I swear to God, it's either I either get I either get jolled in this game. I either get uh the internet legs
+   [chillon 45:53] Now, Mikey, I swear to God, if you don't go out there, if you don't, that's what I'm right. If you don't go out there and and show that thing what
+   [hallows 11:33] It's always something. I swear to God.
+
+son_of_a: total=13 | cow=0, chillon=0, hallows=13
+   [hallows 39:49] Not today. You son of a You son of a You son of a I'm getting a beverage. Son of a beverage. How about that? All right.
+
+i_love_china: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 5:04:44] Yeah. Turn that off. Hold up. I love China. By the way, I just want to say I love China. This never happened. What?
+
+putin: total=43 | cow=43, chillon=0, hallows=0
+   [cow 8:43] Hey. Hey, with that, let's go ahead and get started. Man, that's Hey, Putin. I was just going to go I forgot to mention that I got I got uh got taken 
+
+trump: total=3 | cow=0, chillon=3, hallows=0
+   [chillon 49:03] Yo, Trump. This is how bad the Trump economy is. It's so bad in Trump's economy. Dude, can't even grab.
+
+culture_war: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 1:15:19] This is the birth of in a season 3 episode of Okay, you guys know the culture war which we're in. People know the culture war that we're in, right? Th
+
+anita_sip: total=39 | cow=1, chillon=37, hallows=1
+   [cow 28:35] This is what I have to verify to be a human about. Okay. Well, let's see. No, duct tape is not sanitary or effective for keeping the the poopy inside 
+   [chillon 8:43] Anita, give me another sip. [snorts] Anita, don't stop until I until I'm done. I'll tell you when I'm done taking a sip. Anita. Anita, look at me.
+   [hallows 29:02] Imagine your ass being so large it gets caught in doors and whatnot. Holy Anita, what is that like? tell me about it. Oh,
+
+mikey: total=123 | cow=23, chillon=95, hallows=5
+   [cow 40:34] And he's gone with the What the Now Mikey, look behind you, dude. No,
+   [chillon 11:53] That was beautiful. So, wait, why why didn't it work when you when you guys do it? Okay, Mikey, could if Mikey's still here, could Mikey
+   [hallows 18:06] Maybe Mikey, how many points I have? How do you know I had that many?
+
+egg_bot: total=15 | cow=4, chillon=5, hallows=6
+   [cow 4:52:10] How about that? Um, Shrek eats an egg.
+   [chillon 1:07:29] jer. Who Who just won the big egg? What was that? The eggbot. I mean, the big uh capture there. Freddy Fazby over here
+   [hallows 30:16] Hold up. I'm I'm turning egg off. Egg, shut up, egg.
+
+fazbear: total=39 | cow=0, chillon=35, hallows=4
+   [chillon 5:59] Oh, look at this. We got little Freddy Fazbear in the chat. What's good, M.
+   [hallows 1:31:46] the one command that you did give Fazbear all your points? How about you do that to me instead of spamming the [ __ ] chat?
+
+duel: total=13 | cow=0, chillon=10, hallows=3
+   [chillon 17:20] Who was that? I don't even want to. Was it Mikey? Yeah, I bet it was. Mikey, I challenge you to a duel. I challenge you to a [ __ ] duel. How about th
+   [hallows 5:04:30] What you get mad about? Epic scout is fighting the Epic Scout on YouTube. They No way, dude. They're having like a duel. This is crazy. Oh my god. Are
+
+points: total=339 | cow=92, chillon=127, hallows=120
+   [cow 9:44] about a 20% chance to win, but you got to keep in mind you can bet up to a lot and you can bet a lot of points here. So
+   [chillon 5:44] And yeah, I mean, we we're reaching like a good stable position when it comes to the point system. Everything's all laid out.
+   [hallows 13:01] you want him to not message you, hit like a what is it? Exclamation point. Ignore me.
+
+video_request: total=16 | cow=2, chillon=14, hallows=0
+   [cow 54:47] 4 3 2 1 What? What do points even do? Lmo. So points you can redeem video requests. If
+   [chillon 37:27] And pretty much there's all types of crazy. You can like pick video. this video request where if you if you do the it's in the description, by the way
+
+music_request: total=13 | cow=6, chillon=0, hallows=7
+   [cow 22:56] Wait. We got a lot of stuff going on here. One sec. Let's Let's go one at a time. One at a time. So, there's a new updated song request thing. It's wa
+   [hallows 1:10:43] I need to up the price for song request or something. I swear to God.
+
+tune_chapter: total=7 | cow=1, chillon=5, hallows=1
+   [cow 4:49:44] You got me. Okay, this is a pretty nice little tune.
+   [chillon 1:04:41] It's my Scottish uncle. He's playing this little tune on his ut.
+   [hallows 5:18:22] I'm burning. We're burning in the pits of hell. This is probably a layer of hell. You got to push a big heavy cart while you hear the same tune over a
+
+brb: total=36 | cow=16, chillon=7, hallows=13
+   [cow 1:22:47] We're just going to play it, have some fun. But when I do a BRB, which I should be doing
+   [chillon 2:17:36] BRB. I'm going to go play some DJT G DJTR. All right, man.
+   [hallows 1:06:28] a very quick BRB.
+
+just_a_joke: total=28 | cow=12, chillon=8, hallows=8
+   [cow 41:04] That was a joke. I don't I I I'm not giving out items cuz look, the moment I give out one item, everyone it's like I
+   [chillon 23:40] Not even a gay joke. I'm just giving myself severe liver fail.
+   [hallows 47:20] Wasn't I just saying that a day ago, too? Wasn't last show I was making a joke about how what was I saying? Something about like Wasn't I talking abou
+
+fyi: total=2 | cow=0, chillon=1, hallows=1
+   [chillon 43:58] lobby, it's it's a [ __ ] Just FYI. I hope I don't have to explain that, but just in case if I do, I'll just There you go. There's a pie in the face. 
+   [hallows 2:20:09] We got to go. I have to shut up for five. Okay, someone just did a I I won't be able to speak for a little bit. Just FYI. I'm sorry. No, you're good.
+
+gooner: total=19 | cow=3, chillon=14, hallows=2
+   [cow 2:03:01] Were the Gooners that shove their fetishized kink in everyone's face going to Are they going to win somehow? Let me guess. Are they going to somehow w
+   [chillon 1:49:50] Like, really, be Oh, here's another one. Let's see if this guy's a gooner.
+   [hallows 42:16] I'm throwing this away. [ __ ] you. How dare you? Just glue on me like you're some some gooner or something. That's disgusting. What the [ __ ] bro?
+
+late_admission: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 32:52] You know, you can believe this. They have people they have ramped up the current administration. I'm not trying to get political. This isn't a politic
+
+hope_yall: total=7 | cow=3, chillon=3, hallows=1
+   [cow 3:20] Well, well, well. boys and girls, everybody mine. Hope y'all big vibing out there on this uh on this Monday night.
+   [chillon 4:42] Well, everybody might. Yo [music] yo yo, boys and girls, everybody mine. I hope y'all big vibing be. Even if not, we're about to make it a little bit 
+   [hallows 9:35] I hope y'all getting a little bit spooky out there. But even if not,
+
+boys_and_girls: total=2 | cow=1, chillon=1, hallows=0
+   [cow 3:20] Well, well, well. boys and girls, everybody mine. Hope y'all big vibing out there on this uh on this Monday night.
+   [chillon 4:42] Well, everybody might. Yo [music] yo yo, boys and girls, everybody mine. I hope y'all big vibing be. Even if not, we're about to make it a little bit 
+
+everybody_mine: total=2 | cow=1, chillon=1, hallows=0
+   [cow 3:20] Well, well, well. boys and girls, everybody mine. Hope y'all big vibing out there on this uh on this Monday night.
+   [chillon 4:42] Well, everybody might. Yo [music] yo yo, boys and girls, everybody mine. I hope y'all big vibing be. Even if not, we're about to make it a little bit 
+
+cyber_butter: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 1:19:41] web like some cyber butter. Okay? Can y'all do that?
+
+mother_russia: total=1 | cow=0, chillon=0, hallows=1
+   [hallows 7:31:53] It's just a show. I'm not here to hurt you. It's just for show. We're doing a show. Fireworks. This is what they do in Mother Russia to celebrate this
+
+i_own_your_country: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 2:44:28] I own your country. Trump says I say Trump jump. And Trump says how high.
+
+civil_war: total=1 | cow=0, chillon=1, hallows=0
+   [chillon 3:52:03] The Civil War begins.
+
+duck_fighting: total=1 | cow=0, chillon=0, hallows=1
+   [hallows 6:37:49] There's a vehicle in the very far back of the hanger. It's a war drum. It's really good for duck fighting. It's like the helicopter looking thing.
+
+penguin: total=14 | cow=3, chillon=0, hallows=11
+   [cow 4:51:42] What in the Club Penguin ass order is that? Putin just said, "My favorite pizza is chocolate pizza with tuna and
+   [hallows 4:06:23] myself back in the day. If you guys remember what Club Penguin is. Also, this beat's kind of loud, but it is a bob. Turn this down a little bit. If yo

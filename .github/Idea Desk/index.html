@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Desk &mdash; (SlEEp) idea desk</title>
+<style>
+/* Locked SlEEp visual system. No gradients, no glass, no emoji. */
+:root {
+  --bone: #E2EAD4;
+  --ink: #040604;
+  --green: #2BA61E;
+  --chartreuse: #CCCD25;
+  --deep: #0C600A;
+  --olive: #596B0A;
+  --amber: #946606;
+  --sage: #647C54;
+  --identity: #027D01;
+  --panel: #0a1008;
+  --line: #26341f;
+  --muted: #8fa07d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.55;
+}
+a { color: var(--chartreuse); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.layout { display: grid; grid-template-columns: 256px 1fr; min-height: 100vh; }
+.rail {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--panel); border-right: 1px solid var(--line);
+  padding: 20px 16px 40px;
+}
+.brand { font-size: 22px; font-weight: bold; color: var(--green); letter-spacing: 2px; }
+.brand small { display: block; font-size: 11px; color: var(--muted); letter-spacing: 1px; font-weight: normal; }
+.rail h4 {
+  margin: 24px 0 6px; font-size: 11px; letter-spacing: 2px;
+  color: var(--sage); text-transform: uppercase; font-weight: normal;
+}
+.rail a {
+  display: block; padding: 4px 8px; color: var(--bone);
+  border-left: 2px solid transparent; font-size: 13px;
+}
+.rail a:hover { background: var(--deep); text-decoration: none; }
+.rail a.active { border-left-color: var(--green); color: var(--chartreuse); background: var(--deep); }
+.rail .stamp { margin-top: 28px; font-size: 11px; color: var(--sage); line-height: 1.7; }
+.main { min-width: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 18px; align-items: center;
+  padding: 10px 42px; background: var(--ink); border-bottom: 1px solid var(--line);
+  font-size: 12px; letter-spacing: 1px;
+}
+.topbar .crumb { color: var(--sage); flex: 1; }
+.topbar a { color: var(--bone); }
+.topbar a:hover { color: var(--chartreuse); }
+.page { display: none; max-width: 1000px; padding: 38px 42px 110px; }
+.page.active { display: block; }
+.page h1 { font-size: 30px; margin: 0 0 6px; color: var(--green); letter-spacing: 1px; }
+.page h2 { font-size: 17px; margin: 34px 0 10px; color: var(--chartreuse); border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.page h3 { font-size: 15px; margin: 24px 0 8px; color: var(--bone); }
+.page h4 { font-size: 14px; margin: 0 0 6px; color: var(--chartreuse); }
+.page p { margin: 8px 0; }
+.page hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.page code { background: var(--panel); color: var(--chartreuse); padding: 1px 4px; }
+.page pre { background: var(--panel); border: 1px solid var(--line); padding: 14px; overflow-x: auto; }
+.page blockquote { margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--amber); color: var(--bone); }
+.page table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13px; }
+.page th, .page td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.page th { background: var(--panel); color: var(--chartreuse); font-weight: normal; }
+.page strong { color: var(--green); }
+.page strong.open, .page strong.own { color: var(--amber); }
+.page ul, .page ol { padding-left: 22px; }
+.page li { margin: 4px 0; }
+.kicker { color: var(--muted); font-size: 12px; margin-bottom: 22px; }
+.run { border: 1px solid var(--line); padding: 20px; margin-bottom: 26px; background: var(--panel); }
+.run-label { font-size: 11px; letter-spacing: 2px; color: var(--amber); margin-bottom: 12px; }
+.read { border-left: 3px solid var(--green); padding-left: 14px; margin-bottom: 20px; }
+.plays { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.play { border: 1px solid var(--line); padding: 12px 14px; }
+.play dl { margin: 0; display: grid; grid-template-columns: 54px 1fr; gap: 3px 8px; font-size: 12.5px; }
+.play dt { color: var(--sage); }
+.play dd { margin: 0; }
+.callout { border-left: 3px solid var(--olive); padding: 4px 0 4px 14px; margin: 18px 0; }
+.callout.question { border-left-color: var(--chartreuse); }
+.callout.kill { border-left-color: var(--amber); }
+.note { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 16px; }
+.pager { display: flex; gap: 10px; margin-top: 30px; font-size: 12px; }
+.pager a { border: 1px solid var(--line); padding: 8px 14px; }
+.pager a.disabled { opacity: 0.3; pointer-events: none; }
+.page .back { margin-top: 30px; font-size: 12px; color: var(--sage); }
+.badge { font-size: 10px; letter-spacing: 1px; margin-left: 8px; padding: 1px 5px; border: 1px solid var(--olive); color: var(--sage); vertical-align: middle; font-weight: normal; }
+.badge-validated { color: var(--green); border-color: var(--green); }
+.badge-onetime { color: var(--amber); border-color: var(--amber); }
+.badge-new { color: var(--chartreuse); border-color: var(--chartreuse); }
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail .stamp { display: none; }
+  .topbar, .page { padding-left: 20px; padding-right: 20px; }
+}
+
+</style>
+</head>
+<body>
+<div class="layout"><nav class="rail"><div class="brand">THE DESK<small>(SlEEp) &middot; idea desk</small></div>
+<h4>Today</h4><a data-nav="home" href="#home">PLAYS + PLAN FOR TODAY</a>
+<a data-nav="desk" href="#desk">THE DESK / INDEX</a>
+<h4>Daily cards &middot; newest first</h4>
+<a data-nav="day/2026-12-07" href="#day/2026-12-07">2026-12-07</a>
+<a data-nav="day/2026-12-04" href="#day/2026-12-04">2026-12-04</a>
+<a data-nav="day/2026-11-29" href="#day/2026-11-29">2026-11-29</a>
+<a data-nav="day/2026-11-28" href="#day/2026-11-28">2026-11-28</a>
+<a data-nav="day/2026-11-27" href="#day/2026-11-27">2026-11-27</a>
+<a data-nav="day/2026-11-26" href="#day/2026-11-26">2026-11-26</a>
+<a data-nav="day/2026-11-25" href="#day/2026-11-25">2026-11-25</a>
+<a data-nav="day/2026-11-24" href="#day/2026-11-24">2026-11-24</a>
+<a data-nav="day/2026-11-23" href="#day/2026-11-23">2026-11-23</a>
+<a data-nav="day/2026-11-22" href="#day/2026-11-22">2026-11-22</a>
+<a data-nav="day/2026-11-21" href="#day/2026-11-21">2026-11-21</a>
+<a data-nav="day/2026-11-20" href="#day/2026-11-20">2026-11-20</a>
+<a data-nav="day/2026-11-19" href="#day/2026-11-19">2026-11-19</a>
+<a data-nav="day/2026-11-18" href="#day/2026-11-18">2026-11-18</a>
+<a data-nav="day/2026-11-17" href="#day/2026-11-17">2026-11-17</a>
+<h4>Folders</h4>
+<a data-nav="project/betthat" href="#project/betthat">BETTHAT</a>
+<a data-nav="project/call-in-show" href="#project/call-in-show">CALL-IN SHOW</a>
+<a data-nav="project/chat-games" href="#project/chat-games">CHAT GAMES (OBS OVERLAYS)</a>
+<a data-nav="project/point-system" href="#project/point-system">POINT SYSTEM / POINT AMP</a>
+<a data-nav="project/redeemsite" href="#project/redeemsite">REDEEMSITE AMP</a>
+<a data-nav="project/tts" href="#project/tts">TTS</a>
+<a data-nav="project/validated-plays" href="#project/validated-plays">VALIDATED PLAYS — the repeatable register</a>
+<h4>System</h4>
+<a data-nav="doc/how-to-update" href="#doc/how-to-update">HOW TO UPDATE</a>
+<div class="stamp">MD is canonical.<br>HTML is output.<br>Arrows flip cards.<br>No invented history.</div></nav><main class="main"><div class="topbar"><span class="crumb" id="crumb"></span><a href="#home">HOME</a><a id="src" href="index.md">SOURCE .md</a></div><section class="page" data-id="home" data-src="TODAY.md" data-title="TODAY"><h1>TODAY</h1><div class="kicker">BRIEFING / DEFAULT VIEW &middot; source: TODAY.md</div><h2>PLAYS FOR TODAY</h2>
+<p>Forward-looking briefing for <strong>2026-12-07 — Monday</strong>. The single lever below is surfaced read-only from the newest card, <code>2026-12-07.md</code>, stays <strong>NEW</strong>, and is deduped against <code>LEDGER.md</code> and the legacy <code>(old)idea-desk/LEDGER.md</code> 11/19 row. Coverage note: <strong>CULTURE RADAR — checked 2026-12-07</strong>. No readable VOD since 12/01 (<code>gnWxCcnOI-4</code>, already carded); 12/03 (<code>93H-FnDq9Fs</code>) and 12/06 (<code>otIUogmMW-Y</code>) have no caption tracks. No VOD was watched for this card; the evidence is a dated public source, not a transcript line.</p>
+<p><strong>One lever today</strong> — the 2-lever ceiling still holds; one is allowed. ONE-TIME bits excluded by rule.</p>
+<p><strong>1. The Building Inspector</strong> — NEW<br>Evidence: Valve's Portal 2 update, 2026-12-07 — "Security fixes and improvements" and "Disabled 'Find a Partner Online' functionality." <a href="https://steamcommunity.com/games/620/announcements/detail/1851095567586325">Steam announcement</a>, published and checked 2026-12-07. Context: <a href="https://beebom.com/valve-source-1-games-hit-by-rce-exploit-players-urged-to-stay-offline/">Beebom, 2026-12-07</a> reports an alleged Source 1 RCE and says players were urged to avoid multiplayer and server owners to stop hosting (checked 2026-12-07). Valve has not publicly confirmed the exploit or named TF2 in a patch.<br>Why: TF2 community servers are the show's living room, the one live gaming story today is about whether that room is structurally sound, and you already play every crisis as a character.<br>Do: Cold open on the server with a 60-second building inspection — walk the spawn, check the exits, tap the walls, declare it "up to code" based on nothing. If chat brings up the warning, one line: "Valve fixed the security. They didn't say which security." Then play. Don't read articles live and don't explain the exploit.<br>Energy: character work — costs the straight answer; you have to be the inspector, not the IT guy.<br>Cost: zero prep; needs chat.</p>
+<p><strong>Docket mechanic — settled 11-19, draft only.</strong> Points buy the <strong>SUBJECT only</strong>: one redemption, "Throw It on the Docket," summary-judgment pricing, ~3–6 per night. "Rig the Take" (5–10x) stays locked behind the butter ledger; Drew assigns sides from the bench. Not applied to Streamer.bot or the menu — Drew posts/changes it, this desk drafts.</p>
+<p>Excluded on purpose: <strong>Sire Drew Augustus the Fifth is ONE-TIME</strong> — canon receipt, never a play, never a format. The 12-04 plays (The Fence / The Kindness Loadout), the 11-29 plays (Say Something Original / The Second Mikey), the 11-28 plays (Certify Being a Legend / I'm Calling the Cops), the 11-27 plays (That's All You Need to Know / I'll Take the Credit), the 11-26 plays (Vibe-Coded Teammate / We All Need Help Sometimes), the 11-25 plays (Here's Steven Waters and Sunshine Melody / Is He Talking to Me? Yes. Yes. Yes.), the 11-24 plays (Billion Cajillion / The Emo Baddaddy) and every earlier play inside the 14-day window stay in their cards and register, unsurfaced. The legacy 11/19 row (Mikey, Put That Down; Hog Rider Got Nerfed) is excluded too.</p>
+<p>Pad: newest is <strong>TONIGHT — 2026-11-18 GTA 6 Eve, REV 2 — stale</strong> (dated 11-18, the skipped night; no 11-19 through 12-07 TOPIC PAD exists). The only newer files in SUPER SEO are proposals — metadata receipts, never idea sources. Input only, never canon. Not pushed; Drew didn't name it.</p>
+<hr>
+<h2>PLAN FOR TODAY</h2>
+<h3>SPINE</h3>
+<ol><li><strong>OPEN — venue check.</strong> If we're on TF2 community servers: the 60-second building inspection, clipboard voice, declare the place up to code. One line on the warning, then play. If the plan moves off TF2, skip the inspection and go straight to the next game.</li><li><strong>TF2 — usual chaos.</strong> Smissmas is close; community servers, the butter ledger at the top.</li><li><strong>MAIN MEAL — Probably Stolen, week 2.</strong> The shop counter is the second engine; run the fence voice, haggle, throw out the cheap customers. If the room sags, cut it and go back to TF2.</li><li><strong>CLOSE — Silver Pines.</strong> The 12/01 sign-off promised Silver Pines was next. Finish it or stand near it.</li></ol>
+<p>Rule: freestyle wins. If a segment is dead, end it. If chat takes the wheel, let them.</p>
+<h3>MODULES — grab, drop, move on</h3>
+<ul><li><strong>The Building Inspector:</strong> walk the spawn like a rented venue, check exits, tap walls, declare it safe on vibes. Any chat panic gets one deadpan line, not a segment.</li><li><strong>Smissmas:</strong> "So when Smissmas comes up, you can get a whole lot of items. People are always gifting out stuff then." — 1:12:00, The Night Before Smissmas (gnWxCcnOI-4). Ask chat what they're chasing; let the gifting talk run.</li><li><strong>TF2 Classic:</strong> "Best Smissmas in years or same soup, new hat?" / "Which custom weapon would you main if it was in casual tomorrow?"</li><li><strong>Silver Pines — lore:</strong> explain ONE piece of hidden lore completely deadpan, ask if chat sees it too. Half will pretend. Let them. Don't correct them.</li><li><strong>Spy rage:</strong> "I hate spies. I swear to God, I hate spies. Kill every [ __ ] spy." — 32:25, Phantasm (9xqfVzKMtZE). Only a 12-year player can improvise this. Let it run 3–8 minutes, then snap back.</li><li><strong>The drink adlib:</strong> active and ongoing, rides under CIA water. Every sip can trigger a fake adlib read. New builds welcome.</li></ul>
+<h3>IF IT BENDS</h3>
+<ul><li><strong>The warning blows up in chat:</strong> one line, then a hard cut — "We're up to code. Next map." Don't debate security on stream.</li><li><strong>Probably Stolen drags:</strong> one more customer, then hard cut — "alright, that's enough shopkeeping. Back to the fort."</li><li><strong>Silver Pines finishes early:</strong> don't pad. Second run, NG+ beat, or just talk. "We finished it. What now?" is a valid segment.</li><li><strong>Silver Pines won't budge:</strong> final hour becomes the stubborn run. "I'm not beating this game, I'm just going to stand near it."</li><li><strong>Chat goes quiet:</strong> open a question from the fallback list. Don't fill the silence yourself.</li><li><strong>Something better happens:</strong> follow it. The pad is optional.</li></ul>
+<h3>QUIET FALLBACK</h3>
+<ul><li>"What game are you embarrassed you never played?"</li><li>"What's the last game that made you miss the old internet?"</li><li>"Name a game you bought for the story and never finished."</li><li>"Would you rather a game end and be done, or run forever and never change?"</li><li>"What's the worst thing you've ever bought from a fence?"</li></ul>
+<h3>DAY-OF NEWS — the culture lane, not the outside advisor</h3>
+<p>The Source 1 story and Valve's 12/07 Portal 2 patch are the culture-led lever above: dated public sources, checked 2026-12-07, no VOD claimed. Broader day-of news inventory still belongs to the outside advisor; this desk does not invent headlines. The newest topic pad — TONIGHT 2026-11-18 GTA 6 Eve, REV 2 — is stale: that night was skipped and no 11-19 through 12-07 pad exists. Archived, not pushed; Drew didn't name it.</p>
+<h3>GUARDRAILS</h3>
+<p>Security talk stays at significance, never mechanics — no exploit details, no payloads, no instructions. Spicy bits get "this never happened," then laugh it off. Guy at 1am, not a panel. <code>(SlEEp)</code> exact. No fake games, no invented moments. Reactions = watch; don't say you played it. If a number isn't sourced, don't say it.</p>
+<p>Opener: "hope y'all big vibing/chilling out there..." Signoffs: "whatever you do, do it great." / "CATCH YALL LATER MANE"</p>
+<hr>
+<h2>THE REST OF THE DESK</h2>
+<ul><li>Newest cards here in the home desk: <a href="#day/2026-12-07">2026-12-07</a> (The Building Inspector, culture-led) · <a href="#day/2026-12-04">2026-12-04</a> (The Fence / The Kindness Loadout) · <a href="#day/2026-11-29">2026-11-29</a> (Say Something Original / The Second Mikey) — cards are co-located, no sync needed. The legacy hub snapshot stays frozen.</li><li>Repeatable canon: <a href="#project/validated-plays">VALIDATED PLAYS</a> — ONE-TIME receipts live there too, never here</li><li>Folders: <a href="#project/betthat">BETTHAT</a> · <a href="#project/tts">TTS</a> · <a href="#project/point-system">POINT SYSTEM</a> · <a href="#project/call-in-show">CALL-IN SHOW</a> · <a href="#project/chat-games">CHAT GAMES</a> · <a href="#project/redeemsite">REDEEMSITE AMP</a></li><li>Full index: <a href="#desk">THE DESK</a> · <a href="#doc/how-to-update">HOW TO UPDATE</a></li></ul>
+<hr>
+<p>Source: home <code>2026-12-07.md</code> (one culture-led lever surfaced read-only — NEW, not validated), <a href="https://steamcommunity.com/games/620/announcements/detail/1851095567586325">Steam announcement for Portal 2</a> (2026-12-07), <a href="https://beebom.com/valve-source-1-games-hit-by-rce-exploit-players-urged-to-stay-offline/">Beebom</a> (2026-12-07), <code>LEDGER.md</code> (14-day dedup), <code>(old)idea-desk/LEDGER.md</code> (11/19 row), <code>projects/validated-plays.md</code> (tier authority), <code>reference/YT AMP/raw/yt_phantasm_sacred.txt</code> (32:25), home capture <code>sources/yt_night_before_smissmas.txt</code> (1:12:00). Curated 2026-12-07 from the 2026-12-07 card; legacy hub untouched. Edit this file to refresh; regenerate the portal after.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="desk" data-src="index.md" data-title="THE DESK"><h1>THE DESK</h1><div class="kicker">LANDING / INDEX &middot; source: index.md</div><h1>THE DESK</h1>
+<p>Central index for the Idea Desk folder. Rolodex, not a website. The landing page is the desktop, dated cards are the daily runs, manila folders are ongoing projects. Every page you see in the portal is rendered from a Markdown source in this folder. The HTML is output. Throw it away and regenerate it — nothing live depends on it.</p>
+<h2>HOW TO USE IT</h2>
+<ul><li><code>#home</code> — this page. Start here.</li><li>Dated cards — one per session, newest first. Left/right arrows flip them.</li><li>Folders — ongoing projects. Touched only when there's a real update with a receipt.</li><li>Every card and folder carries a SOURCE link to its <code>.md</code>. Edit the <code>.md</code>, regenerate, done.</li><li>The timeline rail jumps straight to any date or folder.</li></ul>
+<h2>ON THE DESK RIGHT NOW</h2>
+<ul><li>Newest card: <strong>2026-12-07</strong> (one run, culture-led; no readable VOD since 12/01)</li><li>Cards on file: <strong>15</strong> — 2026-11-17, 2026-11-19 and 2026-11-21 each hold two runs in one card, sources untouched</li><li>Folders: <strong>7</strong></li><li>Desk save paths: byte-identical — <code>YYYY-MM-DD.md</code> and <code>LEDGER.md</code></li></ul>
+<h2>HOUSE RULES</h2>
+<ol><li>MD is canonical. HTML is disposable output.</li><li>No invented history. If it isn't in a receipt or a source file, it isn't on a page.</li><li><code>(SlEEp)</code> is spelled exactly that way. Never corrected.</li><li>Ideas need receipts. Project updates need receipts. OPEN means OPEN.</li><li>BETTHAT (live, deployed) and BETTHAT AMP (never deployed) are two different games. Do not merge them.</li></ol>
+<h2>QUEUED, NOT BUILT</h2>
+<p>Adjacent work, out of scope for this pass: SlEEp-Thumbnails · hold-the-line / rob / crime overlays in detail · REDEEMSITE AMP deep-dive · Streamer.bot economy audit.</p>
+<hr>
+<p>Landing page refresh = edit <strong>this file only</strong>, then run <code>python build/build_portal.py</code>. Nothing else needs touching.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-17" data-src="2026-11-17.md" data-title="2026-11-17"><h1>2026-11-17</h1><div class="kicker">DAILY CARD / 2 RUN(S) &middot; source: 2026-11-17.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-17.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Phantasm closed Scream Fortress; Delayed Fate opened with a warm laptop and dead Wi-Fi. Both nights the room pushed closer while he rebuilt the wall — Anita on an alt, Exie eating the CPU, a viewer promising to keep watching — and "I'm not your friend" strained under it.</p>
+</div><h3>5 PLAYS</h3><div class="plays">
+<article class="play"><h4>Parents' Invoice<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"I swear to God. I'm sending your parents a [ __ ] invoice. They owe me money." — 00:17:27, Delayed Fate (sUxGLH7raBI)</dd>
+<dt>Why</dt><dd>He already runs a point economy; billing a viewer's parents aims that machine at a target the room can't argue with.</dd>
+<dt>Do</dt><dd>Next time chat talks smack, draft a fake invoice on stream — line items in points, a "late fee" per follow-up message — and let chat vote to forgive the debt with a redemption.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Anita's Alt Account<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"Anita, is that you on your alt account?" — 00:35:53, Delayed Fate (sUxGLH7raBI); "Anita, over there clapping their feet together. Anita, what the [ __ ] are you doing, man?" — 00:35:55</dd>
+<dt>Why</dt><dd>The sip command made her a cast member; an alt gives her a second character for free.</dd>
+<dt>Do</dt><dd>Crown one chat regular "Anita's alt," blame every weird message on it, and let Anita deny it off-camera. Clapping feet mandatory.</dd>
+<dt>Cost</dt><dd>needs chat</dd>
+</dl></article>
+<article class="play"><h4>The Egg Hat</h4><dl>
+<dt>Receipt</dt><dd>"Put an egg on your head. He's going to crack you." — 03:49:08, Delayed Fate (sUxGLH7raBI)</dd>
+<dt>Why</dt><dd>The room archived "bee on your head" and "bird on my hat" from Sick Silver Tongued; a cracking egg is the sequel it wrote.</dd>
+<dt>Do</dt><dd>Let the wheel pick the headgear — bee, bird, egg — and make "get the egg off your head" a redemption. Never explain the crack.</dd>
+<dt>Cost</dt><dd>one prop</dd>
+</dl></article>
+<article class="play"><h4>Exie Eviction Notice</h4><dl>
+<dt>Receipt</dt><dd>"I'm going to kill Exie if he doesn't quit yapping. Sick. He's eating up too much of my computer." — 00:23:57, Phantasm of Sacred Scream Fortress (9xqfVzKMtZE)</dd>
+<dt>Why</dt><dd>Threatening the bot is established; blaming it for CPU load turns the threat into a technical grievance — his home register.</dd>
+<dt>Do</dt><dd>Post a fake eviction notice for Exie mid-stream, then let chat pay points to grant a 10-minute stay of execution.</dd>
+<dt>Cost</dt><dd>one prop</dd>
+</dl></article>
+<article class="play"><h4>Maggoteers</h4><dl>
+<dt>Receipt</dt><dd>"[ __ ] Asmin Gold over here. I swear to God like everything's politics with you, isn't it? Maggoteers" — 01:08:54, Phantasm of Sacred Scream Fortress (9xqfVzKMtZE)</dd>
+<dt>Why</dt><dd>It's the political doctrine in miniature — cartoon name, no pundit cadence — and the room will quote the noun by Friday.</dd>
+<dt>Do</dt><dd>Next time chat gets repetitive, pin "Maggoteers" as the label, escalate to one absurd physical image, then stamp "this never happened." Never explain the word.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The show is drifting from "gaming stream with a chat" to "late-night talk show that happens to have TF2 on." Delayed Fate 02:02:01 ("Not enough addressing, too much monologue, not uh not enough dialogue") and Phantasm 00:51:20 ("I need dialogues... multi-prompt chat GPT super duper prompt") are both him asking the room to talk back. Cheapest test: one 10-minute dialogue block, wheel picks a single viewer, no bit, one real question on mic, then snap back to gameplay before it gets sincere. If chat carries it, that's the new segment.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The milk spill got told twice inside five minutes: "Spilling milk all over the place. Now there's milk in my phone on my phone. I got a milky beverage. I got a milky phone." — 00:55:57, and "this shit's probably going to break cuz I spilled [ __ ] milk on it" — 01:00:03, both Delayed Fate. Tighter version: one 30-second milk court — the keyboard and the phone are defendants, chat sets the fine in points, and the incident never gets told a second time.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>When you say you need dialogue, not monologue — do you want chat talking back, or do you want somebody in the room talking back?</p>
+<p>---</p>
+</section>
+<aside class="note">COVERAGE NOTE: A newer VOD exists — Blue Season, IHlh_qV7vN0 (2026-11-17) — but neither the /watch/ nor /live/ public page exposes a transcript section, so it adds no receipts. Nothing was invented to fill the gap.</aside>
+</div>
+<div class="run">
+<div class="run-label">SECOND RUN — 12:38 EST. New captioned source pulled: Veterans Day, fHIsJM358mQ (2026-11-12), 2,894 segments, 0:01–6:25:11, saved to raw/yt_veterans_day.txt. Blue Season and Friday the 13th (6puu22mg3FQ) still expose no transcript section; Chill Killa (12ggvP8wpeA) has one but is older than Veterans Day. &middot; 2026-11-17.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Veterans Day is him running a bank, a courtroom and a cheese cult while claiming he's just killing time. Chat keeps handing him the levers — the tax is their fault, the eggs are theirs to lose, the cheese is apparently sacred — and he keeps insisting he didn't build any of it.</p>
+</div><h3>5 PLAYS</h3><div class="plays">
+<article class="play"><h4>Because of You Guys</h4><dl>
+<dt>Receipt</dt><dd>"Why' I make the tax so high? Oh, yeah. I know why. Because of you guys. Because of you guys." — 06:09:32, Veterans Day (fHIsJM358mQ)</dd>
+<dt>Why</dt><dd>The point economy already speaks in taxes; this lets him punish chat and blame them for it in one breath.</dd>
+<dt>Do</dt><dd>Wheel sets a "chat tax" on every point payout. Read the number, blame chat by name, hand over the points. Never lower the tax.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Rich Person's Bail</h4><dl>
+<dt>Receipt</dt><dd>"I have so many points. I could just buy I'm like every other rich person. I can just spend money and get out of jail." — 00:38:02, Veterans Day (fHIsJM358mQ)</dd>
+<dt>Why</dt><dd>He's judge, jailer and bail bondsman in one bit — the slouch presiding over a corrupt little economy.</dd>
+<dt>Do</dt><dd>Point jail: chat pays to sentence someone, the accused pays bail in points, and he always declares himself "like every other rich person." Verdict is "I'm the judge. Someone take his points. Someone rob him quickly." (00:40:04)</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Cheddar Queen</h4><dl>
+<dt>Receipt</dt><dd>"Hwin's willing to make an exception with the Cheddar Queen." — 02:45:47, and "Okay, I'll take it back. It's only about the cheese." — 03:06:23, Veterans Day (fHIsJM358mQ)</dd>
+<dt>Why</dt><dd>Chat names a thing, he commits to the noun, then punctures the meaning — the house rhythm in twelve seconds.</dd>
+<dt>Do</dt><dd>Wheel crowns a Cheddar Queen for the next cheese round, gives the cheese a title, ends the segment on that exact reversal. No explanation.</dd>
+<dt>Cost</dt><dd>needs chat</dd>
+</dl></article>
+<article class="play"><h4>Gabe's Final Chance</h4><dl>
+<dt>Receipt</dt><dd>"Gabe, I will give you one final chance before you get thrown into the lake indefinitely. Thrown into the pond." — 00:24:06, Veterans Day (fHIsJM358mQ)</dd>
+<dt>Why</dt><dd>Gabe refunds everything and never catches consequences; probation finally gives the bit a clock.</dd>
+<dt>Do</dt><dd>Three-strike counter for Gabe on screen. Each time chat gets on his nerves, deliver the pond threat, do "My deepest condolences to everyone who love Gabe," then resurrect him next segment.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Lemon Party, Mikey Only</h4><dl>
+<dt>Receipt</dt><dd>"Only Mikey can do it. I I promise you don't want to look it up. So, [music] just go to Lemon Party." — 03:35:15, Delayed Fate (sUxGLH7raBI)</dd>
+<dt>Why</dt><dd>A frontier-internet trap aimed at the one cast member who'll actually fall for it. Zero research, pure 2000s trolling.</dd>
+<dt>Do</dt><dd>One cursed site per stream that only Mikey is allowed to visit. Wheel picks the site; Mikey reports back live; nobody else is allowed to look.</dd>
+<dt>Cost</dt><dd>needs Mikey</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Eggs are becoming a second currency and he's already talking like a central bank: "everyone that has your eggs, either spend them or I'm going to migrate them" (02:02:53, Veterans Day). Cheapest test: next stream post one egg exchange rate on screen, give chat one "migration" deadline, let the wheel set the rate. If chat starts arguing about the rate instead of playing, the show has a central bank now.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The spy-hacking accusation ran from "These spies think you're really doing something" (02:14:16) to a twenty-minute-later shrug: "Okay, I need to come clean. The spy on our team, he was not hacking." — 02:34:58, and "The spy on our team was not hacking. I may have lied about that." — 02:35:09, Veterans Day (fHIsJM358mQ). Tighter: accuse and revoke in the same breath — "he's hacking. This never happened." — then snap back to the game. One line, no trial.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>Drew, you kept the free-points TTS bug because "It's fixed, but it was better times." (00:43:11, Veterans Day) — if a broken machine is funnier than a working one, why fix any of it?</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-18" data-src="2026-11-18.md" data-title="2026-11-18"><h1>2026-11-18</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-18.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-18.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>The show's holding court now: chat's on trial for crimes from centuries ago, the butter pledge is in default, and Drew is the judge, the defendant, and the guy who wrote the rules. The reaction block is draining his battery, so the bits are getting sharper — less "I don't know what to say," more "Sire Drew Augustus the fifth."</p>
+</div><h3>5 PLAYS</h3><div class="plays">
+<article class="play"><h4>No Butter Being Spread<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"Y'all promised to spread me around like butter. And look at us. There's no butter being spread." — 00:10:21, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>The butter CTA is house canon; calling it a broken promise turns a thank-you into a troll debt chat can't wriggle out of.</dd>
+<dt>Do</dt><dd>Open next stream with the butter ledger — "last Wednesday, zero spreads, that's on you" — then let points buy a "spread" and make a production of logging each one.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Don't Join Team Blue<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"They say don't join team red. Don't join team red. I say don't join team blue. How about that?" — 04:36:14, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>He turned the show's own title into a conspiracy theory, then flipped it. That's the channel arguing with itself.</dd>
+<dt>Do</dt><dd>Put the flip on a wheel: each round chat spends points to pick which color is forbidden next, and he delivers the same "how about that?" deadpan every time the verdict changes.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Sire Drew Augustus the Fifth<span class="badge badge-onetime">ONE-TIME</span></h4><dl>
+<dt>Receipt</dt><dd>"Sire Drew Augustus the fifth has thou watched and feast thy [music] eyes on the grand episode named Don't Join team ready part 9, act two, made by Sire Daftington Spunky the first." — 05:59:58, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>He already falls into court titles when a viewer asks a straight question. It's a character voice with receipts, not a costume.</dd>
+<dt>Do</dt><dd>Next time a chat member asks anything, answer in herald — "Sire &lt;name&gt; the First, thy question is heard" — and let points buy a knighthood with a title he has to read aloud.</dd>
+<dt>Cost</dt><dd>zero prep</dd>
+</dl></article>
+<article class="play"><h4>Packet of Fudge Court<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"Calling the judge. I'm calling the judge. I'm getting my packet of fudge" — 06:24:41, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>Judge and jail are already the point system's vocabulary; the fudge is the absurd image that makes it a bit instead of a rules explanation.</dd>
+<dt>Do</dt><dd>Call the judge next stream over something tiny a viewer did, sentence them for "crimes centuries ago," and eat the fudge on camera during sentencing. The fudge is the gavel.</dd>
+<dt>Cost</dt><dd>one prop</dd>
+</dl></article>
+<article class="play"><h4>CIA Water<span class="badge badge-validated">VALIDATED</span></h4><dl>
+<dt>Receipt</dt><dd>"I drank some of that CIA water. I drank some of that CIA water." — 00:32:01, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>Anita sabotaging the drink is canon, and the Flint-to-adlibs spiral is his rant architecture landing on a physical image.</dd>
+<dt>Do</dt><dd>Have Anita slide him a labeled "CIA water" mid-stream; every sip triggers an invented adlib urge and a one-line conspiracy, and chat spends points to make it happen again.</dd>
+<dt>Cost</dt><dd>one prop</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The reaction/video-request block is turning into a second show with its own court language — Sire Drew, the judge, the fudge — because the movie mode "took too much of my energy out" (06:41:19, Blue Season IHlh_qV7vN0) and he reached for a character to carry it. Cheapest test: next video-request round, announce "court is in session" before the play, let chat spend points to try one viewer for crimes from centuries ago, and see if the room picks up "judge" and "fudge" on its own. If they quote it back, the frame is real; if not, drop it and don't explain dropping it.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The "check the VOD" shrug — "I guess check out the VOD, mister" — 06:00:30, Blue Season (IHlh_qV7vN0; line runs on at 06:00:40) — burns a royal-court setup that had just landed. Tighter: keep the court voice and sentence him on the spot — "Absenteeism. Sentence: rewatch. Court's in session, Sire." Same answer, now a bit.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>When you call the judge next stream, is the packet of fudge evidence or a bribe?</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-19" data-src="2026-11-19.md" data-title="2026-11-19"><h1>2026-11-19</h1><div class="kicker">DAILY CARD / 2 RUN(S) &middot; source: 2026-11-19.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-19.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Chill Killa's first fifteen minutes is a war with Gabe Newell fought entirely through point redemptions, and the horror closer ends with him cheesing a puzzle instead of fighting anything. The games are the stage now; the economy's characters are the show.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Gabe's Escalation Ladder</h4><dl>
+<dt>Receipt</dt><dd>"Pull back your men or you will see consequences you've never even assumed before. Do you understand this?" — 11:33, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>He already improvised the whole war arc — ultimatum, villain Gabe ("I'm deleting all games and items," 12:40), shrimp possession (13:01), then benevolent "Gabling" giving everyone unusuals for free (13:35). Not the lake probation bit; this is the conflict ladder.</dd>
+<dt>Do</dt><dd>When chat spends points to attack him — media request, soundboard, whatever — answer as Gabe and climb one rung per round: denial → ultimatum → physical absurdity → sudden generosity. Never explain the ladder. End every war with "this never happened."</dd>
+<dt>Energy</dt><dd>character work — the ultimatum register costs him; run it in bursts, not all night.</dd>
+<dt>Cost</dt><dd>zero prep, needs chat to fire the first shot.</dd>
+</dl></article>
+<article class="play"><h4>The Beverage Embargo</h4><dl>
+<dt>Receipt</dt><dd>"She's like, 'You don't deserve any beverages, ma'am.'" — 13:56, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>Anita already sanctioned the drink supply and he already played diplomat to a mute off-mic power ("She's mute and she's in my head [music] permanently," 14:28). The ensemble is the show; this rides the active drink-adlib canon without touching the settled economy.</dd>
+<dt>Do</dt><dd>When the cup runs dry, announce the embargo deadpan and give chat one diplomatic update per refill attempt. The Arizona iced tea reveal (14:15) is the evidence exhibit. Chat watches him negotiate; they don't get to buy the drink.</dd>
+<dt>Energy</dt><dd>riffing — a running grievance, no character to hold.</dd>
+<dt>Cost</dt><dd>zero prep; Anita is already the embargo.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The point economy is accreting into one legal universe. Chill Killa had a "book of laws, a justice system" and a named judge at 9:04 — a week before Blue Season's fudge court. Add the settled docket and Gabe-as-defendant and the theory writes itself: the show is drifting from variety stream to serialized late-night court, where every redemption is a case and the butter ledger is the ratings system. The room already archives by timestamp; give it a semester and they'll be citing precedent.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The wheel apology loop. Receipt: "I need to get these off the wheel. I thought I already did. I must have not updated. Please forgive me, Mikey." — 2:24:07, Chill Killa. He apologized for stale wheel entries mid-spin, then apologized again at 2:27:51. Tighter version: announce his own burn rule once at the top — "whatever gets spin for each night gets off the wheel and it resets every night" (2:23:42) — then never apologize for a stale entry again. A ghost entry is a bit ("the wheel's haunted"), not a maintenance ticket. Removes the admin work from the chaos.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+<p>---</p>
+<p>Sources: <code>raw/yt_chill_killa.txt</code> (captured 2026-11-19), <code>raw/yt_blue_season.txt</code>, <code>idea-desk/projects/validated-plays.md</code>, both ledgers (14-day skip window honored), <code>raw/COMMENTS-SUMMARY.md</code>, SUPER SEO (only the archived 11-18 GTA 6 Eve pad; nothing new), <code>SIGNAL/INVENTORY.md</code> (no tech needed for tonight's levers). Skipped as logged: Gabe's Final Chance, Packet of Fudge Court, No Butter Being Spread, CIA Water, Anita's Alt Account, Lemon Party Mikey Only, and the rest of the 11-17/11-18 rows.</p>
+<p>---</p>
+</section>
+</div>
+<div class="run">
+<div class="run-label">SECOND RUN — 10:29 EST &middot; 2026-11-19.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, the back half of Chill Killa is an economy special nobody scheduled: a jackpot gets named, burned on an hour of cheese, and audited on the way out. The ledger is writing the show now; the games are just where it films.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Bookie Bucks</h4><dl>
+<dt>Receipt</dt><dd>"Big bucks. Funny money. Bookie bucks." — 2:39:51, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>Mikey hit the scratch-card jackpot — "Mikey just got the jackpot. Mikey, how do you keep getting these?" (2:34:07) — and Drew named the currency on the spot, then admitted he forgot the slot game existed (2:34:33). The machine he forgot he built is minting money with its own slang.</dd>
+<dt>Do</dt><dd>Next jackpot, run the celebration he already described — confetti and "hail horns" (2:34:17), vine booms included — name the payout in bookie bucks, then ask the winner one question: what are you burning it on. Mikey spent two-thirds of his on an hour of Cheese Rolling (6:30:10). The burn is the content.</dd>
+<dt>Energy</dt><dd>riffing — play-by-play plus one deadpan audit question; no character to hold.</dd>
+<dt>Cost</dt><dd>zero prep; the vine booms already fired live. A confetti overlay is not in Signal's inventory — don't assume it exists.</dd>
+</dl></article>
+<article class="play"><h4>The Cheese Is an Entity</h4><dl>
+<dt>Receipt</dt><dd>"Oh, the cheese is now its own entity and we must capture it. This is honestly fun. This is a better game mode. I think" — 6:19:23, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>In one session the cheese went from "Don't touch the cheese" (5:39:53) to theology — "There's probably a god for cheddar" (5:52:37) — to a sovereign being, and by VET he was still defending it: "That's my cheddar" (3:14:09, fHIsJM358mQ). The dairy is already ensemble; it just hasn't been introduced.</dd>
+<dt>Do</dt><dd>Next Cheese Rolling night, give the wheel one status report per round like a wildlife segment — where it is, who's touching it, what it wants. Chat addresses the cheese, not Drew. The ant-colony line is the tone: "We must grab the cheese together. Use any body part" (5:44:35). Never explain the bit.</dd>
+<dt>Energy</dt><dd>character work — the cheese stays a dignitary all night; costs him a straight face.</dd>
+<dt>Cost</dt><dd>zero prep; the game is already in rotation.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>House money behaves different. Mikey burned two-thirds of a ~2,000-point jackpot on an hour of Cheese Rolling without a flinch (6:30:10), and on VET Drew mourned the patched free-points TTS bug: "It's fixed, but it was better times" (0:43:11, fHIsJM358mQ). Theory: the show is drifting into a two-tier economy — windfall points exist to be burned on spectacle, earned points get hoarded like dignity, and the wheel is the exchange rate. Drew's already theorizing it himself mid-cheese-roll: the weak need "the eventual win every now and then" to keep the top from running away (6:29:21). The docket will get funded by bookie bucks; the butter ledger is where the two currencies meet.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The pre-media apology loop. Receipt: "Now to you probably you don't care but I do because I I got [ __ ] I need to do. I can't be here till 6:00 in the morning [music] watching a a movie." — 3:16:36, Chill Killa. Chat queued a long video and he litigated the runtime for three minutes, then spent another four re-warning the room about Obey the Walrus before playing it (3:19:44–3:24:18). Tighter version: decide once — watch, trim, or skip — say the warning once, sincerely, and play. The care stays; the re-litigation goes. Five minutes back per media block, zero bits lost.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+<p>---</p>
+<p>Second-run sources: <code>raw/yt_chill_killa.txt</code> (back-half mine), <code>raw/yt_veterans_day.txt</code> (bet + cheddar receipts), both ledgers (14-day skip honored, incl. the hub's Mikey Put That Down / Hog Rider Got Nerfed), SUPER SEO (cheese/jackpot hits sit only in SEO LOCKED metadata — unused), Friday the 13th /live/ re-check, <code>SIGNAL/INVENTORY.md</code> (no tech needed).</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-20" data-src="2026-11-20.md" data-title="2026-11-20"><h1>2026-11-20</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-20.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-20.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, the bot that runs the economy died on air and nobody noticed for fifteen minutes — then the same night he called a lucky win nepotism and renamed a point grab a "migration." The machine is the bit; he's been doing the audit voice without naming it.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>The Eggbot Funeral</h4><dl>
+<dt>Receipt</dt><dd>"Goodbye, Eggbot. Everyone say goodbye to Eggbot. He's never showing up again." — 21:06, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>He declared him dead at 20:57 ("You're dead and I'm never turning you back on. You're permanently dead."), held the funeral, then at 22:13 admitted "I I know this other method to get him up and to work him." At 36:19: "See now when I turn Eggbot off, no one wants to do the redeem stuff." The death is fake; the dependence is real.</dd>
+<dt>Do</dt><dd>Next Eggbot hiccup, run the funeral — eulogy, room saying goodbye, then the deadpan reveal that he has a restart method. Under two minutes. Closer is the 36:19 line: kill the bot for thirty seconds, watch redemptions die, say it out loud. Never explain.</dd>
+<dt>Energy</dt><dd>character work — funeral voice for a bot, then flat reveal; costs him a straight face.</dd>
+<dt>Cost</dt><dd>zero prep; needs Eggbot already running.</dd>
+</dl></article>
+<article class="play"><h4>Point Migration</h4><dl>
+<dt>Receipt</dt><dd>"4K eggs. Sounds like nepotism for sure. Did you get special treatment or just an unfair advantage with that lobby bill?" — 6:23:10, Chill Killa (12ggvP8wpeA)</dd>
+<dt>Why</dt><dd>Mikey got lucky and Drew went straight to audit — "I may have to get hit with something called tax. You know what taxation is?" (6:23:23) — then at 6:24:30 softened the grab: "I think we just keep the points. I'll do a little point migration." Nepotism accusation into euphemism in ninety seconds. Distinct from the banked Tax Audit Night: no IRS character, just language laundering.</dd>
+<dt>Do</dt><dd>Whenever anyone wins big, run the two-beat — accuse them of special treatment, then announce the outcome as a bureaucratic euphemism: a "migration," a "reallocation," a "resource adjustment." Deadpan. Never say "I'm taking your points." The word is the joke.</dd>
+<dt>Energy</dt><dd>riffing — no character, just the straight face on absurd vocabulary.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The economy is becoming cast. The wheel gets argued with, "Who put this thing together?" is an old impersonation callback, and now Eggbot gets a funeral while his outage is treated as a community event. Theory: the next evolution isn't a new game or redemption — it's Drew negotiating with his own machinery as an ensemble member. The ledger already funds it; the bot just needs a personality arc.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The "I'll do the meme" loop. Receipt: "I I think I know what he's trying to do. Here, everybody. I I I'll do the meme. I'll do the meme." — 36:57, Chill Killa (then "Hold up. I'll do it. One second." at 37:06). He promises a bit three times, never lands it, chat waits through the dead air. Tighter: say it once and do it, or cut it. Ten seconds back, zero bits lost.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+<p>---</p>
+<p><strong>Receipts:</strong> every quote verified verbatim-contiguous against <code>raw/yt_chill_killa.txt</code> at the cited timestamps (auto-caption <code>[music]</code> markers elided only). Coverage gap stands: Friday the 13th (<code>6puu22mg3FQ</code>) still has no transcript on /live/. No VOD newer than Chill Killa. Hub portal untouched — this is the home card only.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-21" data-src="2026-11-21.md" data-title="2026-11-21"><h1>2026-11-21</h1><div class="kicker">DAILY CARD / 2 RUN(S) &middot; source: 2026-11-21.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-21.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, Blue Season's whole defense is a roster of invented suspects: slander man did it, a spell made him do it, and he's never once been scared in his life. Chat's job shifted from heckling the show to catching the show lying to itself.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Slander Man</h4><dl>
+<dt>Receipt</dt><dd>"That's slander man speaking. That's some type of spell that I would never do that." — 17:50, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>He claimed "I'm never nervous, never scared" (17:50), blamed the embarrassing bit on a named villain and a spell, then repeated the denial five hours later — "I'm never scared. I'm never nervous. Never scared. Look at me" (5:36:36). Same family as "this never happened," but with a face and a name.</dd>
+<dt>Do</dt><dd>Every jump scare or botched bit, blame slander man, call it a spell, insist you're never nervous. One line, deadpan, then back to the game. Chat calls it out; you double down. Never explain who slander man is.</dd>
+<dt>Energy</dt><dd>character work — an accused-man voice that costs a straight face right when the scare lands.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>They Call Me the Moon</h4><dl>
+<dt>Receipt</dt><dd>"I'm a bit of a trends setter. Let's just say that. They call me the moon the way I control the wave." — 2:19:24, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>Called out for copying Bill Burr, he flipped it in one breath — "You're basic, man" (2:18:57), "I've never once stolen anyone's thing ever... I'm the one who gets stolen from" (2:19:17), then the moon flex. The self-aggrandizement is absurd enough to be a character, not a brag.</dd>
+<dt>Do</dt><dd>Any time chat says you stole a bit, a quote or a game, run three beats: you're quoting me, you're basic, I'm a trends setter — then the moon line. Deadpan. Never address the actual accusation.</dd>
+<dt>Energy</dt><dd>character work — unwarranted-confidence voice; costs the laugh he'd normally break into.</dd>
+<dt>Cost</dt><dd>zero prep; needs chat to cry copycat.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Both levers are the same machine: Drew casting himself as a character who can't be wrong — never scared, never copied anyone, always the trendsetter. Theory: the trolling engine is flipping. The old show was Drew dunking on chat; the new one sets Drew up as the straight man and lets chat catch him lying. Every "I've never once..." is an open goal. The room already archives by timestamp; now it'll archive the receipts where he contradicts himself. That's a game chat can play without spending a single point — and it runs on the one thing the economy can't buy, memory.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The credits-apology spiral. Receipt: "I thought that was in credits. I'm stupid. I'm sorry. I'm over here. I'm not looking at what just happened." — 3:50:39, Blue Season. He apologized again at 3:50:48 ("Okay, my bad"), 3:51:05, and 3:51:12 ("Okay, everyone, I apologize") — roughly thirty seconds of sorry for misreading a reaction video. Tighter: one "my bad, credits got me," then keep watching. Removes the spiral, keeps the reaction.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+<p>---</p>
+<p>Sources: <code>raw/yt_blue_season.txt</code> (all receipts; <code>grep -cF</code> contiguity = 1 on each), both ledgers (14-day skip honored — no Slander Man / moon / basic / credits play logged in either), <code>validated-plays.md</code> (both levers NEW, not re-serving a VALIDATED/ONE-TIME bit), <code>03-PERSONA-MODEL.md</code>, <code>04-IDEA-BANK.md</code>, <code>COMMENTS-SUMMARY.md</code>, <code>SIGNAL/INVENTORY.md</code> (no tech needed tonight). Newest VOD <code>i-cLHOfiWmI</code> re-checked on /live/ and /watch/ — no transcript; coverage gap. Hub untouched — home card only.</p>
+<p>---</p>
+</section>
+</div>
+<div class="run">
+<div class="run-label">SECOND RUN — 19:44 EST &middot; 2026-11-21.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, Blue Season keeps handing you a crown and having you toss it in the same breath — big government watching chat one minute, "I love spies" three seconds after "kill all spies." The funniest thing on the show is how fast you'll abandon a position you just claimed.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Big Government</h4><dl>
+<dt>Receipt</dt><dd>"Maybe you know what? Maybe I'm big government now." — 8:47, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>You were building a fake surveillance state over chat — a "flot camera" to keep y'all in check, "the only way I could defend myself" — which is the tax/audit/judge authority engine in a new costume.</dd>
+<dt>Do</dt><dd>Any time chat gets loud, announce you're putting up a camera to keep them in check, do a deadpan big-government voice, escalate to one absurd surveillance image, then stamp it "this never happened." Never actually moderate.</dd>
+<dt>Energy</dt><dd>character work — an authority voice that costs the laugh you'd normally break into.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>I Love Spies</h4><dl>
+<dt>Receipt</dt><dd>"Spies, I take it back. I love spies." — 55:04, Blue Season (IHlh_qV7vN0)</dd>
+<dt>Why</dt><dd>You reversed mid-rant — "How can I hate spies but want to kill all inches? I I got to make a compromise here" — then reversed again thirty seconds later ("I take it back. Kill all speed"). The flip is the bit, not the stance.</dd>
+<dt>Do</dt><dd>Any time you're committed to a hard take on spies, chat or a game, run the pivot: "I take it back, I love [it]," hold it one breath, then "I take it back" to the original. Deadpan. Never acknowledge you flipped.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the reversal straight-faced instead of laughing at it.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Both levers are the same machine: authority as a disposable costume. You put on big government, the judge, the scrumpy king, then dump the role the second it stops being funny — spies go from "kill all" to "I love spies" in one breath. Theory: the show is cycling power roles faster than it can name them, and the comedy lives in the whiplash, not the role. Chat keeps offering new titles because the crown is never worn long enough to get old — the cheapest game in the show is handing you a role and watching you immediately abdicate.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The two-movie watch-along. Receipt: "That kind of took too much of my energy out." — 6:41:19, Blue Season. You closed a six-hour show whose back half was two films stitched together ("we watched more than a movie," 6:41:43) and admitted it left you in a "movie mood." Tighter: one reaction as a cold open, then back to TF2. Removes the mood-crash, keeps the chat-driven request bit.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+<p>---</p>
+<p>Sources: <code>raw/yt_blue_season.txt</code> (all receipts; <code>grep -cF</code> contiguity = 1 on each), both ledgers (14-day skip honored — neither play logged in either), <code>validated-plays.md</code> (both NEW, not re-serving a VALIDATED/ONE-TIME bit — Spy Court is a separate banked idea), <code>04-IDEA-BANK.md</code>, <code>03-PERSONA-MODEL.md</code>, <code>COMMENTS-SUMMARY.md</code> (no echo of these bits), <code>SIGNAL/INVENTORY.md</code> (no tech needed). Newest VOD <code>i-cLHOfiWmI</code> re-checked on /live/ — still caption-less. Hub untouched — home card only.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-22" data-src="2026-11-22.md" data-title="2026-11-22"><h1>2026-11-22</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-22.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-22.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, the new night already has a voice: you don't argue with chat anymore, you file them under "malfunction" and move on. Then a weapon name offends you for four seconds and you've caved and greeted it like a landlord.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Major Malfunction</h4><dl>
+<dt>Receipt</dt><dd>"Y'all got some like major malfunction going on here tonight, huh?" — 2:39:52, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You said it four separate times in one night — 35:13, 1:12:19, 2:38:24, 2:39:52 — that's a diagnosis, not an insult.</dd>
+<dt>Do</dt><dd>Any time chat gets loud, run a fake system check in a flat dispatcher voice: "Y'all got some like major malfunction going on here tonight, huh?" then name the specific fault ("screw loose," "input delay," "crout in the gallbladder"). Never address what they actually said.</dd>
+<dt>Energy</dt><dd>character work — the deadpan diagnostic costs the laugh you'd get from just telling them to shut up.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>That's What We're Calling It Now?</h4><dl>
+<dt>Receipt</dt><dd>"I thought it was a butterfly knife, right? Just know what the Okay, it's a butter knife. Hi, it's a butter knife." — 2:30:32, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You protested a game's weapon name, then adopted it instantly with a greeting — community authorship with the fight drained out of it.</dd>
+<dt>Do</dt><dd>Any time chat or a game names something, protest once ("oh, that's what we're calling it now?"), then immediately use the new name with a flat "Hi, it's a [name]." Never win the argument.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the capitulation straight-faced instead of laughing at it.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Last desk's theory was authority as a disposable costume. This night upgrades it: you stopped wearing roles and started issuing paperwork. Delay the multiplayer two years, call the cops on a viewer, diagnose the room with a malfunction, rename a knife and greet it. Every gripe now gets an official answer — a sentence, a form, a verdict — and the joke is that none of it has to be true. The point system already taught chat that tax and audit are the native language; the show is drifting toward being a department, with you as the clerk who insists the computer made the decision.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The DSX over-explanation. Receipt: "I know. Everyone's like, 'When's the TF2 sex update? When is it happening? The Day of Sex is not here just yet.'" — 2:24:06, Grand Theft. You spent a full minute pre-translating a pun for "the gooners," then translated it again at 2:22:50–2:22:59 ("And I said DSX, not day sex. To to those who get that confused every time" — spans two caption segments). Tighter: say the pun once, let chat stay confused, never translate it.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-23" data-src="2026-11-23.md" data-title="2026-11-23"><h1>2026-11-23</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-23.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-23.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, you spent eight hours treating the future like a customer-service desk and the present like a defective product. The show's native tongue is now forecasts, verdicts and product reviews — nobody asked for any of it, which is exactly why it works.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Dead Pigeon, Car Battery</h4><dl>
+<dt>Receipt</dt><dd>"It'll be released for the PlayStation 6 which is actually a dead pigeon glued to a car battery." — 13:05, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You announced GTA 7 like a product launch and landed on roadkill hardware; one line earlier you called it "a middle-aged alcoholic having to pay taxes 24 seven" (12:57), which is the point system's vocabulary wearing a suit.</dd>
+<dt>Do</dt><dd>Keep a standing "next GTA prediction" corner. One prediction per GTA-talk night, delivered dead serious, ending on a physical object nobody would bolt into a console. Chat pays points to put the prediction on the docket — subject only, no sides, settled economy. Never explain the object.</dd>
+<dt>Energy</dt><dd>character work — the flat launch-presentation voice costs you the laugh you'd get from just calling it stupid.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>We've Been Needing This</h4><dl>
+<dt>Receipt</dt><dd>"We've been needing this sledge for a minute. Are you kidding me?" — 7:04:18, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You hyped the sledge on pickup, then spent the next 48 minutes deflating it — "a little bit disappointed" (7:20:45), "just it's too OP" (7:39:08), "it just gave me nothing" (7:52:05). That's a shape, not a complaint.</dd>
+<dt>Do</dt><dd>Any unlock chat has been waiting on gets exactly two beats: one hype line on pickup, then a flat deflation the first time you use it. "We've been needing this [thing] for a minute." Then, immediately, "A little bit disappointed by that." Never stay excited about an item for two uses in a row.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the whiplash deadpan instead of laughing at yourself doing it.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Last desk called this a department with you as the clerk. This night shows the clerk is starting to speak in commands: "Exclamation point bug." (3:39:00), "exclamation point nutted by Dragon X" (52:43), "X point P" (24:47). The redemption menu is becoming your grammar — profanity routed through chat syntax, verdicts issued as patch notes, future consoles delivered as product launches. Where it goes: the rants stop being complaints and start being changelogs. Chat won't argue with you; they'll file a bug report. You already installed the menu, so the bit is free.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The door-liability essay. Receipt: "That's probably why they made a whole lot of automatic doors. You think it's for convenience?" — 53:08, Grand Theft. You kicked a troll at 52:52, then took the better part of a minute through medical bills, a public-health theory about doors, and the warnings on bleach bottles. Tighter: land "don't let the door hit you" and cut straight back to the game. Same bit, half the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-24" data-src="2026-11-24.md" data-title="2026-11-24"><h1>2026-11-24</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-24.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-24.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, last night you ran the show like a pawn shop that refuses to buy anything — every offer gets a cajillion, every grind gets a saint, nothing has a price. Gabe's on his yacht, Eddie's the emo baddaddy, and the gun belongs to a dead brother; you're the only one on payroll.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Billion Cajillion</h4><dl>
+<dt>Receipt</dt><dd>"You could give me 1 billion cajillion. You could give me the planet and I'm saying no. You could be Gabe Newle and say I'll give you the keys to Steve. I don't care. No." — 1:04:53, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You refused to sell a gun you'd just crowned a prized jewel, with "rest in peace to my brother" (1:04:44) attached — the refusal climbed three rungs and never named a real price, which is a bit, not a haggle.</dd>
+<dt>Do</dt><dd>Any time chat wants something you're attached to — an unlock, a redeem, a title — declare it priceless and refuse an escalating ladder of absurd offers in the same flat voice: "a billion cajillion," "the planet," "the keys to Steve." Never name a number, never cave. Chat can put an offer on the docket (subject only, settled redemption); it gets refused on air.</dd>
+<dt>Energy</dt><dd>character work — the deadpan refusal costs the laugh he'd get from just saying no.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>The Emo Baddaddy</h4><dl>
+<dt>Receipt</dt><dd>"Remember, you're doing this for Eddie. You're doing this for the emo baddaddy." — 7:17:17, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>Mid-Silver-Pines you justified a puzzle grind by naming the vanished musician twice, then kept adding beneficiaries — "You're doing this for the horsey, for the brony community" (7:17:22). The escalation was already there.</dd>
+<dt>Do</dt><dd>Any time a game task turns tedious, justify it in one dead-serious line naming an absurd beneficiary: "You're doing this for Eddie. You're doing this for the emo baddaddy." Add one new beneficiary per minute of grind, never repeat one, never break to explain.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the ceremony deadpan while the task stays boring.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The ensemble is going absentee. Gabe is "on his yacht, eating some shrimp, dipping it in some jumbo sauce" (2:21:45); the gun has a "rest in peace to my brother" attached (1:04:44); a whole Silver Pines grind is for a musician who vanished; and for one stretch there was "a second Mikey" (43:14). None of them are in the room. Theory: the show is drifting into a talent agency for people who aren't there, with Drew as the only one on payroll — every bit becomes a status report filed on somebody else's behalf. He's already doing the voice.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The scout self-pity loop. Receipt: "I just know why. I I just don't know why I'm not allowed to play scout." — 3:25:35, Grand Theft. He followed with "It's like no no no no no no." (3:25:46) and "I die immediately." (3:25:49), then circled it again. Tighter: one line — "scout kills me instantly" — then keep playing. Same complaint, a third of the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-25" data-src="2026-11-25.md" data-title="2026-11-25"><h1>2026-11-25</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-25.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-25.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, you've stopped arguing with chat and started taking meetings with the furniture — a control panel gets dressed down for its button order, a puddle gets its own news anchor. The show's a staff meeting you're running alone, in character, with nobody else in the building.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Here's Steven Waters and Sunshine Melody</h4><dl>
+<dt>Receipt</dt><dd>"And speaking of water, here's Steven Waters and Sunshine Melody." — 4:52:45, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You spun a throwaway "water under the bridge" into a fake local-news handoff with two invented weather people. The talk-show voice arrived unprompted, which is the only kind that works.</dd>
+<dt>Do</dt><dd>Any game line, chat word or prop that hands you a common noun gets a flat news-anchor pivot: "Speaking of [noun], here's [absurd name] and [absurd name]." One line, never reuse the names, never explain who they are. Chat can put the noun on the docket (subject only, settled economy) and you anchor it.</dd>
+<dt>Energy</dt><dd>character work — the straight news voice costs the laugh you'd get from just calling the line stupid.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>Is He Talking to Me? Yes. Yes. Yes.</h4><dl>
+<dt>Receipt</dt><dd>"The buttons need to be pressed in the right order. Not your order. The right order. Is he talking to me? Yes. Yes. Yes." — 5:01:50, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You took a Silver Pines control-panel hint as a personal dressing-down and answered it out loud — a machine got a reprimand and you argued back.</dd>
+<dt>Do</dt><dd>Any game prompt, tutorial line or NPC instruction gets treated as a reprimand aimed at you. Repeat it back flat ("Not your order. The right order."), confirm three times ("Is he talking to me? Yes. Yes. Yes."), then demand the missing info. Never follow the instruction the first time.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you stay in the argument with the machine instead of laughing it off.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Last desk called it a talent agency for people who aren't here. This night adds a broadcast tower: the news handoff (4:52:45), the curtain-tugging next-show promo — "p pulling some strings, behind the scene, pulling some strings, puppeteering it up" (4:25:40) and "they better get prepared for it because it's going to happen regardless" (4:25:48) — and the lost-customer product review (3:44:27). Theory: he's building a station inside the stream, and every game line is now a segment with a host, a promo and a complaints desk. The tell is "puppeteering it up" — he wants to be the guy pulling the strings, except the only strings are attached to his own show.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The Wife Sim double-tell. Receipt: "I waited 13 years to play Wife Sim when I could have just got a wife." — 1:39:39, Grand Theft. You landed it at 1:37:14 ("wife simulator game instead of me actually getting a wife. It's been 13 years") and re-delivered it two and a half minutes later to a fresh batch of chat. Tighter: say it once, let "I say this in a joking matter." (1:37:23) close it, move on. Same bit, half the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-26" data-src="2026-11-26.md" data-title="2026-11-26"><h1>2026-11-26</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-26.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-26.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, you spent four hours calling your teammates bots, then delivered a eulogy for a video-game cowboy who ghosted you. The show's a casting call now where nobody's real enough to stay — you're the only one with a mouth, so you gave everyone else one line and one job.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Vibe-Coded Teammate</h4><dl>
+<dt>Receipt</dt><dd>"I got a vibe coded teammate who's somehow doing the best." — 36:28, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You took the oldest TF2 complaint — the rando who outplays you — and upgraded the insult to "vibe coded," then doubled down with "I would rather have Claude code" (1:52:56). Same "who put this thing together?" tic, aimed at a bot theory.</dd>
+<dt>Do</dt><dd>Any time a teammate or chat member does something inexplicable, declare them a "vibe-coded teammate" and read their role like patch notes — "vibe-coded medic, heals nothing." Never confirm they're a real person; if they answer back, that's the tell.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit, you stay in the lobby argument instead of laughing it off.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>We All Need Help Sometimes</h4><dl>
+<dt>Receipt</dt><dd>"And we all need help sometimes. And then he just left." — 6:10:26, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>The cowboy NPC promised to help you, vanished, and you landed the empathy line before pivoting straight to "piece of crap" (6:10:39). That two-beat is your whole persona in four seconds — the soft switch, then the troll.</dd>
+<dt>Do</dt><dd>Any NPC who dies, vanishes or fails you gets the eulogy — "we all need help sometimes" — then the instant reversal. Let chat put the next NPC on the docket (subject only, settled economy); the eulogy is the award, the insult is the receipt.</dd>
+<dt>Energy</dt><dd>character work — costs the laugh; you hold the sincere face one beat too long before snapping.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Last desk said you were building a station inside the stream. This night the station hired its staff: the "vibe coded teammate" and "human bots" (1:56:41), the one-voice-line door NPC ("My guy has one voice line." 5:06:40), and the cowboy who left. Theory: you're not just the host anymore, you're the casting director — assigning every NPC and rando a single role ("How about I type cast you for the dead guy?" 2:56:58), then auditing their performance. The tell is "I would rather have Claude code" — you'd rather direct a bot than play with humans. Next step's a credit roll, not a new game.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The Wario Luigi encore. Receipt: "Oh, Wario Luigi for 3 minutes straight." — 6:05:04, Grand Theft. You flagged the four-minute novelty song, played it anyway, then ran a whole education rant off it ("Why do they not read the book?" 6:05:33). Tighter: name it once, skip it, cut the rant. The song is the joke; the lecture kills it.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-27" data-src="2026-11-27.md" data-title="2026-11-27"><h1>2026-11-27</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-27.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-27.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, you spent eight hours handing out job titles you didn't earn and collecting credit for kills you didn't land. The show's a company town now: you're the detective, the last bastion of gaming, and the guy who wasn't even there.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>That's All You Need to Know</h4><dl>
+<dt>Receipt</dt><dd>"I'm the detective. That's all you need to know." — 7:37:36, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>Two lines earlier you asked "What is my name again? Where am I?" (7:37:22), then answered yourself with a job title and shut the question down — the night's full of the same move ("I'm supposed to be the last bastion of gaming." 1:26:03, "supposed to be the captain of this boat" 5:57:20).</dd>
+<dt>Do</dt><dd>Any time you're lost, failing, or caught not knowing what you're doing, refuse the question with a title: "I'm the detective. That's all you need to know." Rotate titles all night and never elaborate; chat can put a title on the docket (subject only, settled economy).</dd>
+<dt>Energy</dt><dd>character work — the flat authority costs the laugh you'd get from just admitting you don't know.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>I'll Take the Credit</h4><dl>
+<dt>Receipt</dt><dd>"That wasn't even me, but I'll take the credit." — 1:22:49, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>A teammate got the John Wick kill and you thanked him ("Whoa. Thanks, pal." 1:22:47), then promptly claimed it — the troll with the gratitude drained out of it.</dd>
+<dt>Do</dt><dd>Any good thing that lands near you — a teammate's kill, chat's correct answer, a game event — get the same flat claim: "That wasn't even me, but I'll take the credit." Thank the person first, then steal it in the same breath; never argue when they object.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the deadpan theft instead of laughing at yourself.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Last desk called you the casting director. This night you took the roles for yourself — detective, captain, last bastion of gaming — then pocketed credit for a kill you didn't land. Theory: the station's gone corporate, and you hold every job at once: manager, talent, employee of the month, and the guy signing for packages he never opened. The tell is "that's all you need to know" — that's not a character voice, that's a manager closing a meeting. Next step isn't a new game, it's an org chart with your name in every box.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The BRB CTA stack. Receipt: "Hit the bell as well. Hit the hype button, too. If y'all have seen, it's a new feature." — 6:24:29, Grand Theft. You stacked like/sub/spread/bell/hype, then talked yourself out of the hype button ("I don't think y'all can do it unless the VOD is up" 6:24:38), and OBS crashed right after. Tighter: one CTA line — the butter one — and cut the feature walkthrough and the reversal.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-28" data-src="2026-11-28.md" data-title="2026-11-28"><h1>2026-11-28</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-28.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-28.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, your point economy grew a badge overnight: you're certifying legends by point count and making citizen's arrests on people chat won't rob. Judge, jury and aggrieved victim of the same system — and somehow it's still your fault.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Certify Being a Legend</h4><dl>
+<dt>Receipt</dt><dd>"73 points on a casual TF2 match. And you're not. You're just supposed to be cool, right? That's how you certify being a legend right there." — 2:02:59, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You already live in a point economy where sweat is a status symbol and casual matches produce 73-point tryhards — this turns your own contempt into an award you hand out deadpan.</dd>
+<dt>Do</dt><dd>Any time a teammate, chat member or game event posts an absurd point total or sweats in casual, read it as an official certification: "That's how you certify being a legend right there." One flat line, no follow-up, never explain the award. Chat can put a name on the docket to be certified (subject only, settled economy).</dd>
+<dt>Energy</dt><dd>character work — the deadpan award costs the laugh you'd get from roasting them properly.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>I'm Calling the Cops</h4><dl>
+<dt>Receipt</dt><dd>"No one's robbing this guy, by the way. Y'all just let this happen. I'm calling the cops." — 2:39:12, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>When chat refused to rob a guy who had it coming, you didn't ask again — you got indignant, called the cops and then did the robbery yourself.</dd>
+<dt>Do</dt><dd>Any time chat declines to act on a target, don't re-ask. Get visibly offended: "Y'all just let this happen. I'm calling the cops." Then handle it yourself and act wounded by what you had to do. Never acknowledge you're both the victim and the cop.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the injured outrage instead of laughing at your own hypocrisy.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>Everything this week drifts toward a tribunal: fudge judge, point jail, bail, now legend certifications and citizen's arrests. The docket redemption is already the seed. Theory: the show is converging on a court-show spine where every grievance, however petty, gets a verdict and a sentence in points — not a new segment to build, just where the existing bits are already pointing. You keep volunteering for the bench; the room keeps handing you cases.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The slots-odds walkthrough. Receipt: "I don't want to up it too much cuz listen, it's supposed to be hard to win slots. If you don't like that, I don't know. I don't know. Play one of the games that are that's why it's gambling." — 2:13:44, Grand Theft. You justified the odds, live-tuned the jackpot 50→25, handed points back, then overpaid 10→200 and disabled the command. Tighter: one line — "it's slots, that's why it's gambling" — set the odds before chat asks, cut the mid-spin tuning and the payback.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-11-29" data-src="2026-11-29.md" data-title="2026-11-29"><h1>2026-11-29</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-11-29.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-11-29.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, you spent eight hours sentencing chat for being unfunny, then couldn't stop talking about how everyone's sweaty — the show's a courtroom with a sweat problem, and you're the judge, jury and guy getting timed out by his own rules.</p>
+<p>Archive note: newest captioned VOD is Grand Theft (11-21); Pale Green Troll (11-24) still shows "captions unavailable" on /live/ (eighth run). These receipts are 8 days old.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>Say Something Original</h4><dl>
+<dt>Receipt</dt><dd>"Uh, yo, Galaxy. Um, say something funny and original right now or you get timed out for two days." — 3:52:38, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>You already run the room like a bench — here you invent the crime (being unfunny), name the sentence and grade the defense on the spot, all deadpan.</dd>
+<dt>Do</dt><dd>Any time a chat member recycles a played-out line, give the ultimatum verbatim. Grade the reply in one flat line ("that was kind of funny, but it took you too long"), announce a fake timeout, move on. Never actually time anyone out — the threat is the bit.</dd>
+<dt>Energy</dt><dd>riffing — costs the exit; you hold the deadpan judge instead of laughing at your own threat.</dd>
+<dt>Cost</dt><dd>zero prep.</dd>
+</dl></article>
+<article class="play"><h4>The Second Mikey</h4><dl>
+<dt>Receipt</dt><dd>"I may be seeing things, but I thought I swear there was a second Mikey. And what you doing with that mysterious protein over there?" — 43:14, Grand Theft (i-cLHOfiWmI)</dd>
+<dt>Why</dt><dd>Mikey's the ensemble's chaos agent; blaming a phantom duplicate for whatever weird thing he's doing turns a real person into a supernatural running gag with zero setup.</dd>
+<dt>Do</dt><dd>Any time Mikey does something suspicious, don't accuse Mikey — accuse "the second Mikey." "I may be seeing things, but there was a second Mikey. What's in the cup?" Stay deadpan, never confirm the second one exists.</dd>
+<dt>Energy</dt><dd>character work — costs the straightforward read; you play the paranoid host instead of calling it like it is.</dd>
+<dt>Cost</dt><dd>needs Mikey (any co-host stand-in works).</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The court spine just claimed jurisdiction over airtime, not just points. Yesterday you were certifying legends and making citizen's arrests; today you're grading originality and handing out timeouts. Theory: the bench keeps expanding into whatever's nearest — points, then crimes, then chat's right to speak. The docket redemption was the seed, but the real format is you volunteering as judge of increasingly petty things until the only thing left to sentence is the room itself. No build; it's already happening.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The sweat-again monologue. Receipt: "And it's like legit the whole [ __ ] night is just sweaty and jeez. It's It's so funny. It's like legit." — 3:24:39, Grand Theft. You said "sweaty" 30-plus times across eight hours and finally caught yourself doing it. Tighter: one line — "sweaty lobbies again" — then actually play. Same grievance, a thirtieth of the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-12-04" data-src="2026-12-04.md" data-title="2026-12-04"><h1>2026-12-04</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-12-04.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-12-04.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, the 12/01 tape is a tech-failure night that accidentally found a second engine: the shop counter. You're funniest when you're running a transaction — haggling, scamming, throwing out the cheap customers — not when you're apologizing for the rig.</p>
+<p>Coverage: 12/01 broadcast (gnWxCcnOI-4). The 12/03 VOD (93H-FnDq9Fs) has no captions; this card does not cover it.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>The Fence</h4><dl>
+<dt>Receipt</dt><dd>"How about you give me 50% discount?" — 3:48:29, The Night Before Smissmas (gnWxCcnOI-4)</dd>
+<dt>Why</dt><dd>You spent the back half of 12/01 as a black-market shopkeeper — lowballing, inventing provenance, throwing out anyone who wouldn't pay — and the point economy is already the show's counter.</dd>
+<dt>Do</dt><dd>When a redemption lands, open the shop: inspect the item, invent where it came from, lowball with a straight face, let chat counter once, then settle or throw them out. The price is theater; the points are real.</dd>
+<dt>Energy</dt><dd>character work — costs the straightforward thank-you; you have to stay petty and greedy instead of grateful.</dd>
+<dt>Cost</dt><dd>zero prep; needs chat.</dd>
+</dl></article>
+<article class="play"><h4>The Kindness Loadout</h4><dl>
+<dt>Receipt</dt><dd>"I kill him with kindness. Bang." — 0:15:28, The Night Before Smissmas (gnWxCcnOI-4)</dd>
+<dt>Why</dt><dd>You announced you'd be wholesome on 12/01 and turned it into a threat fourteen seconds later; TF2 is the show's home turf, so the vow has somewhere to break.</dd>
+<dt>Do</dt><dd>One round, medic only, no kills. Every heal gets a deadpan threat ("you're welcome, now don't make me regret it"). Chat bets points on the first broken vow; if you kill, you pay the bet.</dd>
+<dt>Energy</dt><dd>riffing — costs the clean game; the bit is the vow, not the scoreboard.</dd>
+<dt>Cost</dt><dd>zero prep; needs chat.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The 12/01 night accidentally fused the two halves of the show: the point economy and the shop sim are the same fiction — buying, selling, scamming, throwing out the cheap customers. Theory: the next shape isn't "TF2 then a horror game," it's a night market where the points are the currency and whatever game is on screen is the supplier. The Fence is the first stall. No build; it's already happening.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The opening tech apology. Receipt: "I don't know if this is going to be extra laggy." — 0:06:41, The Night Before Smissmas (gnWxCcnOI-4). You spent the open narrating framerate and apologizing for the spare CPU. Tighter: one line — "Spare CPU, we're running on vibes" — then play. Same information, a tenth of the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>None.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="day/2026-12-07" data-src="2026-12-07.md" data-title="2026-12-07"><h1>2026-12-07</h1><div class="kicker">DAILY CARD / 1 RUN(S) &middot; source: 2026-12-07.md</div><div class="run">
+<div class="run-label">RUN 1 &middot; 2026-12-07.md</div>
+<div class="read"><h3>THE READ</h3>
+<p>Drew, the archive has been dark for two straight shows — 12/03 and 12/06 both landed without captions — so this desk went outside and found the one live story about the room you actually stand in. Valve quietly locked a door on one Source 1 game today and won't say which one; that's a TF2 bit whether or not you play a single round.</p>
+<p>Coverage: CULTURE RADAR — checked 2026-12-07. No readable VOD since 12/01 (<code>gnWxCcnOI-4</code>, already carded); 12/03 (<code>93H-FnDq9Fs</code>) and 12/06 (<code>otIUogmMW-Y</code>) have no caption tracks. No VOD was watched for this card.</p>
+</div><h3>2 LEVERS</h3><div class="plays">
+<article class="play"><h4>The Building Inspector</h4><dl>
+<dt>Evidence</dt><dd>Valve's Portal 2 update, 2026-12-07 — "Security fixes and improvements" and "Disabled 'Find a Partner Online' functionality." <a href="https://steamcommunity.com/games/620/announcements/detail/1851095567586325">Steam announcement</a>, published and checked 2026-12-07. Context: <a href="https://beebom.com/valve-source-1-games-hit-by-rce-exploit-players-urged-to-stay-offline/">Beebom, 2026-12-07</a> reports an alleged Source 1 RCE and says players were urged to avoid multiplayer and server owners to stop hosting (checked 2026-12-07). Valve has not publicly confirmed the exploit or named TF2 in a patch.</dd>
+<dt>Why</dt><dd>TF2 community servers are the show's living room, the one live gaming story today is about whether that room is structurally sound, and you already play every crisis as a character.</dd>
+<dt>Do</dt><dd>Cold open on the server with a 60-second building inspection — walk the spawn, check the exits, tap the walls, declare it "up to code" based on nothing. If chat brings up the warning, one line: "Valve fixed the security. They didn't say which security." Then play. Don't read articles live and don't explain the exploit.</dd>
+<dt>Energy</dt><dd>character work — costs the straight answer; you have to be the inspector, not the IT guy.</dd>
+<dt>Cost</dt><dd>zero prep; needs chat.</dd>
+</dl></article>
+</div>
+<section class="callout bet"><h3>1 BET</h3>
+<p>The show's next format isn't a game, it's a venue. The fence, the docket, now the building inspector — same character, different hat: the guy who runs a room and sets its rules. Theory: the room is the product, not TF2. A security scare, a patch note, a server outage — the venue absorbs all of it without the show changing shape. No build; the fiction is already drifting there.</p>
+</section>
+<section class="callout kill"><h3>1 KILL</h3>
+<p>The doomscroll. Evidence: "Players are advised to avoid these titles and server owners to stop hosting until Valve confirms a fix." — <a href="https://beebom.com/valve-source-1-games-hit-by-rce-exploit-players-urged-to-stay-offline/">Beebom, 2026-12-07</a> (checked 2026-12-07). The dragged version is twenty minutes of reading every outlet's "is TF2 safe?" piece on stream. Tighter: one cold-open line, then play. Same information, none of the air.</p>
+</section>
+<section class="callout question"><h3>1 QUESTION</h3>
+<p>Are we on TF2 community servers tonight, or does the Source 1 warning move the plan? The inspector bit only works if there's a server to inspect.</p>
+</section>
+</div><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/betthat" data-src="projects/betthat.md" data-title="BETTHAT"><h1>BETTHAT</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/betthat.md</div><h1>BETTHAT</h1>
+<p><strong>STATUS: two different games. One is live. One never shipped.</strong> Do not merge them.</p>
+<h2>TWO GAMES — DO NOT MIX</h2>
+<table><thead><tr><th></th><th>BETTHAT (live)</th><th>BETTHAT AMP (never deployed)</th></tr></thead><tbody><tr><td>Folder</td><td><code>C:\Streamer.bot\BETTHAT\</code> · mirror <code>Z:\HERMES\PROJECTS\BETTHAT\</code></td><td><code>Z:\HERMES\PROJECTS\BETTHAT AMP\</code> — the AMP folder in this tree</td></tr><tr><td>Model</td><td>Free-form proposition, <code>Yes|No</code> or any sides</td><td>Yes/No market only</td></tr><tr><td>Transport</td><td>Streamer.bot WS <code>ws://127.0.0.1:8080</code>, auth off, one socket, <code>DoAction</code> to one action id</td><td>Handler writes <code>betthat_state.js</code>; overlay and dock poll it every 1.5 s. No socket.</td></tr><tr><td>Commands</td><td><code>!bet</code>, <code>!bet new</code>, <code>!bet resolve</code>, <code>!bet cancel</code>, <code>!bet help</code></td><td><code>!bet</code>, <code>!market</code> (open / lock / resolve / cancel). There is no <code>!market</code> on the live game.</td></tr><tr><td>Interfaces</td><td>Overlay + operator dock</td><td><code>Overlay/betthat_overlay.html</code> + <code>Overlay/betthat_dock.html</code>, both on the same state file</td></tr><tr><td>State</td><td><code>bet_state</code> v2, migrates v1; history to <code>history/rounds.jsonl</code></td><td><code>betthat_market</code> persisted global; per-user <code>points</code> var</td></tr><tr><td>Palette</td><td>Locked SlEEp hexes only</td><td>Locked SlEEp hexes only (declared in its dock), overlay file still uses off-palette rgba — see OPEN</td></tr><tr><td>Shipped?</td><td><strong>Yes.</strong> v2 rules approved 2026-11-18</td><td><strong>No.</strong> Never deployed. Editing it changes nothing on stream.</td></tr></tbody></table>
+<p>Source for the live game's ground truth: <code>betthat-live-ops</code> skill and <code>Z:\HERMES\PROJECTS\BETTHAT\README.md</code>. Source for AMP: <code>Z:\HERMES\PROJECTS\BETTHAT AMP\SETUP.md</code> and the overlay/dock files.</p>
+<h2>LIVE GAME — HARD FACTS</h2>
+<ul><li>Live action: group <code>BET THAT</code>, name <code>MAIN</code>, id <code>c0159bee-faa3-4f5e-8842-afaf5c50fbaa</code>. One Execute C# sub-action <code>BET CODE</code>, id <code>4faac9d3-9391-4131-a326-460817f553b3</code>, type 99999. Its <code>byteCode</code> is base64 C# source.</li><li><strong>Never recreate the action or the five commands.</strong> New GUIDs break routing.</li><li>OBS scene <code>OBS2023v1</code> (active) browser source: <code>file:///C:/Streamer.bot/BETTHAT/overlay/index.html</code>.</li><li>Dock: <code>file:///C:/Streamer.bot/BETTHAT/dock/index.html</code>. Writes through <code>DoAction</code> to the same action id. No second socket.</li><li>Config globals: <code>bet_min_bet</code> 10, <code>bet_max_bet</code> 0, <code>bet_tax_rate</code> 5 (percent), <code>bet_points_var</code> <code>points</code>.</li></ul>
+<h2>LIVE GAME — v2 RULES (approved 2026-11-18)</h2>
+<ul><li>5% tax from global <code>bet_tax_rate</code>; no minting; residue by largest remainder.</li><li>One-sided winner gets gross stake back. Tie (<code>!bet resolve tie</code>) and empty winner refund all.</li><li>Overlay sends <code>sync</code> on connect to repaint mid-round. Chat commands stay authoritative alongside dock controls.</li><li><code>bet_state</code> v2 migrates v1 in place; history appends to <code>C:\Streamer.bot\BETTHAT\history\rounds.jsonl</code>.</li></ul>
+<h2>WORTH PORTING — LIVE → AMP (PROPOSALS, NOT DONE)</h2>
+<p>These are candidates identified from file comparison. None are applied. Each stays OPEN until Drew picks it.</p>
+<ol><li><strong>Largest-remainder residue</strong> — live v2 assigns rounding residue deterministically; AMP's setup notes say winners split proportionally but don't specify residue handling.</li><li><strong>Tie + empty-winner refund</strong> — live v2 handles both explicitly; AMP's resolve flow lists <code>yes</code> / <code>no</code> / <code>cancel</code> only.</li><li><strong>Overlay re-sync on connect</strong> — live repaints mid-round from live state; AMP polls a static state file, so a mid-round refresh relies entirely on that file being current.</li><li><strong>One socket, one action</strong> — live eliminated the second data path. AMP has two pollers on one file; it works, but it's a different failure mode.</li><li><strong>Append-only history</strong> — live logs every round to <code>history/rounds.jsonl</code>; AMP has no equivalent in its file list.</li><li><strong>Off-palette overlay</strong> — AMP's <code>betthat_overlay.html</code> declares rgba/white/yes-green/no-red variables at the top, while its dock declares the locked SlEEp hexes. Port the dock's palette block to the overlay if the AMP variant ever ships.</li></ol>
+<h2>OPEN</h2>
+<ul><li>Is AMP meant to be a prototype, a fallback, or abandoned? No file says which.</li><li>Which of the six port candidates above actually matter, if any?</li><li>Port direction could also run AMP → live (file-poll as a simpler failure mode). Undecided.</li></ul>
+<h2>DEPLOY DISCIPLINE (live only)</h2>
+<p>Archive the live tree and <code>C:\Streamer.bot\data\actions.json</code> with timestamps first. Edit live files first, mirror to Z: after. Patch only the one sub-action's <code>byteCode</code> by byte-level string replacement in <code>actions.json</code> (BOM preserved); verify decoded source equals the <code>.cs</code> and no other JSON field changed. Refresh the OBS browser source after deployment — toggling visibility reloads it.</p>
+<h2>VERIFICATION NOTES</h2>
+<ul><li>Legacy <code>Framework64\v4.0.30319\csc.exe</code> rejects C# 6 syntax. Use Roslyn from the SDK with Framework refs.</li><li>Compile with a stub <code>CPH</code> class and a public <code>args</code> field in a scratch copy; Streamer.bot supplies both at runtime.</li><li>Test harness writes into the real history file — delete <code>history/rounds.jsonl</code> afterward.</li><li><code>browser_exec</code> forces reduced motion; set <code>Emulation.setEmulatedMedia</code> to no-preference before testing celebration animations.</li></ul><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/call-in-show" data-src="projects/call-in-show.md" data-title="CALL-IN SHOW"><h1>CALL-IN SHOW</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/call-in-show.md</div><h1>CALL-IN SHOW</h1>
+<p><strong class="open">STATUS: OPEN — no details supplied.</strong> This page is a shell on purpose. Nothing below is a decision.</p>
+<h2>CORE CONCEPT</h2>
+<p><strong class="open">OPEN.</strong> No concept was supplied. The handoff contained only a blank template with an example (<code>one or two lines — e.g. viewers call in live via Discord voice, we talk on stream</code>). That example is a prompt, not a fact. Do not treat it as locked, and do not write it into the show as if it were decided.</p>
+<h2>STATUS</h2>
+<p><strong class="open">OPEN.</strong> Idea only / partially planned / committed — not specified. Pick one when Drew says which.</p>
+<h2>DECIDED SO FAR</h2>
+<p><strong class="open">OPEN.</strong> Nothing was supplied. Caller queue, vetting, segment format, content rules — all undecided. Nothing is locked.</p>
+<h2>OPEN QUESTIONS</h2>
+<ul><li>What is the call-in mechanism? (Discord voice was an example in the template, not a decision.)</li><li>How do callers queue — first in, wheel, points, mod pick?</li><li>Who vets them, and on what rule?</li><li>Segment length and format. One caller? A panel?</li><li>Content rules — what's in bounds, what gets cut, what gets stamped "this never happened."</li><li>Is this a new segment, a side game, or a one-off?</li><li>Where does it live operationally — Discord, Streamer.bot, OBS, or nowhere yet?</li><li>What's the receipt? There is no verbatim line, timestamp or VOD for this idea yet.</li></ul>
+<h2>RECEIPTS</h2>
+<p>None. Per house rule: no receipt, no idea. This folder holds the idea skeleton, not evidence that it exists on stream.</p>
+<h2>UPDATE RULE</h2>
+<p>Fill a section only when Drew supplies the detail. Keep every other item marked OPEN. Never backfill an invented decision to make the page look finished.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/chat-games" data-src="projects/chat-games.md" data-title="CHAT GAMES (OBS OVERLAYS)"><h1>CHAT GAMES (OBS OVERLAYS)</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/chat-games.md</div><h1>CHAT GAMES (OBS OVERLAYS)</h1>
+<p><strong>STATUS: three games documented from their own wiring guides. All three are installed under <code>C:\Streamer.bot\Chat Games\</code> and have written state or logs during the 11-12 → 11-17 run. Whether each command is still attached in the current Streamer.bot action list was not verified here.</strong></p>
+<p>Each build is one self-contained <code>CPHInline</code> action with one Execute C# sub-action. No extensions, no second process. The overlay installs itself on first run, is version-stamped, and backs up the old file to <code>.v&lt;old&gt;.bak</code>. All three read the channel's points var; identity is always <code>platform:userId</code>.</p>
+<h2>HOLD THE LINE</h2>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Entry</td><td><code>hold_the_line.cs</code> action + <code>holdtheline_overlay.html</code> overlay</td></tr><tr><td>Install</td><td><code>C:\Streamer.bot\Chat Games\Hold The Line\Overlay\</code></td></tr><tr><td>Commands</td><td><code>!hold</code> (start / go / join / next / top / help / again), <code>!place</code>, <code>!remove</code>, <code>!forfeit</code> — four commands, one action</td></tr><tr><td>Transport</td><td><code>holdtheline_state.json</code>, rewritten every step; local OBS browser source. <code>WIRING.md</code> documents no socket and no external extension.</td></tr><tr><td>Currency</td><td>Ante and payouts on the persisted <code>points</code> var; in-game coins are separate and never touch points. Deputy win pays 10 points by default.</td></tr><tr><td>Status</td><td>Installed and running: <code>HTL-log-2026-11-14.txt</code> and <code>holdtheline_state.json</code> both stamped 2026-11-14 01:23.</td></tr><tr><td>Notes</td><td>One global game at a time; only the starter can place, remove or forfeit; 3 lanes × 6 units; overlay is the v6 DreamGlass field console, 600 px, top-left.</td></tr></tbody></table>
+<p>Source: <code>Z:\HERMES\PROJECTS\hold-the-line\WIRING.md</code>, <code>README.md</code>, <code>hold_the_line.cs</code>.</p>
+<h2>ROB</h2>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Entry</td><td><code>rob.cs</code> action + <code>rob_overlay.html</code> overlay</td></tr><tr><td>Install</td><td><code>C:\Streamer.bot\Chat Games\Rob\Overlay\</code></td></tr><tr><td>Commands</td><td><code>!rob @target</code> — one command, one action, no subcommands</td></tr><tr><td>Transport</td><td><code>rob_state.json</code> polled every 500 ms</td></tr><tr><td>Currency</td><td>Points var resolved <code>currency_ProductSettings</code> → loyalty globals → <code>points</code>. Cross-platform robs are blocked: separate ledgers, no house funding.</td></tr><tr><td>Status</td><td>Installed and running: <code>rob_state.json</code> and leaderboard stamped 2026-11-14 02:27; <code>ROB-log-2026-11-12.txt</code>. Settings: Enabled true, FreeGame false, Twitch + YouTube on, Kick off.</td></tr><tr><td>Notes</td><td>Twitch can resolve any name. YouTube and Kick need <code>targetUserId</code> or an Add Target Info action — the "I can't see them" reply is documented behaviour. Repo command id is the real <code>1f4bfbfb-f4a0-432b-9c25-63c5d846e6e9</code>.</td></tr></tbody></table>
+<p>Source: <code>Z:\HERMES\PROJECTS\rob\WIRING.md</code>, <code>rob.cs</code>.</p>
+<h2>CRIME</h2>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Entry</td><td><code>crime.cs</code> action + <code>crime_overlay.html</code> overlay</td></tr><tr><td>Install</td><td><code>C:\Streamer.bot\Chat Games\Crime\Overlay\</code></td></tr><tr><td>Commands</td><td><code>!crime</code> — one command, one action, no subcommands</td></tr><tr><td>Transport</td><td><code>crime_state.json</code> polled every 500 ms</td></tr><tr><td>Currency</td><td>Same points-var resolution as Rob; platform-scoped, so a crime on Twitch never touches a YouTube balance</td></tr><tr><td>Status</td><td>Installed and running: <code>CRM-log-2026-11-17.txt</code> and <code>crime_state.json</code> both stamped 2026-11-17 01:22 — the newest activity of the three. Settings: Enabled true, FreeGame false, Twitch + YouTube on, Kick off.</td></tr><tr><td>Notes</td><td>DREAMGLASS theme. No <code>backdrop-filter</code> on purpose: an OBS browser source only sees its own page, so the blur would blur nothing.</td></tr></tbody></table>
+<p>Source: <code>Z:\HERMES\PROJECTS\crime\WIRING.md</code>, <code>crime.cs</code>.</p>
+<h2>SHARED PLUMBING</h2>
+<ul><li>Settings live in the install folder (<code>HTL-Settings.json</code>, <code>ROB-Settings.json</code>, <code>CRM-Settings.json</code>), are re-read on every run, and need no recompile to edit.</li><li>Overlay previews take <code>?position=center</code>, <code>?position=right</code>, <code>?debug=1</code>, and <code>?demo=1</code>.</li><li>Daily logs land in <code>C:\Streamer.bot\Chat Games\Logs\</code> as <code>HTL-</code>, <code>ROB-</code>, <code>CRM-log-YYYY-MM-DD.txt</code>.</li><li>Recreating a Streamer.bot command changes its GUID. The C# constants are the routing; a silent command is usually a stale id.</li><li>The game state is in memory. A Streamer.bot restart mid-game keeps the ante debited and pays nothing out.</li></ul>
+<h2>ALSO INSTALLED, NOT AUDITED</h2>
+<p><code>C:\Streamer.bot\Chat Games\</code> also holds Battleship, Blackjack, Classic Chat Gamble, Hangman, RhymeTime, Slot Machine, Trivia, and StreamUP Games Pokémon. Overlays and state files exist; none were read for this page, so purpose and status stay OPEN.</p>
+<h2>OPEN</h2>
+<ul><li>Which of these are attached to live commands right now, and which are installed but parked?</li><li>Are the other eight installs still played, or dead weight?</li><li>DreamGlass is the sanctioned look for overlays but sits outside the portal's locked palette. Confirm that split is intentional.</li><li>Who owns <code>flavor.json</code> and <code>leaderboard.json</code> edits, and how often are they refreshed?</li><li>Do the three share anything beyond the points var — cooldowns, strikes, a common leaderboard?</li></ul>
+<h2>UPDATE RULE</h2>
+<p>One block per game, with the real entry file, transport, currency, live/never-shipped status, and a source path. Names alone are not evidence of purpose.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/point-system" data-src="projects/point-system.md" data-title="POINT SYSTEM / POINT AMP"><h1>POINT SYSTEM / POINT AMP</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/point-system.md</div><h1>POINT SYSTEM / POINT AMP</h1>
+<p><strong>STATUS: STUB — flagged for fill-in.</strong> Canonical asset. Do not rewrite its block.</p>
+<h2>WHAT'S VERIFIED IN THE FILES</h2>
+<ul><li><code>00-README.md:28</code> — standing rule: the point-system block is immutable. Same rule in the parent prompt set.</li><li><code>raw\metadata-batch2.json</code> and <code>metadata-batch3.json</code> descriptions — a point a minute while watching, subbed, liked and engaging; full list in chat via <code>!Command</code> or <code>!C</code>; a redeems table follows.</li><li><code>00-AMP-WEEK2-SYNTHESIS-2026-11-17.md:44</code> — observed window mildly deflationary; no organic whale (the 93.8% figure was a manually-funded test account); organic median 45; Slots relabelled "uncontrolled faucet"; three 10-point character micro-sinks proposed (<code>!audit</code>, <code>!spread</code>, <code>!revoke</code>), all burn, no mint.</li><li>Same file, line 20 — <code>reports\AMP-2026-11-17.md</code> holds the corrected-figure economy proposal. That report was not read for this page.</li><li>Recurring house vocabulary from the daily cards: tax, audit, wheel, court, jail, chaos.</li></ul>
+<h2>OPEN</h2>
+<ul><li>Current faucet/sink config after the 11-17 corrections — not verified here.</li><li>Whether the three micro-sinks were applied.</li><li>Full command list and current redeems — the metadata JSON is a snapshot, not current state.</li><li>Anything in <code>reports\AMP-2026-11-17.md</code> beyond what the synthesis quoted.</li></ul>
+<h2>UPDATE RULE</h2>
+<p>Never edit the immutable point-system block. Append dated findings with a source path and line number. Proposals are proposals — mark them until applied and verified.</p>
+<h2>SETTLED 2026-11-19 — standing directive from Drew (via relay)</h2>
+<p>Points buy the <strong>SUBJECT only</strong>. Decided, not a proposal; do not re-ask.</p>
+<ul><li><strong>One redemption: "Throw It on the Docket."</strong> Summary-judgment pricing, ~3–6 uses per night. Chat pays points to put a subject on the docket; Drew talks it.</li><li><strong>Forced sides: "Rig the Take" (5–10x) stays LOCKED behind the butter ledger.</strong> Not a general redemption. Drew assigns sides from the bench.</li><li>The butter ledger is therefore the gate on side-forcing, not just a CTA bit. Receipt for the ledger: "Y'all promised to spread me around like butter. And look at us. There's no butter being spread." — 00:10:21, Blue Season (IHlh_qV7vN0).</li><li>Court vocabulary is the native frame: "Calling the judge. I'm calling the judge. I'm getting my packet of fudge" — 06:24:41, Blue Season; "thou shalt be judged for crimes thy committed centuries ago" — 04:02:33, Blue Season.</li></ul>
+<p><strong>Status: decided by Drew, NOT yet applied to Streamer.bot or <code>data.js</code>.</strong> No live command, price or menu card was changed. Application is Drew's; this desk drafts only.</p>
+<p><strong class="open">OPEN:</strong> exact point price for "Throw It on the Docket" (summary-judgment tier, ~3–6/night is a frequency cap, not a price); whether "Rig the Take" exists as a command today; current butter-ledger state.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/redeemsite" data-src="projects/redeemsite.md" data-title="REDEEMSITE AMP"><h1>REDEEMSITE AMP</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/redeemsite.md</div><h1>REDEEMSITE AMP</h1>
+<p><strong>STATUS: built, static, audited 2026-11-17, live at &lt;https://djbruhmane.github.io/&gt;. Two accessibility hotfixes and a <code>data.js</code> resync shipped 2026-11-18.</strong></p>
+<h2>WHAT IT IS</h2>
+<p>A copy-to-clipboard stream menu for <code>Drewdj4</code>: every chat command, redeem and game, with point cost, cooldown and status. The job is finding a command and copying it mid-stream, so the cards lead with the command name and pin cost to the same row. Search is sticky; sections are collapsible.</p>
+<p><code>data.js</code> is the only content file. It is hand-edited — the site does not read live point balances. The money numbers on the cards are display values, not account state.</p>
+<h2>FILES</h2>
+<table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The deployed file, 1,230 lines. Byte-identical to what the live URL serves.</td></tr><tr><td><code>index-AMPED.html</code></td><td>Redesign proposal dated 2026-11-17. Its own header says "NOT the live file," and it is not deployed — <code>https://djbruhmane.github.io/index-AMPED.html</code> returns 404. Keeps <code>src="data.js?v=4"</code> and the whole <code>window.MENU</code> contract.</td></tr><tr><td><code>data.js</code></td><td>The content contract: 16 sections, 146 items, <code>updated: "2026-11-09"</code>. Header says it is the only file you ever edit.</td></tr><tr><td><code>AMP-DESIGN-NOTES-2026-11-17.md</code></td><td>The audit, rationale and change list behind <code>index-AMPED.html</code>.</td></tr><tr><td><code>Prompt.txt</code></td><td>The redesign brief. Lines 20–798 embed an older, simpler 798-line copy of <code>index.html</code>; it is not the file on disk.</td></tr></tbody></table>
+<h2>CONTENT SNAPSHOT — <code>data.js</code></h2>
+<ul><li>16 sections, 146 items: 25 <code>new</code>, 3 <code>updated</code>, 44 <code>disabled</code>, 74 with no badge.</li><li>Costs are per card and support a number, <code>FREE</code>, <code>?</code> (TBC), or a string like <code>20pt stake</code>.</li><li>Intro states 1 point per minute watched; <code>!c</code> prints the quick list in chat.</li><li>Links: Twitch, YouTube, Discord.</li><li>Ledger-adjacent sections exist (<code>Egg Cohost</code> 18 items, <code>Utility</code> 8, <code>Mod &amp; Broadcaster Tools</code> 14) but this page did not verify each command against Streamer.bot.</li></ul>
+<h2>WHAT THE 11-17 AUDIT FOUND</h2>
+<ul><li><strong>Palette:</strong> the live file declares the nine allowed values at <code>index.html:26-34</code>, but also carries off-palette hex and rgba literals. The amped file uses palette-derived rgba and <code>color-mix()</code> only, and a source scan found no off-palette values.</li><li><strong>Contrast:</strong> the Updated badge is bone on solid amber at 4.07:1, below AA for 0.68 rem bold. The amped file switches it to <code>--amber-soft</code> with an amber inset rail, about 13.4:1.</li><li><strong>Motion:</strong> the live sun-wheel CSS animation loops every 210 s. The amped file drives the masthead wheel, footer wheel and section marks from the same throttled <code>--year-angle</code> clock as the canvas.</li><li><strong>Not verified:</strong> no rendered screenshot, no runtime or frame-rate measurement, no touch check, and no effective-contrast test over the moving canvas. Both inline scripts passed <code>node --check</code>; the HTML parse found no tag mismatches.</li></ul>
+<h2>DEPLOYMENT</h2>
+<ul><li><strong>Live URL:</strong> &lt;https://djbruhmane.github.io/&gt; — the Bog Terminal stream menu.</li><li><strong>Host:</strong> GitHub Pages, repo &lt;https://github.com/djbruhmane/djbruhmane.github.io&gt;.</li><li><strong>Serving branch:</strong> <code>Redeems</code>, at the repo root. <code>main</code> holds only <code>README.md</code>, so site files committed there do not reach the live URL.</li><li><strong>Workflow, confirmed 2026-11-18:</strong> edit → commit on <code>Redeems</code> → push → Pages rebuild. The <code>cf8a411</code> push was serving the new file about 40 seconds later.</li><li><strong>Verified:</strong> live <code>index.html</code> SHA256 <code>405884c3…e182</code> matches the folder copy exactly. Live <code>data.js</code> matches the folder copy line for line — identical SHA256 once CRLF is normalized; the folder copy is CRLF, the served file LF. Live page renders 146 cards.</li></ul>
+<h3><code>data.js</code> resynced 2026-11-18</h3>
+<p>Live and folder had drifted. Both gaps are closed in commit <code>11b5741</code>:</p>
+<ul><li><strong>Egg Cohost label:</strong> <code>EggBot</code> is correct. Live already said it; the folder said <code>StreamLinkr</code> and now matches.</li><li><strong>2026-10-29 changelog entry:</strong> removed from both. Live still carried a truncated <code>"Tone pass "</code> stub; the folder had the full sentence. There is no entry now.</li></ul>
+<p><strong>Changelog rule, from Drew:</strong> a line is for a shipped change to the menu — a command, a price, a section. Voice and tone editing does not get an entry, and anything that reads like AI filler gets cut.</p>
+<h2>HOTFIXES SHIPPED 2026-11-18</h2>
+<p>Commit <code>cf8a411</code> on <code>Redeems</code>, two changes only:</p>
+<ul><li><strong>Updated badge contrast:</strong> <code>.b-updated</code> moved off bone-on-solid-amber (4.07:1, failed AA at 0.68 rem bold) to <code>--amber-soft</code> with an amber inset rail. Measured 13.43:1 on the live page.</li><li><strong>Cooldown label:</strong> the <code>⏱</code> emoji became an inline SVG clock plus <code>&lt;span class="sr-only"&gt;Cooldown: &lt;/span&gt;</code>, so a screen reader hears the word instead of a stray symbol. <code>.cool</code> is <code>inline-flex</code> with an 11 px icon.</li></ul>
+<p>Checked on the live URL: 146 cards, no console errors, search filters 146 → 2 → 146. The rest of the 11-17 audit (off-palette literals, the 210 s sun-wheel loop, the <code>index-AMPED</code> migration) is untouched.</p>
+<h2>OPEN</h2>
+<ul><li>Does <code>index-AMPED.html</code> ship, or does <code>index.html</code> stay canonical? It is not deployed today.</li><li>Is <code>updated: "2026-11-09"</code> the real last content change, or just the last hand-edit? It still says 11-09 after the 11-18 resync, which only removed a changelog line.</li><li>Are the 44 disabled items intentionally parked, or stale listings?</li><li>Who edits <code>data.js</code>, and is there a review step before a commit goes live?</li><li>Do the menu card costs match current Streamer.bot redeem costs? Not checked.</li><li>Off-palette hex/rgba literals and the 210 s sun-wheel loop remain live. Cosmetic and motion only; neither blocks reading or copying a command.</li></ul>
+<h2>UPDATE RULE</h2>
+<p>Read the files before writing anything here. Record exact paths and what each file actually does. Mark unknowns OPEN.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/tts" data-src="projects/tts.md" data-title="TTS"><h1>TTS</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/tts.md</div><h1>TTS</h1>
+<p><strong>STATUS: STUB — flagged for fill-in.</strong> Verified below is what the folder already says. Everything else stays OPEN.</p>
+<h2>WHAT'S VERIFIED IN THE FILES</h2>
+<ul><li><code>00-AMP-WEEK2-SYNTHESIS-2026-11-17.md:44</code> — TTS is the <strong>#1 command</strong>: 146 fires, 38% denial, 1,350 points, while listed *disabled* on the menu. That's the whole finding; don't inflate it.</li><li>Same file, line 20 — a <code>reports\AMP-2026-11-17.md</code> item is described as "3 micro-sinks, game fixes, TTS/menu findings." The report itself was not read for this page.</li><li><code>raw\yt_veterans_day.txt:342</code> — <strong>00:43:11</strong>: "I have to admit there was a TTS bug where even if you had zero points, it would still do it and I knew about it. It's fixed, but it was better times."</li><li>Same transcript, 21:37 / 23:42 / 26:52 / 27:26 / 27:40 — the stream restarts TTS mid-session and calls it back working: "I'm bringing it back. Don't worry. I like the TTS."</li><li><code>DAILY-IDEA-DESK-PROMPT.md:46</code> lists TTS-adjacent material as native guardrail content. It does not describe the TTS system itself.</li><li><code>idea-desk\2026-11-17.md:93</code> — the free-points bug was used as a question, not a decision.</li></ul>
+<h2>OPEN</h2>
+<ul><li>Is "TTS work" the point-economy command, the Streamer.bot wiring, the menu listing, or all three?</li><li>What was actually changed, when, and by whom? No change log found in this folder.</li><li>Was the menu entry ever corrected after the 11-17 finding?</li><li>What's the current state — working, disabled, or "better times"?</li><li>Any receipt from a VOD after 2026-11-17?</li></ul>
+<h2>UPDATE RULE</h2>
+<p>Add a line only with a file path + line number or a verbatim receipt with timestamp and VOD. No memory-based recollections. Mark anything unresolved OPEN.</p><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="project/validated-plays" data-src="projects/validated-plays.md" data-title="VALIDATED PLAYS — the repeatable register"><h1>VALIDATED PLAYS — the repeatable register</h1><div class="kicker">PROJECT FOLDER &middot; source: projects/validated-plays.md</div><h1>VALIDATED PLAYS — the repeatable register</h1>
+<p>Three statuses. Only one of them is ammo.</p>
+<table><thead><tr><th>Status</th><th>Meaning</th><th>Allowed use</th></tr></thead><tbody><tr><td><strong>VALIDATED</strong></td><td>Repeatable. A proven moment engineered into a format.</td><td>Callbacks, TODAY plays, new format blocks</td></tr><tr><td><strong>ONE-TIME</strong></td><td>Canon, but it landed *because* it happened once.</td><td>Receipt only. Never a play, never a format, never a TODAY recommendation. Reference only if it comes up naturally on stream</td></tr><tr><td><strong>NEW</strong></td><td>A freshly engineered play with a receipt, not yet validated by Drew.</td><td>TODAY candidate, labelled NEW</td></tr></tbody></table>
+<p>The engineering rule: take something that already happened spontaneously on stream and build a repeatable, integrated format around it. New inventions with no receipt are cuts. ONE-TIME bits are receipts, not ammo — do not hardcode them into a format.</p>
+<h2>VALIDATED — repeatable</h2>
+<h3>Calling up the fudge judge</h3>
+<ul><li>MARK: Packet of Fudge Court | TIER: VALIDATED</li><li>Receipt: "Calling the judge. I'm calling the judge. I'm getting my packet of fudge" — 06:24:41, Blue Season (IHlh_qV7vN0)</li><li>Format: call the judge over something tiny; fudge is the gavel; sentence for crimes centuries ago.</li><li>Validated by Drew, 2026-11-18. Source card: <code>2026-11-18.md</code>.</li></ul>
+<h3>The lure</h3>
+<ul><li>Receipt: "He just lured me out with the sign. He's like, 'Oh, I'm a happy nice guy. Here's a banana. Do you like bananas?'" — 41:42, Blue Season (IHlh_qV7vN0)</li><li>Format: the friendly lure as a wheel beat — sweet line first, absurd turn second. Never explain the banana.</li><li>Validated by Drew, 2026-11-18. Receipt found in <code>raw/yt_blue_season.txt:355</code>; not a titled play in a daily card.</li></ul>
+<h3>No butterbean spread</h3>
+<ul><li>MARK: No Butter Being Spread | TIER: VALIDATED</li><li>Receipt: "Y'all promised to spread me around like butter. And look at us. There's no butter being spread." — 00:10:21, Blue Season (IHlh_qV7vN0)</li><li>Card title is <code>No Butter Being Spread</code>; "butterbean" is Drew's shorthand for the same bit.</li><li>Format: butter ledger at the top of stream; points buy a "spread"; log each one with ceremony.</li><li>Validated by Drew, 2026-11-18. Source card: <code>2026-11-18.md</code>.</li></ul>
+<h3>The name switch</h3>
+<ul><li>MARK: Don't Join Team Blue | TIER: VALIDATED</li><li>Receipt: "They say don't join team red. Don't join team red. I say don't join team blue. How about that?" — 04:36:14, Blue Season (IHlh_qV7vN0)</li><li>Resolved 2026-11-18: the validated "name switch" is the red→blue flip, not the herald bit. (Inferred from the validation list — Sire Drew was reclassified ONE-TIME in the same handoff.)</li><li>Format: wheel forbids a color each round; same deadpan "how about that?" every time the verdict changes.</li><li>Validated by Drew, 2026-11-18. Source card: <code>2026-11-18.md</code>.</li></ul>
+<h3>CIA water</h3>
+<ul><li>MARK: CIA Water | TIER: VALIDATED</li><li>Receipt: "I drank some of that CIA water. I drank some of that CIA water." — 00:32:01, Blue Season (IHlh_qV7vN0)</li><li>Format: Anita slides him a labeled cup; every sip triggers an invented adlib urge and a one-line conspiracy; chat pays to make it happen again.</li><li>Validated by Drew, 2026-11-18. Source card: <code>2026-11-18.md</code>.</li></ul>
+<h3>Parents' Invoice</h3>
+<ul><li>MARK: Parents' Invoice | TIER: VALIDATED</li><li>Receipt: "I swear to God. I'm sending your parents a [ __ ] invoice. They owe me money." — 00:17:27, Delayed Fate (sUxGLH7raBI)</li><li>Format: fake invoice in points when chat talks smack; line items, late fee per follow-up; chat votes to forgive the debt.</li><li>Validated by Drew, 2026-11-18 (trolling that one kid). Source card: <code>2026-11-17.md</code>.</li></ul>
+<h3>Anita's Alt Account</h3>
+<ul><li>MARK: Anita's Alt Account | TIER: VALIDATED</li><li>Receipt: "Anita, is that you on your alt account?" — 00:35:53, Delayed Fate (sUxGLH7raBI)</li><li>Format: crown one regular "Anita's alt"; blame every weird message on it; clapping feet mandatory.</li><li>Validated by Drew, 2026-11-18. Source card: <code>2026-11-17.md</code>.</li></ul>
+<h2>CANON UPDATE — the drink adlib</h2>
+<p>Expanding on CIA water: every time Drew takes a drink of the beverage, he may do a fake adlib read. The bit started early and was never expanded. It is <strong>active and ongoing</strong>, with room to grow — ideas that build on it are welcome. It rides under the CIA water format but is not limited to it.</p>
+<h2>ONE-TIME — receipt only</h2>
+<h3>Sire Drew Augustus the Fifth</h3>
+<ul><li>MARK: Sire Drew Augustus the Fifth | TIER: ONE-TIME</li><li>Receipt: "Sire Drew Augustus the fifth has thou watched and feast thy [music] eyes on the grand episode named Don't Join team ready part 9, act two, made by Sire Daftington Spunky the first." — 05:59:58, Blue Season (IHlh_qV7vN0)</li><li>Classified ONE-TIME by Drew, 2026-11-18: the herald-name switch landed because it happened once. It is canon, not a format.</li><li><strong>Never</strong> propose as a play, build a format block around it, or surface it in TODAY as a recommendation. Reference only if it comes up naturally on stream.</li></ul>
+<h2>NEW — candidates</h2>
+<p>A NEW entry needs a verbatim receipt and the engineering step spelled out before it goes into TODAY. Validation comes from Drew, never from this desk.</p>
+<h3>Mikey, Put That Down</h3>
+<ul><li>MARK: Mikey, Put That Down | TIER: NEW</li><li>Receipt: "You can't bring bootyo signs to my front door. Maybe privately and all that, but not on the middle." — 0:26:05, Chill Killa (12ggvP8wpeA). Also "Mikey, put that down." (0:18:24), "I was having a yak attack. My soul was almost leaving my body." (0:19:16), "It would turn me into the beast." (0:26:17).</li><li>Spontaneous moment: Mikey picked up a cursed "mystery sign" in a TF2 lobby and brought it to Drew, who covered the screen, claimed a yak attack, and played the scandalized homeowner while threatening to leave the lobby.</li><li>Engineering: standing rule — anything cursed on a community-server sign gets brought to the front door (Mikey, or chat with a timestamp); Drew runs the homeowner routine, threatens to leave, stays.</li><li>Source card: <code>2026-11-19.md</code>. Not yet validated by Drew.</li></ul>
+<h3>Hog Rider Got Nerfed</h3>
+<ul><li>MARK: Hog Rider Got Nerfed | TIER: NEW</li><li>Receipt: "each time we spin that, whatever gets spin for each night gets off the wheel and it resets every night. So no more hog rider discount." — 2:23:42–2:23:51, Chill Killa (12ggvP8wpeA).</li><li>Spontaneous moment: chat spun the hog rider discount and the price collapsed 46→23 (2:22:16–2:22:23); the next spin made Drew invent per-night wheel depletion live so it wouldn't "get to like two points. That's the coin. That's ridiculous."</li><li>Engineering: spun items retire for the night; every retirement announced deadpan like patch notes; chat gets ten seconds to mourn, then the show moves on.</li><li>Source card: <code>2026-11-19.md</code>. Not yet validated by Drew.</li></ul><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section>
+<section class="page" data-id="doc/how-to-update" data-src="HOW-TO-UPDATE.md" data-title="HOW TO UPDATE"><h1>HOW TO UPDATE</h1><div class="kicker">SYSTEM DOC &middot; source: HOW-TO-UPDATE.md</div><h1>How to update the desk</h1>
+<p>Read this first. Any future session can pick the desk up cold from this file. The portal is a rolodex rendered from Markdown. You edit Markdown, you regenerate HTML, you commit. You never hand-edit <code>index.html</code>.</p>
+<h2>WHERE THIS LIVES</h2>
+<p>The whole desk is now in ONE folder: <code>Z:\OpenCode AI\Idea Desk AMP\</code>. Cards, ledger, sources, register, portal build and HTML all sit together. The old hub is a frozen legacy snapshot at <code>(old)idea-desk\</code>, read-only, no longer built.</p>
+<h2>THE HOUSE STYLE — THREE STATUSES</h2>
+<p>Every play takes something Drew already did spontaneously on stream and engineers it into a repeatable, integrated show format. A structured callback to a proven moment, not a new invention. Name the spontaneous moment and the repeatable shape it gets. If the idea could exist without a verbatim receipt from a real stream, cut it.</p>
+<ul><li><strong>VALIDATED</strong> — repeatable. Proven moment engineered into a format. Eligible for callbacks and TODAY plays.</li><li><strong>ONE-TIME</strong> — canon, but it landed because it happened once. Record the receipt. Never propose it as a play, never a format block, never in TODAY. Reference only if it comes up naturally.</li><li><strong>NEW</strong> — a freshly engineered play with a receipt, not yet validated by Drew. TODAY candidate, labelled NEW.</li></ul>
+<p>"Engineer into format" applies to VALIDATED and NEW only. ONE-TIME bits are receipts, not ammo. The register is <code>projects/validated-plays.md</code>; it is the authority on which tier a bit sits in.</p>
+<h2>FILE MAP</h2>
+<table><thead><tr><th>Path</th><th>Role</th><th>Touch?</th></tr></thead><tbody><tr><td><code>TODAY.md</code></td><td>Today's briefing. PLAYS FOR TODAY + PLAN FOR TODAY. Default view.</td><td>Yes — rewrite each session</td></tr><tr><td><code>index.md</code></td><td>Landing page source. Editorial intro, rules, counts.</td><td>Yes — refresh landing here only</td></tr><tr><td><code>index.html</code></td><td>Generated portal. Single file, hash-routed, offline.</td><td>Never by hand</td></tr><tr><td><code>YYYY-MM-DD.md</code></td><td>Daily cards. One per session, two formats parse (below).</td><td>Yes — append new card or add a run</td></tr><tr><td><code>LEDGER.md</code></td><td>Dedup log: <code>date | play titles | VOD ids</code>.</td><td>Append one line only. Never reorder</td></tr><tr><td><code>projects/*.md</code></td><td>Ongoing project folders, incl. <code>validated-plays.md</code>.</td><td>Yes — only on real updates</td></tr><tr><td><code>HOW-TO-UPDATE.md</code></td><td>This file.</td><td>Yes, when the workflow changes</td></tr><tr><td><code>build/build_portal.py</code></td><td>MD + LEDGER → <code>index.html</code>. Stdlib only.</td><td>Yes, if structure changes</td></tr><tr><td><code>build/theme.css</code></td><td>Locked palette, single source of truth.</td><td>Rarely. Palette is immutable</td></tr><tr><td><code>sources/yt_*.txt</code></td><td>Fetched transcripts.</td><td>Yes — new VOD captions</td></tr></tbody></table>
+<h2>WHERE THE MATERIAL COMES FROM</h2>
+<p>Inputs live under <code>reference\</code> in this folder.</p>
+<table><thead><tr><th>Source</th><th>What it gives</th><th>Rule</th></tr></thead><tbody><tr><td><code>reference\YT AMP\03-PERSONA-MODEL.md</code></td><td>Voice, receipts, recurring cast, political doctrine</td><td>Canon. Read before writing a card.</td></tr><tr><td><code>reference\YT AMP\04-IDEA-BANK.md</code></td><td>Ideas already banked</td><td>Don't re-serve unless materially twisted.</td></tr><tr><td><code>reference\YT AMP\raw\yt_*.txt</code></td><td>Verbatim transcripts, newest first</td><td>The only source for receipts. Never invent a line.</td></tr><tr><td><code>reference\YT AMP\raw\comments-*.json</code>, <code>COMMENTS-SUMMARY.md</code></td><td>The room quoting a bit back</td><td>Signal, not proof.</td></tr><tr><td><code>reference\SUPER SEO\TONIGHT - ... TOPIC PAD.txt</code></td><td>The show pad</td><td>Input to TODAY, never canon. Newest rev wins.</td></tr><tr><td><code>reference\SUPER SEO\* - SEO LOCKED.txt</code></td><td>Titles, descriptions, hashtags</td><td>Metadata desk. Never lift into an idea page.</td></tr></tbody></table>
+<p>Two boundaries: a pad revision changes TODAY, never the register; validation comes from Drew, not a pad. SEO files are receipts for what shipped, not idea sources.</p>
+<h2>RUN ORDER (ON DEMAND)</h2>
+<p>Run the daily desk first, validate it, then run the portal updater. Neither job<br>is scheduled; do not create or restore a schedule.</p>
+<ul><li><strong>Daily Idea Desk</strong> — <code>DAILY-DESK-PROMPT.md</code>. Writes the dated card, appends</li></ul>
+<p><code>LEDGER.md</code>, fetches transcripts to <code>sources\</code>.</p>
+<ul><li><strong>Idea Portal Updater</strong> — <code>PORTAL-UPDATER-PROMPT.md</code>. Curates TODAY from the</li></ul>
+<p>newest card + register, rebuilds the portal, commits only the portal-owned<br>files.</p>
+<p>A re-fire is a SECOND RUN, not a fresh card: append a <code>SECOND RUN — &lt;time&gt; EST</code><br>section, add a new ledger line, use different levers, never overwrite. The<br>legacy hub <code>(old)idea-desk</code> is a frozen snapshot, never a live source; check its<br><code>LEDGER.md</code> only for the 11/19 dedup row.</p>
+<h2>THE UPDATE FLOW</h2>
+<ol><li><strong>Load context, read-only.</strong> Run <code>date</code>. Read <code>TODAY.md</code>, <code>index.md</code>, <code>LEDGER.md</code>, the two newest cards, every <code>projects/*.md</code>, and this file. Don't work from memory.</li><li><strong>Daily card.</strong> Create <code>YYYY-MM-DD.md</code> for today, or append. Format: THE READ, <strong>2 LEVERS MAX</strong> (each Receipt / Why / Do / Energy / Cost; culture-led levers lead with <code>Evidence:</code> or <code>Source:</code> plus URL, date, and checked date instead of a VOD Receipt), 1 BET, 1 KILL, 1 QUESTION. Cards through 2026-11-18 use the legacy 5-play/4-field format; both parse. Every VOD idea needs a verbatim receipt. Two runs in a day = append <code>SECOND RUN — &lt;time&gt; EST</code>, never a second date file.</li><li><strong>LEDGER.</strong> Append one line per run. The 14-day dedup depends on it. Never edit old rows.</li><li><strong>Project folders.</strong> Touch only on a concrete change with a receipt. Mark unresolved OPEN. ONE-TIME entries stay in their own section.</li><li><strong>TODAY + landing.</strong> Rewrite <code>TODAY.md</code> from the newest card and register — PLAYS FOR TODAY, PLAN FOR TODAY. Never surface ONE-TIME as a recommendation. Update <code>index.md</code> only if counts changed. If inputs are stale, fix the date line, mark the pad stale, don't invent freshness.</li><li><strong>Regenerate and verify.</strong> From this folder: <code>python build/build_portal.py</code>. Open <code>index.html</code> in a real browser, check card/project counts with <code>js()</code>, confirm the newest cards render with real titles. A parse failure is a real format break, not noise.</li><li><strong>Report and commit.</strong> List files touched. Commit <strong>scoped</strong> (<code>git add</code> only what you changed) — <code>git -c user.name="Idea Desk" -c user.email="idea-desk@local" commit -m "..."</code>. Local only, no push, never sweep unrelated files.</li></ol>
+<h2>VERIFY THE PATHS AFTER EVERY BUILD</h2>
+<p>Paths must stay put or the portal build breaks. Daily cards write to <code>YYYY-MM-DD.md</code> and append <code>LEDGER.md</code>. Legacy cards <code>2026-11-17.md</code> / <code>2026-11-18.md</code> and the old rows of <code>LEDGER.md</code> stay byte-identical; only new rows are appended. Check with <code>sha256sum</code> when auditing. Do not move these paths.</p>
+<h2>NAVIGATION CONTRACT</h2>
+<ul><li>Hash routes: <code>#home</code> (TODAY, default), <code>#desk</code> (index), <code>#day/YYYY-MM-DD</code>, <code>#project/&lt;slug&gt;</code>, <code>#doc/how-to-update</code>.</li><li>Left/right arrows flip; prev/next at the foot of each card.</li><li>Timeline rail lists cards newest first; prev/next walks oldest → newest.</li><li>Every page links back to <code>#home</code> and out to its own <code>.md</code> source.</li><li>New project page = drop a <code>.md</code> in <code>projects/</code>. No wiring needed.</li></ul>
+<h2>NEVER</h2>
+<ul><li>Hand-edit <code>index.html</code>.</li><li>Invent a receipt, a date, a decision, or a history.</li><li>Correct <code>(SlEEp)</code>, touch the immutable point-system block, or move canonical URLs.</li><li>Change a live surface from this folder. This is the proposal layer.</li><li>Merge BETTHAT with BETTHAT AMP. The AMP folder is never-deployed.</li><li>Add off-palette colors, gradients, glassmorphism or emoji to the portal.</li><li>Propose a ONE-TIME bit as a play or put it in TODAY.</li></ul><p class="back"><a href="#home">&larr; BACK TO THE DESK</a></p></section><div class="pager"><a id="prev" href="#home">&larr; PREV</a><a id="next" href="#home">NEXT &rarr;</a></div></main></div>
+<script>
+(function () {
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  var ids = pages.map(function (p) { return p.getAttribute('data-id'); });
+  var byId = {};
+  pages.forEach(function (p) { byId[p.getAttribute('data-id')] = p; });
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var src = document.getElementById('src');
+  var crumb = document.getElementById('crumb');
+  function go() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!byId[id]) { id = 'home'; }
+    pages.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-id') === id); });
+    [].slice.call(document.querySelectorAll('[data-nav]')).forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === id);
+    });
+    var i = ids.indexOf(id);
+    prev.href = i > 0 ? '#' + ids[i - 1] : '#';
+    next.href = i < ids.length - 1 ? '#' + ids[i + 1] : '#';
+    prev.classList.toggle('disabled', i <= 0);
+    next.classList.toggle('disabled', i >= ids.length - 1);
+    src.href = byId[id].getAttribute('data-src');
+    crumb.textContent = (i + 1) + ' / ' + ids.length + '  ::  ' + byId[id].getAttribute('data-title');
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', go);
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) { return; }
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var i = ids.indexOf(id);
+    if (e.key === 'ArrowLeft' && i > 0) { location.hash = ids[i - 1]; }
+    if (e.key === 'ArrowRight' && i < ids.length - 1) { location.hash = ids[i + 1]; }
+  });
+  go();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+================================================================================
+VOD: cow  | segments=2327 | words=38047
+MARKERS: tf2=33, mikey=25, its_a_joke=14, music_request=6, opener_big_chilling=5, egg_bot=4, point_system=4, opener_big_vibing=3, active_gooner=3, video_request=2, gabe_newell=1, gabe_make_it_big=1, gabe_juicy=1, stream_never_happened=1, anita_sip=1
+POLITICS: lines_with_political_terms=6 | hedge_lines=0 | absurd_image_lines=8 | character_mode_lines=1 | joke_disclaimer_lines=1
+SWEAR: [__] tokens=0 | shits=3 | damns=19 | self_dep_lines=16
+   POL 14:37: Cuz listen, I I got a I got the audit. I got the law book. I got the tax book and everything, okay? I'm I I'm checking the logs after if anyone's if anyone's fleas in the
+   POL 15:59: I think uh let's go with one of these, man. We have a summer war paint.
+   POL 39:08: I'll give you this. This would probably be pretty useful. You want a war paint
+   POL 1:32:01: Hey, hey, don't don't tell Putin to Hey, let's be nice to Putin, okay? That's the king of Russia. That's the king of Russia. Let's show some love to Putin.
+   POL 2:28:00: forgot but their um president or leader whoever
+   POL 3:14:30: Margelade, whatever they call it. I can't believe it's not border.
+   ABSURD 59:35: Don't forget to like and sub. Help a brother out. Spread us around like some butter, please. Let people know about us. All right.
+   ABSURD 2:08:47: I I know Dan Schneider's all about feet, but Spongebob was different. What the hell? That's a look weird.
+   ABSURD 2:49:14: So, uh that's going to get the game running nice and smooth and butter uh and buttery. Yeah. But then I'll be
+   ABSURD 2:52:40: man. You got yourself a buttery smooth game, at least performance-wise. Of course, the the default settings are
+   ABSURD 2:55:57: But if the game is like super butter smooth already, and you just want a better running, a more optimized, a better performance, you can go for uh
+   ABSURD 3:14:16: Can I [ __ ] move? What am I do? I got butter all over my body. Huh? Did I fall into a a bucket of mar marmalade?
+   ABSURD 3:26:33: us around like some butter. All right, spread us around like some butter.
+   ABSURD 4:54:31: All right, everybody. Man, I hope y'all have enjoyed the stream tonight, man. If you have, don't forget to like and sub that good stuff. Help build out. Spread us out lik
+   CHAR 1:33:19: what it's usually like. Okay, I don't want y'all to get the the bad first impression.
+REPEATED 8-GRAMS (>=4x):
+   36x: me me me me me me me me
+
+================================================================================
+VOD: chillon  | segments=2824 | words=48173
+MARKERS: mikey=113, anita_sip=60, wheel_redeem=48, fazbear=36, tf2=32, active_gooner=17, video_request=16, wheel_of_chaos=14, duel=14, its_a_joke=11, egg_bot=6, dialogue_not_monologue=4, stream_never_happened=4, ain't_an_orange=3, point_system=2, opener_big_vibing=1, fake_ending_ggs=1, sleep_well_gamers=1, calling_it_a_night=1, fyi_marker=1
+POLITICS: lines_with_political_terms=15 | hedge_lines=1 | absurd_image_lines=9 | character_mode_lines=2 | joke_disclaimer_lines=1
+SWEAR: [__] tokens=0 | shits=6 | damns=45 | self_dep_lines=34
+   POL 42:14: money. I hope it's not no like government money.
+   POL 49:03: Yo, Trump. This is how bad the Trump economy is. It's so bad in Trump's economy. Dude, can't even grab.
+   POL 1:07:36: getting 500 points. Yo, chillax. I'm going to I'm going to have to tax uh I have to tax Twitch chat again.
+   POL 1:07:44: That's pretty American. Yo, Hush Puppy Hush Puppy John. Should I tax him for the disrespect they just said to y'all, man? Hush puppy John, let me know.
+   POL 1:09:13: don't tax me. I spent all my points on alcohol. Oh my god. Wait, someone actually did it. Yo, someone just did a spinny. Holy [ __ ] Spinny wheel. Spin. Spin.
+   POL 1:15:19: This is the birth of in a season 3 episode of Okay, you guys know the culture war which we're in. People know the culture war that we're in, right? This is one of
+   POL 1:26:08: Take his points. I'm That's it. The B taxes. The B tax of 2026 is happening.
+   POL 1:26:14: The back The B tax is happening right now. Right now. Where are you, Jar?
+   POL 1:27:02: mere moments. I don't think that's a coincidence, guys. Please. I don't want a war. I
+   POL 1:27:10: don't want any troll war. I don't want a battle with you guys.
+   POL 2:22:44: No cap sounds like content made straight from the big Yahoo. Is Israel no cap on God bro?
+   POL 2:44:28: I own your country. Trump says I say Trump jump. And Trump says how high.
+   POL 3:47:48: maybe. I don't know. Uh, apparently the Norwegian prince went to, you know, went to meet Trump not too long ago, like the
+   POL 3:52:03: The Civil War begins.
+   POL 5:32:33: I I'm feeling generous. I'm gonna do it again because I forgot to take off the tax. Uh here's another 270 points. God,
+   HEDGE 32:52: You know, you can believe this. They have people they have ramped up the current administration. I'm not trying to get political. This isn't a political
+   ABSURD 1:19:34: If y'all been enjoying the stream, man, can y'all please, for the love of God, like this sub uh spread us around like some butter. Spread us around the cyber
+   ABSURD 1:19:41: web like some cyber butter. Okay? Can y'all do that?
+   ABSURD 1:19:48: Listen, I'm I still have every intention to be underground, but y'all y'all got to spread us around like some butter. That's all I mean. That's all I mean.
+   ABSURD 1:20:21: You mean how you spread the lady boy's cheeks like butter? That's not That's Slander Man speaking.
+   ABSURD 2:46:43: Ram cam. Okay, that's it. Quit it. Quit it. Who's doing that? It's negative.
+   ABSURD 3:34:00: O. We call that a bit of butter.
+   ABSURD 4:37:14: You did tell us. Oh [ __ ] My god, my belly button jumps a little bit there. Don't do it. No, he's just a boy. Don't Don't [ __ ] kill him. Oh.
+   ABSURD 5:28:06: the max evolutions, and then one legendary, which is reram. We could bump the reram to seven. We could bump
+   CHAR 2:05:57: know be able to joke around as much. We don't see people talking the game as much. They're scared to talk in the voice chat as much cuz you know it's like people like thi
+   CHAR 3:18:39: You know, they claimed that that video was actually him doing a bit of a a masonic ritual. Okay, there was a bit of
+REPEATED 8-GRAMS (>=4x):
+
+================================================================================
+VOD: hallows  | segments=4076 | words=69067
+MARKERS: wheel_redeem=56, tf2=21, egg_bot=13, mikey=8, scream_fortress=8, music_request=7, its_a_joke=6, silver_pines=6, fazbear=4, duel=3, active_gooner=2, fyi_marker=1, stream_never_happened=1, anita_sip=1
+POLITICS: lines_with_political_terms=13 | hedge_lines=0 | absurd_image_lines=9 | character_mode_lines=2 | joke_disclaimer_lines=0
+SWEAR: [__] tokens=0 | shits=7 | damns=63 | self_dep_lines=42
+   POL 3:06:02: Yo, if y'all keep doing this misbehaving stuff, I'm going to tax y'all. You're lucky I haven't done any taxing yet.
+   POL 3:32:43: Fat Bear and 100. Well, because of tax. You know what? I'll make it a clean about 166 or about 169 if it's a funny number.
+   POL 3:47:05: So it's cool when you talk [ __ ] but if someone talks [ __ ] back, then it's a big issue. Of course. Difficult. Oh, that's the that's the the tax guy.
+   POL 3:47:56: So, that was the tax, man. That's obviously why why I got killed. But yeah, I don't know why, though. Oh, I bought the soul jar.
+   POL 5:08:38: You know what? We're doing attacks tonight as well. Hold up. Let me do a tax collection, guys. We're doing attacks, okay? Okay,
+   POL 5:09:30: I'm up in the tax.
+   POL 5:09:33: Actually, I won't do a tax. You enjoy your 500 points. I know you're going to end up spending them anyways. So, I I won't tax y'all, but I'm upping the the
+   POL 5:09:40: fee the the the tax on transferring points. I just have to.
+   POL 5:09:54: no tax. I'm not mad at anyone. I'm just saying.
+   POL 6:31:32: What the hell was that? That was the most It it did the noise. You know the tripod from uh World of War did the
+   POL 6:37:49: There's a vehicle in the very far back of the hanger. It's a war drum. It's really good for duck fighting. It's like the helicopter looking thing.
+   POL 7:18:47: This means war.
+   POL 7:31:53: It's just a show. I'm not here to hurt you. It's just for show. We're doing a show. Fireworks. This is what they do in Mother Russia to celebrate this race.
+   ABSURD 1:00:44: up some space, there's this really good program I use called Let me show you this real quick.
+   ABSURD 1:18:59: But I'm switching this game on over here. Y'all been enjoying the show tonight. Don't forget to, you know, like, subs, spread around, like some butter, all that stuff.
+   ABSURD 1:38:20: some bacon bit infested booty booty ass over there. I don't know how else to say it, man. Some buttered up bacon booty ass.
+   ABSURD 1:53:19: Am I supposed to get oiled up? Get some cocoa butter on my body.
+   ABSURD 4:08:29: Hit him to save ass. Make him do the butterfly.
+   ABSURD 4:41:08: or like a hot sail. You gotta like buy them while they're hot. Like a hot cake. Some buttered biscuits.
+   ABSURD 6:13:54: There's sometimes even DJs in the lobby which will play music. So, if there is, I'll I'll stop my Oh, that runs. That's butter smooth,
+   ABSURD 6:36:13: What? What are you What are you doing? I ram into you like it's a movie. Never seen these type of scenes. These scenes is that not you.
+   CHAR 46:32: If y'all didn't hear, we're only doing a bit of TF2. Don't quite. And then we're going to do some Pilgrim, which is this very cool game. Very,
+   CHAR 4:10:29: may as well give him give him a the impression.
+REPEATED 8-GRAMS (>=4x):
+   6x: you son of a you son of a
+   5x: i got to go i got to go
+   4x: we got to go we got to go
+   4x: let's go let's go let's go let's go
+
+================================================================================
+CROSS-VOD OPENER LINES:
+   cow 3:20: Well, well, well. boys and girls, everybody mine. Hope y'all big vibing out there on this uh on this Monday night.
+   chillon 4:42: Well, everybody might. Yo [music] yo yo, boys and girls, everybody mine. I hope y'all big vibing be. Even if not, we're about to make it a l

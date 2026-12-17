@@ -1,0 +1,161 @@
+PERSONA CROSS-CHECK — 5 full VOD transcripts
+==========================================================================================
+bit                          cow   chillon   hallows  phantasm   delayed
+------------------------------------------------------------------------
+never_happened                 1         3         1         1         1
+do_it_great                    0         0         0         1         1
+spread_butter                  0         0         1         0         0
+big_vibing                     3         1         0         1         1
+big_chilling                   4         0         0         0         0
+spooky                         0         0         4         0         0
+gabe                           1         0         0         2         1
+make_it_juicy                  1         0         0         0         0
+dialogue                       0         2         0         2         1
+orange                         0         3         0         3         3
+fake_ending                    0         1         0         0         0
+wheel                          0        10         0         0         0
+tax                            1        11        11         1         1
+who_put_this                   0        10         8         0         0
+swear_to_god                   1         6        34        17        17
+i_love_china                   0         1         0         0         0
+parasocial                     0         0         0         0        12
+not_your_friend                0         0         0         0         6
+figure_it_out                  0         0         3         1         2
+anita                          1        37         1         0         3
+mikey                         23        95         5        18        27
+egg                            4         5         6         9         4
+fazbear                        0        35         4         0         0
+duel                           0        10         3         0         0
+point_system                   4         2         0         2         0
+sausage                        0         0         0         5         0
+flashbang                      0         0         2         0         0
+bee_bird                       0         0         0         0         1
+godzilla                       0         0         0         3        49
+silver_pines                   0         0         6        10         9
+tf2                           30        28        20        28        54
+scream_fortress                0         0         8        15         4
+TOTAL segments              2327      2824      4076      3375      3361
+[__] profanity               187       383       602       376       445
+
+==========================================================================================
+PHANTASM — politics/hedge/absurd/charmode lines
+  POL: 30 lines
+    POL 13:51: They [music] lack the ability to pick up things, but they're best fitted to be in a warehouse for their entire life.
+    POL 48:36: [music] yeah. Wait, I said I I just said I don't do that. I would be the worst like politician.
+    POL 53:04: I mean, some of y'all do just don't know what that is. So, a bicep is supposed to have when you when you bring your arm inwards to your [music] shoulder,
+    POL 54:57: stone is. You need to hold that for the next couple [music] minutes, okay? Until we get past this border patrol. You can't let them know about that that fake ki
+    POL 56:24: So expensive to buy it in in the US. You simply go over the the border, [music] get it super cheap.
+    POL 1:06:40: Look at these people just obsessed with politics. Maggoteers.
+    POL 1:07:35: And they they think people actually give a [ __ ] about politics as much as they're obsessed with it because it's all that they've been programmed to care about
+    POL 1:08:02: is going to change? Nothing. But whatever. Whatever. I'm not trying to get into it. It's just the people which talk about politics, especially in this game, out
+    POL 1:08:09: politics in this game. Wait, I don't see the correlation. Maybe I'm just being a num skull, but I really do not see the correlation.
+    POL 1:08:24: Cuz people like to say, "Oh, things are going to get so much better." As if what? Um, no, let's not get political.
+    POL 1:08:40: What are they saying in chat? [music] Wish we had more people. Me, too. Says maggoters. [music] Maybe if you stop being a political idiot, people would
+    POL 1:08:49: want to play this game more. They want to be on your team if you didn't make everything about politics all the time.
+    POL 1:08:54: [ __ ] Asmin Gold over here. I swear to God like everything's politics with you, isn't it? Maggoteers
+    POL 1:09:27: Jesus. I'm just saying, man. It's like, please, if you want to be if you want to be political, at least make it funny and original. Don't Don't just say the sam
+    POL 1:10:35: But yeah, sorry. I just I just wanted to say that cuz I know for the next couple days, we're probably going to see a whole lot of political nonsense. So, I may 
+    POL 1:10:42: now. But listen, I have no hatred towards anyone of any political group or any uh sexuality. I I don't care. You
+    POL 1:11:20: I don't do that, okay? I I I use something called self-awareness and my computation of my of my brain, which I know isn't the best at all times. There you go. V
+    POL 1:12:28: And listen, and just making this clear as well, I don't mind political jokes either. I just don't like repetitive [ __ ] Like, you know how many times
+  HEDGE: 0 lines
+  ABSURD: 9 lines
+    ABSURD 4:43: [music] a bet orange for knowledge on file. Every other commercial, college hoes going wild, [music] soft batch, I prefer the other bunch like we got for lunch.
+    ABSURD 15:30: blueberry crate. A little bit of that Nickelodeon schlime. Probably Dan Schneider hiding hiding in one of those.
+    ABSURD 18:42: I think having a Dan Schneideresque or Jared Fogleesque.
+    ABSURD 18:51: Oh, is it Jared Fogle? That is Who's Dan Schneider then? [music] Maybe Dan Schneider doesn't exist.
+    ABSURD 56:42: You want to go out and buy a stick of butter? 20 [music] bucks for a stick of butter.
+    ABSURD 56:49: But if you if you get someone to just put that butter in their belly button and as long as they're not too big set so it melts or
+    ABSURD 3:21:17: butter. But I'm gonna do a quick BRB at the moment. Okay, pretty hopefully kind of [music] quick. We shall see.
+    ABSURD 5:39:04: If you all been enjoying the show, don't forget to like, sub, spread us around like some butter,
+    ABSURD 7:24:30: Swear to God, my guy's made out of butter or something. There's no response.
+  CHAR: 14 lines
+    CHAR 19:43: We get a Smash collab. You know, it's like two characters get added character pack.
+    CHAR 1:26:57: Jesus Mikey voice of the actor of Portal 2 character
+    CHAR 2:08:54: I don't know. I don't know. I don't play enough luck. Is that character specifically like sexual or something? Is that why it's porn related?
+    CHAR 2:09:08: generally asking like the the joke can't just simply be that it's like porn, right? It's got this character is just sexual or something. Well, what's up
+    CHAR 2:09:15: with this character? I I've seen it numerous times, too. I've seen other sprays to where it's kind of similar thing. So, what's up with that? I don't play Deadl
+    CHAR 2:10:00: Is it is is this is there is it in the game? Cuz I know Deadlock has some not sexual but just definitely characters
+    CHAR 2:10:07: with a bit of grump, you know, appealing looking characters you can say, right?
+    CHAR 2:16:11: we keep seeing this sexualized Alvin Ring the Chipmunk character. So, it seems to me you can't escape it for some reason.
+    CHAR 2:30:28: And so to assimilate is to pick up traits [music] or characterist characteristics of I guess some type of mother [music] ideal.
+    CHAR 2:38:22: I said beating the meat, not beating the meat. Although, we're doing a bit of both. And you know what? Yeah. I don't know if we do any media requests tonight. I
+    CHAR 3:53:45: Why is my character impelling? Oh, my sto my stomach hurts. I've taken damage and I need to eat a burger. I'm really hungry.
+    CHAR 3:54:33: His character model though definitely looks different than his person. Like if you I
+    CHAR 3:55:37: if he was the dude from Silent Hill 2, the protagonist, which I can't remember his name, mixed with Eddie, the other character from that game. Okay.
+    CHAR 5:48:08: And wait a minute. I recognize that that headed television character. I recognize that, Mr. Puzzle. Is this you, Mr.
+  LAST 12 SEGMENTS:
+    7:36:26: Okay, everybody.
+    7:36:30: I I don't know what to say after that. I literally [music] don't know. So, I'm going to just get up out of here.
+    7:36:37: I'm sorry. I'm sorry you had to see that. Epic Scout. Was that you? Epic Scout. Is that you? Is that you who drawn that? There's no way. [music]
+    7:36:46: I don't even know who that is. What's his name? Sir Cooks a [music] Lot. I don't remember who this is. I I mean,
+    7:36:54: like, I know who it is, but I just [music] don't remember.
+    7:36:57: That's not you. Good. Cuz it looks like a scout. Jesus Christ. [music] Everybody, man.
+    7:37:04: Hope you all enjoyed tonight.
+    7:37:07: Pretty interesting night. [music] Mon Monday night should be way more chill, laid-back. We won't have to worry about any weird Scream Fortress. Hubba
+    7:37:14: Bubba. Just going to have fun. Go back to the classic TF2.
+    7:37:21: And then of course finish this game and do [music] all types of other stuff. We We going to keep the ball moving. We going to keep it rolling everybody.
+    7:37:27: That's going to do us for tonight. So I'll catch y'all later. Whatever you do, do it great.
+    7:37:35: But yeah, that's going to be this one, man.
+
+==========================================================================================
+DELAYED — politics/hedge/absurd/charmode lines
+  POL: 24 lines
+    POL 15:53: different now. There's so much cultural war [ __ ] And it's not even just that. is just the ideal of of a resurgence. And whenever you're
+    POL 1:22:40: in a different way than the people who originally played the game around, let's say, the early 2000s and a bit onwards.
+    POL 1:22:48: Okay? And so what we see nowadays, I would say pretty much past 2020 onwards, we've seen what people do is almost like an impressionist. It's a performative.
+    POL 1:27:26: self-aware stay true to yourself and don't let anyone uh switch who you are.
+    POL 1:29:40: listen, the internet [ __ ] sucks. They took it away from us. people were stupid and they allowed a bunch of dumb idiots which had nothing which cared nothing m
+    POL 1:29:57: cared about politics, self-interest, uh an overpresence of like kinks and just sexual stuff.
+    POL 1:34:31: Things are more woke now. Things are more Everything's more political now as well. So to, you know, if we're going to care about it, let's care about it the who
+    POL 1:34:40: political now? I don't know. [screaming] Well, what happened in 2016 talk about how bad everything is. I know. I was just talking.
+    POL 1:34:58: biggest political changes in in American history. Well, not one. Well, close to it. [music] Definitely top five, I would say. Can
+    POL 1:35:26: one another. And now it's become a weapon. People are now batteries for the system. [music] We have people which are being told political memes. Why do you thin
+    POL 1:36:39: increasingly uh political and whatnot because it they're not doing so because people are just suddenly now caring about politics and like suddenly oh it
+    POL 1:36:48: just matters so much. We're in such tough times now. We really need to care about it. That's why you know 12-year-olds are talking about you know race politics.
+    POL 1:38:03: There's no self-awareness. It's only algorithms. People have become the algorithms, you know.
+    POL 1:38:17: What I say is if you're going to care about people being racist, you should care about the whole thing, too. care about people who care about people being polit
+    POL 1:45:06: say this. I I really do. If people have seen some of the jokes that like these LGBT people would make in their own community, it's it's warm. Like these
+    POL 2:12:21: Congratulations. We have an award additional time.
+    POL 2:19:06: punch down. I won't do an uppercut. I'll just punch down towards you. It's like, no, no, no. Listen, if you want to punch, you better start throwing hits.
+    POL 2:30:35: World War II, but we do it for the we do it for the do by chocolate, though. I did it. Bat.
+  HEDGE: 0 lines
+  ABSURD: 8 lines
+    ABSURD 1:17:25: It gives me the only win that would give me is whatever this fake ass like mirage of a [ __ ] you know like wannabe fake peanut butter type of thing you know
+    ABSURD 1:17:34: like you've heard about this like they're putting like fake peanut butter and chocolate in all these candies you know it's just it's a mirage man the only good 
+    ABSURD 1:31:38: Spread us around like some [music] butter. Do the fart thing again. It's getting [music] hot in here now.
+    ABSURD 3:19:53: butter. [music] Stopetic butter at that. We're just some basic butter. I mean, basic butter probably be so expensive, you need some [music] virtual butter. So, 
+    ABSURD 6:00:15: What you got in here, man? Let me see. A little bit of uh some sch smooch, some belly button lint. What is Wait, what is
+    ABSURD 6:12:51: You never know who you can trust on a night like this. Who knows? I might. Wait. Something in my belly button.
+    ABSURD 6:13:01: I don't think you would. Anyways, one second. There's something in my belly button. Probably not. Okay. Wait. keep speaking.
+    ABSURD 7:09:49: However though everybody, man, if y'all enjoyed, don't forget to like, sub, spread us around and butter. Hit the bell if you sub, too, cuz that would be
+  CHAR: 16 lines
+    CHAR 12:45: the Kaijus. I remember what they look like and the characteristics [music] for a base mountain and all that. Like he's got the eye beam which is kind of
+    CHAR 1:22:48: Okay? And so what we see nowadays, I would say pretty much past 2020 onwards, we've seen what people do is almost like an impressionist. It's a performative.
+    CHAR 2:31:04: You play easy oneshot character, man. I I hate it. I hate spies, man. I hate them.
+    CHAR 2:34:21: There's there's modern age people who could bring that weird stuff to it, but no one could try to say, "Is is this character secretly this and that?"
+    CHAR 2:34:30: Because it was made so long ago. You know, nowadays people could say, "Oh, is this is this Deadlock character a Finnboy? Are they secretly Finnboy?"
+    CHAR 2:34:39: I've heard about that. Apparently, the Deadlock community can't stop talking about each character having like a secret relationship with one another.
+    CHAR 2:34:45: Every Deadlock character, if you ask the the community, they're all dating one another. They're all gay. They're all lesbian, and that's about it. It's
+    CHAR 2:36:52: I'm joking. I'm joking. It's a joke.
+    CHAR 3:27:29: difference, but it's supposed to look better. [music] Especially on streaming with the bit rate being all and all that. Just the way it renders is a bit differe
+    CHAR 4:15:05: There's no way find playing a new character would go any better. I have to just learn a new play set.
+    CHAR 4:15:18: helps you upgrade your character and also just learn the basics, you know.
+    CHAR 4:39:39: There is uh so the original game had its sequel and that had a character called Jet Jaguar who looks similar to Ultra
+    CHAR 5:00:17: Let me invite you again. I bet. Let's Let's do one more. I I'll just try another character out. Go ahead. Oh, actually try Godzilla. Try Godzilla.
+    CHAR 5:07:44: Dude, I played this way. I played this good. I don't know how new character, I guess.
+    CHAR 5:15:43: Yeah, but I I do wish they would add more characters to play as, but I doubt they'll do it cuz it's such an old game. This is just a remaster, not a remake.
+    CHAR 5:18:20: on that. And yeah, like everything now seems a little bit of like an impression an impression of a a copy of a copy and
+  LAST 12 SEGMENTS:
+    7:10:27: Getting sweaty as we do, you know. Can't help myself.
+    7:10:32: Did Did the big G, big Godzilla, my my own personal GTA release,
+    7:10:42: as they say. And I would agree. This is really good. super fun. Was very bad at it, but started to learn it and once you get the hang of it, way more enjoyable.
+    7:10:51: So, we we'll be playing some more of that, maybe the single player on stream so we can get [music] our levels up, get our funny up, things of the such.
+    7:11:02: Then, Silver Pines. This game, it's got to be ridiculous, ridiculously long.
+    7:11:08: From this point on, I think I'll do I'll try to mainly do maybe one or two matches [music] of GF2, especially once Scream Fortress is done. I'll probably
+    7:11:15: just stick to TF2 classified. Do that and try to run this game up like crazy.
+    7:11:22: Okay, so that for the next show, it's going to be Silver [music] Pines Premium. It's going to be a premiere of Silver Pines. So get ready for that
+    7:11:30: everybody. Marketing your books Friday night 10:00 be [music] there. Be a B square. What are you Steve?
+    7:11:39: Bunch of Minecraft players around there.
+    7:11:41: play Roblox. And um everyone enjoy [music] your slumber.
+    7:11:47: Whatever you do, do it great. And I'll catch y'all in the next one. [music] Peace.

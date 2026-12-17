@@ -1,0 +1,118 @@
+(SlEEp) 13th Friday VOD — 6puu22mg3FQ
+Audited 2026-11-14 · VOD length 6:55:23 · Streamed live Fri Nov 13 → Sat Nov 14, 2026
+Status: APPLIED 2026-11-14 12:50 UTC — showrunner edited title/tags by hand; description + hashtags match this package exactly.
+
+VERIFIED LIVE AFTER APPLY:
+  TITLE  "TF2 Friday the 13th Fortress (SlEEp): Don't Join Team RED Part 9 Act 2 Reaction + ChatGames" (91)
+  DESC   1,446 chars — byte-for-byte match to this package
+  HASHTAGS 15/15 — match
+  CHAPTERS 6 — all parsing, all ascending
+  TAGS   37 / 446 chars — NOT the 43-tag bank. Diffs below.
+
+TAG DIFFS vs THIS PACKAGE:
+  DROPPED: metroidvania, lets play, stalker, cgm, oni, yomi, tf2 classified
+  ADDED:   UNDERGROUND
+  Seasonal swaps landed correctly ("don't join team red", "tf2 horror" in; "scream fortress", "tf2 halloween" out).
+
+SEARCH RANK AFTER RETITLE (~1h):
+  tf2 vod ............................. #1
+  tf2 horror reaction ................. #2
+  tf2 friday the 13th ................. #3
+  don't join team red reaction ........ #8
+  don't join team red part 9 act 2 reaction ... #12
+  (partially personalized session — confirm in Studio traffic sources)
+
+================================================================
+CURRENT LIVE (verified on the public page, 2026-11-14)
+================================================================
+TITLE:  13th Friday Fortress 2 (SlEEp)            (30 chars)
+LENGTH: 6:55:23
+VIEWS:  147 · LIKES: 8 · Published 2026-11-13 19:25 PT
+TAGS:   33 tags / 447 chars — VALID and applied (not truncated)
+CHAP:   6 chapters, parsing correctly (first clean chapter set in 3 weeks)
+
+================================================================
+TITLE — PICK ONE
+================================================================
+RECOMMENDED (max reach)
+(SlEEp) Don't Join Team RED Part 9 Act 2 Reaction: TF2 Friday the 13th + Buckshot Roulette
+90 chars · first 60 = "(SlEEp) Don't Join Team RED Part 9 Act 2 Reaction: TF2 Frida"
+Why: the hot search term sits entirely inside the mobile cutoff. Nothing else does.
+
+BRAND-SAFE (keeps the Fortress 2 trademark)
+(SlEEp) 13th Friday Fortress 2: Don't Join Team RED Part 9 Reaction, TF2 & Buckshot Roulette
+92 chars
+
+OTHER OPTIONS
+(SlEEp) TF2 Horror Night: Don't Join Team RED 9 Act 2 Reaction + Buckshot Roulette — 82
+(SlEEp) Friday the 13th Fortress 2: Don't Join Team RED 9 Reaction & Buckshot Roulette — 86
+(SlEEp) Don't Join Team RED Part 9 Act 2 Watch-Along: TF2, Buckshot Roulette & Nazi Zombies — 91
+
+NOTE: if you pick a different title, change the first line of the description to match it.
+
+================================================================
+DESCRIPTION (1,446 chars — paste exactly)
+================================================================
+(SlEEp) Don't Join Team RED Part 9 Act 2 Reaction: TF2 Friday the 13th + Buckshot Roulette
+
+Friday the 13th on the Sleep Night Show. TF2 runs most of the night, Parkour Fortress drags chat into the map, then the 2-hour watch-along of Don't Join Team RED Part 9: DOWNFALL (Act Two) — the new TF2 SFM horror act that just dropped. Buckshot Roulette and a free round of Nazi Zombies close the booth.
+
+▶ REACTION STARTS AT 03:30:00
+
+00:00 TUNE
+00:13:21 TF2 Time
+02:24:12 Parkour Fortress (TF2 mod) w/ Chat
+03:30:00 REACTION: Don't Join Team RED Part 9 (DOWNFALL Act Two)
+05:32:55 Buckshot Roulette
+06:09:48 Nazi Zombies w/ Mikey
+
+GOD BLESS
+SUB: https://www.youtube.com/channel/UCOO1k_PDmTEQT6TGnuIFuDA?sub_confirmation=1
+TIP: https://streamelements.com/drewdj45/tip
+CHECK OUT MY TWITCH: https://www.twitch.tv/drewdj4
+
+AYO YO YO! We got a Point System set up in chat for anyone to have fun with and interact with the stream. You gain a point every minute you watch as long as you are subbed, liked, and are engaging with the stream!!!
+**Need the full list in chat?** Type !Command or !C anytime.
+
+https://djbruhmane.github.io/
+
+**TL;DR:** Watch, chat, earn points, spend 'em on chaos, show control. Have fun with it, that's what we're here for. 🎉
+
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #TF2 #TF2Horror #BuckshotRoulette
+
+================================================================
+CHAPTERS (6 · ascending · all >10s · zero-padded)
+================================================================
+00:00 TUNE
+00:13:21 TF2 Time
+02:24:12 Parkour Fortress (TF2 mod) w/ Chat
+03:30:00 REACTION: Don't Join Team RED Part 9 (DOWNFALL Act Two)
+05:32:55 Buckshot Roulette
+06:09:48 Nazi Zombies w/ Mikey
+
+================================================================
+TAGS (43 tags / 493 chars — paste tight, NO spaces after commas)
+================================================================
+drewdj4,dj4,sleep night show,tf2,team fortress 2,don't join team red,tf2 horror,tf2 funny moments,silver pines,metroidvania,survival horror,indie horror,horror games,scary games,funny gaming,funny moments,comedy,troll show,rant show,talk show,late night talk show,variety streamer,livestream,late night gaming,song requests,music requests,video requests,old head internet,internet culture,memes,dank memes,slavic gamer,sfm,lets play,stalker,cgm,oni,yomi,God,Loves,OG,tf2 classified,tf2 classic
+
+CHANGES FROM THE LOCKED BANK (net +1 char, 492 → 493):
+  OUT: "scream fortress"  → IN: "don't join team red"   (event over on Nov 7)
+  OUT: "tf2 halloween"    → IN: "tf2 horror"            (evergreen, matches DJTR/SFM cluster)
+
+================================================================
+HASHTAGS (15/15)
+================================================================
+#drewdj4 #sleepnightshow #trollshow #comedyshow #funnygaming #gamingmemes #videorequests #musicrequests #songrequests #varietystreamer #internetculture #latenightgaming #TF2 #TF2Horror #BuckshotRoulette
+
+LIVE VERSION BEING REPLACED (15, but 7 wasted slots):
+#TF2 #SilverPines #CheeseRolling #TeamFortress2 #TF2Livestream #SurvivalHorror #Metroidvania #IndieHorror #TrollShow #VarietyStreamer #LateNightGaming #SleepNightShow #Drewdj4 #HorrorGames #GamingMemes
+  - #TF2 + #TeamFortress2 + #TF2Livestream = 3 slots, one meaning
+  - #SilverPines + #SurvivalHorror + #Metroidvania + #IndieHorror + #HorrorGames = 5 slots for a game not played tonight
+  - #CheeseRolling = game not played tonight
+  - first 3 slots broke the brand lock
+
+================================================================
+APPLY ORDER
+================================================================
+1. Title  2. Description  3. Tags  4. Save  5. Reload and verify
+Nothing here changes visibility, monetization, or the video file.
