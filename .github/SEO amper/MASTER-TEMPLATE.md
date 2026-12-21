@@ -3,9 +3,9 @@
 **Version:** v3.1 · 2026-12-01
 **Supersedes:** the per-night `*LOCKED.txt` copy-paste method.
 **Use with:** `CANON.md` (immutable) and `tools/check_package.py` (counts).
-**Cold start:** night unknown, nothing to fill in yet? Begin at
-`MASTER-TEMPLATE-BARE.md` — fixed furniture, 12 hashtags, 20/24-tag base — then
-come back here for the counted budgets once Drew supplies the night.
+**Baseline VOD:** stream over, night not written yet? Begin at
+`MASTER-TEMPLATE-BARE.md` — fixed furniture and fill slots, 12 hashtags, 20/24-tag
+base — then come back here for the counted budgets once the night is filled.
 
 **Streaming now?** Start at `MASTER-TEMPLATE-LIVE.md` — final title and category
 before Go Live, no chapters until the stream ends — then come back here to

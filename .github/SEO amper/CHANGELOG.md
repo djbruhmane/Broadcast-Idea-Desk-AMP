@@ -3,6 +3,60 @@
 Semantic-ish: `vMAJOR.MINOR` where MINOR is a contract addition and MAJOR is a
 breaking change to a locked block.
 
+## v3.5-baseline — 2026-12-18
+
+`MASTER-TEMPLATE-BARE.md`. A baseline VOD builder for a finished stream whose
+night is not written yet. No live field touched.
+
+**Added**
+
+- A fill-only table: show name, games in order, hook, week, next live, stamps,
+  labels, game tags, game hashtags, pin. No game, map, class, guest, or stamp is
+  baked into the base.
+- A paste-ready description frame in CANON §3 order, including the optional
+  next-live line after chapters and the fixed point block. Title line 1 is still
+  the only line that must match the live title exactly.
+- A first on-mic chapter seat when a real stamp exists, from
+  `SHOW-GROWTH-2026-12.md` §2.1. It is a recommendation, never a licence to
+  invent a stamp.
+- A release sheet: category, pinned schedule/question with no link, series
+  playlist, one-video end screen, and the 120 px thumbnail rule.
+- A counted pre-paste checklist covering title, description, chapters, hashtags,
+  tags, pinned comment, category, thumbnail, and named approval.
+
+**Changed**
+
+- Title order follows D-015 (funky night name first). `CANON.md` §4 still prints
+  the retired TF2-first order; this file names the conflict instead of blending
+  it.
+- Hashtag default stays Mode A / 15 (12 core + 3 game seats); Mode B / 3–5 is
+  labelled the reach switch, not blended. D-004 / O-001 is still Drew's call.
+- Tag base stays 20 show tags / 237 raw; +4 TF2 spine = 24 / 283 raw. Tier 3
+  expands only with games and bits that actually played.
+- The optional next-live line now sits after chapters, per CANON §3.
+- Existing live pages preserve their `*` or `**` point-block form (D-016); new
+  VODs use canon's double form.
+- `README.md`, `MASTER-TEMPLATE.md`, and `AGENTS.md` now point to this file as
+  the baseline VOD path, not a pre-show cold start.
+
+**Prevents**
+
+- A baseline that names games and ships GHOST tags on any night they did not
+  play.
+- A title that leads with `TF2` and buries the actual night name, or a title line
+  that does not match description line 1.
+- A description that promises a next live date nobody supplied, or a pinned
+  comment that is a link and kills its own replies.
+- A tag set below the 34–37 / 410–447 band because there was no slot for real
+  games, or a 43/492 bank restored past Studio's ceiling.
+
+**Open, not decided here**
+
+- Hashtag count: Mode A 15 or Mode B 3–5 — D-004 / O-001.
+- CANON §4 title order still needs a named live-copy patch.
+- Whether the first on-mic chapter earns a permanent slot beyond the three-to-five
+  band.
+
 ## v3.4 — 2026-12-03
 
 `tools/check_package.py`. No live field touched.

@@ -10,8 +10,8 @@ not cross.
 1. `CANON.md` — immutable assets, block order, working tag band, never-list.
 2. `docs/DECISIONS.md` — what is settled, what is stale, what is open.
 3. `MASTER-TEMPLATE.md` — the package builder. `MASTER-TEMPLATE-LIVE.md` before
-   a stream; `MASTER-TEMPLATE-BARE.md` when the night is still unknown: paste the
-   fixed blocks, expand once Drew talks.
+   a stream; `MASTER-TEMPLATE-BARE.md` when the VOD night is not written yet:
+   paste the fixed blocks, expand only with what actually happened.
 4. `data/vods.csv` — what is actually live and what it did.
 5. `ledger/REJECTED.md` — do not re-propose a closed idea without new evidence.
 

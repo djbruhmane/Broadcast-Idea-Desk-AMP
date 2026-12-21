@@ -35,7 +35,7 @@ Two corollaries, learned the hard way:
 | `AGENTS.md` | Operating contract for any agent working here | Read first |
 | `MASTER-TEMPLATE.md` | The fill-in package builder for a new VOD | Start here every upload |
 | `MASTER-TEMPLATE-LIVE.md` | Pre-show/live builder: final title, category, present tense, no chapters until the stream ends | Use before Go Live; convert with `MASTER-TEMPLATE.md` after |
-| `MASTER-TEMPLATE-BARE.md` | Cold start: fixed furniture, 12 core hashtags, 20/24-tag base | Use when the night is still unknown, then expand |
+| `MASTER-TEMPLATE-BARE.md` | Baseline VOD: fixed furniture and fill slots, 12 core hashtags, 20/24-tag base | Use when the VOD night is not written yet, then add only what happened |
 | `CANON.md` | Immutable brand assets, links, block order, verbatim furniture | Change only with Drew's named approval |
 | `docs/DECISIONS.md` | Settled calls + every known stale claim | Append; never silently rewrite history |
 | `templates/REPORTS.md` | Per-upload review, weekly audit, growth briefing, verify block | Output shapes, not suggestions |
@@ -103,8 +103,9 @@ Streaming now? Start from `MASTER-TEMPLATE-LIVE.md`: set the final title and
 category before Go Live, use the present-tense hook, and add chapters only after
 the stream ends.
 
-Nothing about the night yet? Start from `MASTER-TEMPLATE-BARE.md`: paste the
-fixed blocks, ship 12 hashtags and the 20/24-tag base, expand in its §4.
+Building a VOD and the night is not written yet? Start from
+`MASTER-TEMPLATE-BARE.md`: paste the fixed blocks and fill only the slots. It
+ships 12 hashtags and the 20/24-tag base; expand in its §6c.
 
 1. Copy `MASTER-TEMPLATE.md` → `proposals/YYYY-MM-DD-<video-id>.md`.
 2. Fill **Inputs** first: games actually played, length, publish date, caption

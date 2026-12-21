@@ -1,0 +1,64 @@
+# Rebuilds the Idea Desk portal from Markdown and publishes it with GitHub Pages.
+# The Markdown stays canonical; this workflow only regenerates the disposable HTML
+# and serves the folder as a site. It never commits anything to the repository.
+#
+# One-time setup by the repository owner:
+#   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
+# (GitHub Pages on a free plan requires a public repository; private repos need a
+# paid plan. If Pages is not enabled, this workflow's build job still runs and
+# shows the portal build result in the Actions log.)
+#
+# The workflow is additive and does not change .github/workflows/blank.yml.
+
+name: Idea Desk portal
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Rebuild the portal from Markdown
+        run: python3 ".github/Idea Desk/build/build_portal.py"
+
+      - name: Stage only what the portal needs
+        run: |
+          mkdir -p public/projects
+          cp ".github/Idea Desk"/*.md public/
+          cp ".github/Idea Desk/projects"/*.md public/projects/
+          cp ".github/Idea Desk/index.html" public/index.html
+          touch public/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the portal as the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
