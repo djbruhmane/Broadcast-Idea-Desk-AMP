@@ -27,3 +27,4 @@ read; "no data yet" is a valid entry, a fake number is not.
 - Outcome reads: +7 days (CTR/impr/AVD), +14 (traffic + decay), +28 (curve +
   learning). One line each.
 | 2026-12-10 | `H_y7iSut2Cs` | Night of Smissmas | Title 43 → 73 A (+3 games); desc 1,060 → 1,447 (hook + real chapter labels); tags 23/265 → 34/426; hashtags 15 unchanged; chapters 5, placeholder out | **no** | live public read via yt-dlp + thumbnail frame, 2026-12-10 | pending approval; <1 day, no verdict |
+| 2026-12-23 | live setup | 2026-12-23-live-setup-rustmas | Rustmas on Rust pre-show: title A 58; description 1,431; tags 34/429 raw; hashtags 5 Mode B; game Rust; Twitch title/category/drops enabled | **no** | live pages + caption status via YouTube player, Facepunch Rustmas 2026 devblog, Facepunch Twitch drops portal, 2026-12-23 | pending approval |

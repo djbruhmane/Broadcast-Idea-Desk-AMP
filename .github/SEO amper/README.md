@@ -39,6 +39,7 @@ Two corollaries, learned the hard way:
 | `CANON.md` | Immutable brand assets, links, block order, verbatim furniture | Change only with Drew's named approval |
 | `docs/DECISIONS.md` | Settled calls + every known stale claim | Append; never silently rewrite history |
 | `templates/REPORTS.md` | Per-upload review, weekly audit, growth briefing, verify block | Output shapes, not suggestions |
+| `templates/PRESHOW-EVENT-NIGHT.md` | Event/drop-night pre-show add-on: verified event block, live skeleton, no chapters | Use with `MASTER-TEMPLATE-LIVE.md` on Rustmas, Smissmas, drop nights |
 | `data/vods.csv` | One row per VOD, machine-readable | The dashboard source |
 | `data/package.example.json` | A complete package in the checker's format | Copy → fill → validate |
 | `tools/check_package.py` | Counts and contract checks before paste | Fails loud, catches char drift |
@@ -102,6 +103,10 @@ versions. Do **not** use the wiki — it forks the truth.
 Streaming now? Start from `MASTER-TEMPLATE-LIVE.md`: set the final title and
 category before Go Live, use the present-tense hook, and add chapters only after
 the stream ends.
+
+Event or drop night? Layer `templates/PRESHOW-EVENT-NIGHT.md` on top: open the
+official event page first, name the platform where drops count, and keep the
+live page chapter-free.
 
 Building a VOD and the night is not written yet? Start from
 `MASTER-TEMPLATE-BARE.md`: paste the fixed blocks and fill only the slots. It
@@ -181,7 +186,8 @@ git push -u origin main
 │  ├─ DECISIONS.md
 │  └─ KEYWORDS.md          (seed; add dated clusters)
 ├─ templates/
-│  └─ REPORTS.md
+│  ├─ REPORTS.md
+│  └─ PRESHOW-EVENT-NIGHT.md
 ├─ data/
 │  ├─ vods.csv
 │  ├─ package.example.json

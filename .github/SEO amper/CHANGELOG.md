@@ -3,6 +3,44 @@
 Semantic-ish: `vMAJOR.MINOR` where MINOR is a contract addition and MAJOR is a
 breaking change to a locked block.
 
+## v3.6-event — 2026-12-23
+
+`templates/PRESHOW-EVENT-NIGHT.md`,
+`proposals/2026-12-23-live-setup-rustmas.md`. No live field touched.
+
+**Added**
+
+- Event/drop-night pre-show add-on: verify event facts on the official page,
+  name the platform where drops count, write a four-sentence live hook, and
+  keep the live page chapter-free.
+- 2026-12-23 Rustmas on Rust live proposal: Option A 58-char title, 1,431-char
+  live description, 34 tags / 429 raw, Mode B 5-hashtag reach switch,
+  YouTube game Rust, Twitch title/category/drops, chat pin and thumbnail brief.
+- `templates/PRESHOW-EVENT-NIGHT.md` linked from `MASTER-TEMPLATE-LIVE.md`,
+  `README.md`, and `audits/INDEX.md` (proposal row, Applied **no**).
+
+**Changed**
+
+- Live copy now puts Twitch/Kick drops on their platforms, not on YouTube:
+  "watch-time drops on each" plus "link Steam to Twitch or Kick."
+- Rustmas event facts are read from Facepunch's 17 December 2026 devblog and
+  the Facepunch Twitch drops portal, not carried from the older OBSERVED note.
+
+**Prevents**
+
+- A live page that promises drops to viewers who cannot claim them on YouTube.
+- An event date, reward, or "last chance" invented from a search summary.
+- A pre-show hook that spends the 150-character snippet on vibes before it names
+  the game, event, or drop platform.
+- Tags that keep expired seasonal seats after the event ends.
+
+**Open, not decided here**
+
+- Hashtag count: Mode A 15 or Mode B 3–5 — D-004 / O-001.
+- The brief's "revenue-track games" label is not verified; the package uses the
+  12/22 live page's names (new chat games, play-money casino, Fishing season).
+- Whether TF2 opens tonight; optional tag variant in the proposal.
+
 ## v3.5-baseline — 2026-12-18
 
 `MASTER-TEMPLATE-BARE.md`. A baseline VOD builder for a finished stream whose

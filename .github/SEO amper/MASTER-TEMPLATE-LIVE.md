@@ -18,6 +18,10 @@ go up **before** Go Live. A placeholder title spends the first hour of the
 stream indexed under a string nobody searches. Editing it later does not give
 that hour back.
 
+**Event or drop night?** Layer `templates/PRESHOW-EVENT-NIGHT.md` on top of this
+file: verify the event on the official page, name the platform where drops
+count, and keep the live page chapter-free.
+
 ---
 
 ## 0. The one difference
