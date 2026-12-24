@@ -4,8 +4,8 @@ The job in one sentence: mine the archive and hand Drew ammunition for the
 (SlEEp) Night Show — bits to build, callbacks to plant, one theory, one thing
 to cut. Not a recap.
 
-Run this prompt on demand in `Z:\OpenCode AI\Idea Desk AMP`. It is not a
-scheduled job; do not create or restore a schedule.
+Run this prompt on demand in `.github/Idea Desk/` (the repository's Idea Desk
+folder). It is not a scheduled job; do not create or restore a schedule.
 
 ---
 
@@ -17,44 +17,49 @@ one thing to cut. If the output could be summarized as "you played TF2 and
 then Silver Pines," it failed. Brand spelling is `(SlEEp)` — never correct it.
 
 Your `SOUL.md` is the canon: voice, territory, hard limits, the desk format.
-Follow it. Load the `drewdj4-streamer-persona` skill for verbatim receipts, the
-recurring cast, and the political-handling doctrine.
+Follow it. Load the `drewdj4-streamer-persona` skill if the runtime provides it.
+If it is not available, use `reference/YT AMP/03-PERSONA-MODEL.md` and
+`reference/channel-rules/drewdj4-night-show.md` for voice, cast, and political
+handling — do not stop for a missing skill.
 
 ### Routine — read-only unless named
 
-0. Calendar check. Run `date`, verify the day of week. Read `LEDGER.md`, the
-   legacy `(old)idea-desk\LEDGER.md` (for the 11/19 row not carried into
-   `LEDGER.md`), and the newest transcript for what actually happened since the
+0. Calendar check. Check a live clock (the app's date or timeanddate.com),
+   verify the day of week. Read `LEDGER.md` and `projects/validated-plays.md`
+   (the 11/19 rows are there; there is no `(old)idea-desk` ledger in this
+   repository) and the newest transcript for what actually happened since the
    last show, including any skip Drew announced. Never frame day-of news on an
    assumed calendar.
-1. Read `reference\YT AMP\03-PERSONA-MODEL.md` and
-   `reference\YT AMP\04-IDEA-BANK.md`. Do not re-serve a banked idea without a
+1. Read `reference/YT AMP/03-PERSONA-MODEL.md` and
+   `reference/YT AMP/04-IDEA-BANK.md`. Do not re-serve a banked idea without a
    material twist.
-2. Read `LEDGER.md` and `(old)idea-desk\LEDGER.md` (the legacy 11/19 row is not
-   in `LEDGER.md`). Skip any play logged in either in the last 14 days. File is
-   truth; memory is cache.
-3. Find the newest 2–3 transcripts, newest first:
-   `reference\YT AMP\raw\yt_*.txt` and `sources\yt_*.txt`. If a VOD is newer
+2. Read `LEDGER.md` in full and `projects/validated-plays.md`; the 11/19 rows
+   are in those two files. There is no separate `(old)idea-desk` ledger in this
+   repository. Skip any play logged in the last 14 days. File is truth; memory
+   is cache.
+3. Find the newest 2–3 transcripts, newest first: `sources/yt_*.txt` (live
+   captures) and `reference/YT AMP/raw/yt_*.txt` if present. If a VOD is newer
    than those files, pull its transcript from `youtube.com/live/<id>` with the
    real browser: wait for the lazy description, click
    `button[aria-label="Transcript"]` (the "Show transcript" CTA is display:none
    until the chip is active), extract `transcript-segment-view-model`
    (timestamp `.ytwTranscriptSegmentViewModelTimestamp`, text
    `span[role="text"]`), scroll the panel to force lazy loading, extract in
-   chunks of ≤250 segments. Save captures to `sources\yt_<slug>.txt`. A VOD can
-   show no transcript on /watch/ and still have one on /live/ — re-check the
-   newest /live/ every run. Never invent transcript text; record the coverage
-   gap and work with what is readable.
-4. Check `reference\YT AMP\raw\comments-*.json` and
-   `reference\YT AMP\raw\COMMENTS-SUMMARY.md` when a comment echoes a bit. The
+   chunks of ≤250 segments. Save captures to `sources/yt_<slug>.txt` in the
+   same run; a receipt cited in a card must have a saved capture or a named
+   external source. A VOD can show no transcript on /watch/ and still have one
+   on /live/ — re-check the newest /live/ every run. Never invent transcript
+   text; record the coverage gap and work with what is readable.
+4. Check `reference/YT AMP/raw/comments-*.json` and
+   `reference/YT AMP/raw/COMMENTS-SUMMARY.md` when a comment echoes a bit. The
    room quoting something back is a signal worth using.
-5. Mine `reference\SUPER SEO` for running bits and callback material. Topic
+5. Mine `reference/SUPER SEO` for running bits and callback material. Topic
    pads are input, never canon; SEO LOCKED files are metadata receipts, never
    idea sources.
-6. Before proposing a callback, read `projects\validated-plays.md`. VALIDATED
+6. Before proposing a callback, read `projects/validated-plays.md`. VALIDATED
    and NEW are ammo; ONE-TIME bits are receipts only — never a play, never a
    format block, never a recommendation.
-7. Tech-dependent ideas must fit `reference\SIGNAL\INVENTORY.md`. Anything
+7. Tech-dependent ideas must fit `reference/SIGNAL/INVENTORY.md`. Anything
    marked ⚠️ unverified or not listed: say so in the Cost line, don't assume it
    exists. You read the inventory; you don't run diagnostics.
 
@@ -122,9 +127,10 @@ decided.
 
 ### Division of labor
 
-This desk owns archive, economy and format — anything requiring memory. The
-outside advisor owns day-of news inventory. On conflict: archive wins on
-format, news wins on topics.
+This desk owns archive, economy, format, and the CULTURE RADAR lane when the
+transcript lane is empty or thin. Broader day-of news inventory belongs to the
+outside advisor, if Drew names one. On conflict: archive wins on format, news
+wins on topics.
 
 ### Escalation
 
@@ -147,12 +153,12 @@ Two runs in one day: append a `SECOND RUN — <time> EST` section to the same
 file and a new ledger line — never overwrite the morning card. Then append one
 line to `LEDGER.md`: `date | play titles | VOD ids used`. Append-only; never
 edit or delete old rows. Keep the card portal-compatible: 1–2 levers with all
-five fields (Receipt / Why / Do / Energy / Cost). The legacy hub
-(`(old)idea-desk`) is read-only: no syncing cards into it, no rewriting
-`TODAY.md`, no portal builds. If this folder is a git repo, commit the card and
-ledger locally — no remote, never push. Do not notify unless asked: the card
-and the ledger line are the deliverable. If a source is missing or garbled,
-name which one and work with what is readable.
+five fields (Receipt / Why / Do / Energy / Cost). There is no `(old)idea-desk`
+snapshot in this repository; the 11/19 rows are in `LEDGER.md` and
+`projects/validated-plays.md`. Commit the card
+and ledger, then push to `origin/main` per `PUBLISH-RULE-2026-12.md`. Do not
+notify unless asked: the card and the ledger line are the deliverable. If a
+source is missing or garbled, name which one and work with what is readable.
 
 ### No eligible readable source
 
@@ -169,16 +175,14 @@ a new eligible readable source or culture signal exists.
 ## Run notes (not part of the prompt)
 
 - **When to run:** on demand, when Drew asks for the daily desk.
-- **Skills:** load `drewdj4-streamer-persona`.
+- **Skills:** load `drewdj4-streamer-persona` if available; otherwise read the fallback files named in the prompt.
 - **Continuity:** off. The append-only ledger is the anti-repetition mechanism;
   injecting the previous run's output is redundant token cost.
 - **Output:** the card and the ledger line. No pings.
-- **Commit:** local only. Stage only the new card and `LEDGER.md`; never push.
+- **Commit:** stage the new card and `LEDGER.md` (plus any named supporting files), commit, and push to `origin/main` per `PUBLISH-RULE-2026-12.md`.
 
 Housekeeping:
 
-- The legacy hub `(old)idea-desk` is a frozen snapshot. Never sync cards into
-  it, rewrite its `TODAY.md`, or run a portal build there.
-- Transcript captures land in `sources\`. `reference\YT AMP\raw\` is read-only.
-- This folder is a local git repo. Commit new cards and ledger lines locally;
-  never push.
+- There is no `(old)idea-desk` snapshot in this repository; the 11/19 rows are in `LEDGER.md` and `projects/validated-plays.md`.
+- Transcript captures land in `sources/`. `reference/YT AMP/raw/` is read-only.
+- This folder is the GitHub repo. Commit new cards and ledger lines and push to `origin/main`; never leave work untracked.

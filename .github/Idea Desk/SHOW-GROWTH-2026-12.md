@@ -108,7 +108,7 @@ The repository holds real influence assets that are being left on the table:
 - **Do not cut the music intro for metrics.** Already settled (`04-IDEA-BANK.md` anti-ideas). Label it instead.
 - **Do not chase trend games outside the tag bank.** Metadata consistency is already the documented weak spot; a new seat every week is how it got that way.
 - **Do not build a clips channel, a Shorts cadence, or an editor pipeline.** Explicitly out of scope by Drew's own stated setup.
-- **Do not let the branding drift into agency language.** `SOUL.md` line 125: no "content strategy", no "engagement", no metrics theater. This document is filed separately from the cards for exactly that reason.
+- **Do not let the branding drift into agency language.** `SOUL.md`: no "content strategy", no "engagement", no metrics theater. This document is filed separately from the cards for exactly that reason.
 - **Do not restore `43 tags / 492 chars`.** Not real, cannot be saved. `SEO amper` D-002.
 - **Do not treat a video under 7 days as a verdict.** `SEO amper` D-011.
 

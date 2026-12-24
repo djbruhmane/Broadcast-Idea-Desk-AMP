@@ -72,7 +72,7 @@ Auto-captions segment at ~2 seconds, so a printed "line" is a fragment. Two pass
 
 **Pass 2 — keyword mine, then read around the hits.** Search the joined text for the show's vocabulary — `docket`, `butter`, `audit`, `wheel`, `points`, `redeem`, `Smissmas`, `fence`, `rent`, `shop`, game names — plus whatever the run is specifically about. Then read ±30 lines around every hit. That is how the 12/14 receipts in `2026-12-16.md` were found.
 
-**Never** quote a joined sentence as if it were one caption segment. The rules in `SOUL.md` line 84 require a contiguous span at a single timestamp. If the quote spans two segments, quote what is at the cited timestamp and mark the continuation, or pick a segment that stands alone. Every receipt in this run was checked against the raw segment list, not the joined text.
+**Never** quote a joined sentence as if it were one caption segment. The rules in `SOUL.md` require a contiguous span at a single timestamp. If the quote spans two segments, quote what is at the cited timestamp and mark the continuation, or pick a segment that stands alone. Every receipt in this run was checked against the raw segment list, not the joined text.
 
 **Caption quality warning.** Auto-captions garble names and numbers ("vin machine" is vending machine; "Grock" is Grok; "Sell" appears for "sell" and for "cell"). Quote what the caption says when quoting, and say "captions render this as …" if the garbling would confuse. Do not silently correct a quote.
 

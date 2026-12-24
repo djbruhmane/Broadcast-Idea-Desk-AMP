@@ -4,7 +4,7 @@ Read this first. Any future session can pick the desk up cold from this file. Th
 
 ## WHERE THIS LIVES
 
-The whole desk is now in ONE folder: `Z:\OpenCode AI\Idea Desk AMP\`. Cards, ledger, sources, register, portal build and HTML all sit together. The old hub is a frozen legacy snapshot at `(old)idea-desk\`, read-only, no longer built.
+The whole desk is now in ONE folder: `.github/Idea Desk/` in this repository. Cards, ledger, sources, register, portal build and HTML all sit together. There is no `(old)idea-desk/` snapshot in this repository; the 11/19 rows are in `LEDGER.md` and `projects/validated-plays.md`, read-only.
 
 ## THE HOUSE STYLE — THREE STATUSES
 
@@ -33,16 +33,16 @@ Every play takes something Drew already did spontaneously on stream and engineer
 
 ## WHERE THE MATERIAL COMES FROM
 
-Inputs live under `reference\` in this folder.
+Inputs live under `reference/` in this folder.
 
 | Source | What it gives | Rule |
 |---|---|---|
-| `reference\YT AMP\03-PERSONA-MODEL.md` | Voice, receipts, recurring cast, political doctrine | Canon. Read before writing a card. |
-| `reference\YT AMP\04-IDEA-BANK.md` | Ideas already banked | Don't re-serve unless materially twisted. |
-| `reference\YT AMP\raw\yt_*.txt` | Verbatim transcripts, newest first | The only source for receipts. Never invent a line. |
-| `reference\YT AMP\raw\comments-*.json`, `COMMENTS-SUMMARY.md` | The room quoting a bit back | Signal, not proof. |
-| `reference\SUPER SEO\TONIGHT - ... TOPIC PAD.txt` | The show pad | Input to TODAY, never canon. Newest rev wins. |
-| `reference\SUPER SEO\* - SEO LOCKED.txt` | Titles, descriptions, hashtags | Metadata desk. Never lift into an idea page. |
+| `reference/YT AMP/03-PERSONA-MODEL.md` | Voice, receipts, recurring cast, political doctrine | Canon. Read before writing a card. |
+| `reference/YT AMP/04-IDEA-BANK.md` | Ideas already banked | Don't re-serve unless materially twisted. |
+| `reference/YT AMP/raw/yt_*.txt` | Verbatim transcripts, newest first (when present) | The only source for receipts. Never invent a line. |
+| `reference/YT AMP/raw/comments-*.json`, `COMMENTS-SUMMARY.md` | The room quoting a bit back | Signal, not proof. |
+| `reference/SUPER SEO/TONIGHT - ... TOPIC PAD.txt` | The show pad | Input to TODAY, never canon. Newest rev wins. |
+| `reference/SUPER SEO/* - SEO LOCKED.txt` | Titles, descriptions, hashtags | Metadata desk. Never lift into an idea page. |
 
 Two boundaries: a pad revision changes TODAY, never the register; validation comes from Drew, not a pad. SEO files are receipts for what shipped, not idea sources.
 
@@ -59,22 +59,22 @@ is scheduled; do not create or restore a schedule.
 
 A re-fire is a SECOND RUN, not a fresh card: append a `SECOND RUN — <time> EST`
 section, add a new ledger line, use different levers, never overwrite. The
-legacy hub `(old)idea-desk` is a frozen snapshot, never a live source; check its
-`LEDGER.md` only for the 11/19 dedup row.
+11/19 rows are already in `LEDGER.md` and `projects/validated-plays.md`; there
+is no separate legacy hub ledger in this repository.
 
 ## THE UPDATE FLOW
 
-1. **Load context, read-only.** Run `date`. Read `TODAY.md`, `index.md`, `LEDGER.md`, the two newest cards, every `projects/*.md`, and this file. Don't work from memory.
+1. **Load context, read-only.** Check a live clock (the app's date or timeanddate.com). Read `TODAY.md`, `index.md`, `LEDGER.md`, the two newest cards, every `projects/*.md`, and this file. Don't work from memory.
 2. **Daily card.** Create `YYYY-MM-DD.md` for today, or append. Format: THE READ, **2 LEVERS MAX** (each Receipt / Why / Do / Energy / Cost; culture-led levers lead with `Evidence:` or `Source:` plus URL, date, and checked date instead of a VOD Receipt), 1 BET, 1 KILL, 1 QUESTION. Cards through 2026-11-18 use the legacy 5-play/4-field format; both parse. Every VOD idea needs a verbatim receipt. Two runs in a day = append `SECOND RUN — <time> EST`, never a second date file.
 3. **LEDGER.** Append one line per run. The 14-day dedup depends on it. Never edit old rows.
 4. **Project folders.** Touch only on a concrete change with a receipt. Mark unresolved OPEN. ONE-TIME entries stay in their own section.
 5. **TODAY + landing.** Rewrite `TODAY.md` from the newest card and register — PLAYS FOR TODAY, PLAN FOR TODAY. Never surface ONE-TIME as a recommendation. Update `index.md` only if counts changed. If inputs are stale, fix the date line, mark the pad stale, don't invent freshness.
-6. **Regenerate and verify.** From this folder: `python build/build_portal.py`. Open `index.html` in a real browser, check card/project counts with `js()`, confirm the newest cards render with real titles. A parse failure is a real format break, not noise.
-7. **Report and commit.** List files touched. Commit **scoped** (`git add` only what you changed) — `git -c user.name="Idea Desk" -c user.email="idea-desk@local" commit -m "..."`. Local only, no push, never sweep unrelated files.
+6. **Regenerate and verify.** From this folder: `python build/build_portal.py`. Open `index.html` in a real browser, check card/project counts with `js()`, confirm the newest cards render with real titles. A parse failure is a real format break, not noise. On GitHub, `.github/workflows/pages.yml` also rebuilds and deploys the portal on push; the local build remains the source of truth.
+7. **Report and commit.** List files touched. Commit **scoped** (`git add` only what you changed) — `git -c user.name="Idea Desk" -c user.email="idea-desk@local" commit -m "..."`, then push to `origin/main` per `PUBLISH-RULE-2026-12.md`. Never sweep unrelated files.
 
 ## VERIFY THE PATHS AFTER EVERY BUILD
 
-Paths must stay put or the portal build breaks. Daily cards write to `YYYY-MM-DD.md` and append `LEDGER.md`. Legacy cards `2026-11-17.md` / `2026-11-18.md` and the old rows of `LEDGER.md` stay byte-identical; only new rows are appended. Check with `sha256sum` when auditing. Do not move these paths.
+Paths must stay put or the portal build breaks. Daily cards write to `YYYY-MM-DD.md` and append `LEDGER.md`. Legacy cards `2026-11-17.md` / `2026-11-18.md` and the old rows of `LEDGER.md` stay byte-identical; only new rows are appended. Check with `git diff` (or `sha256sum` where available) when auditing. Do not move these paths.
 
 ## NAVIGATION CONTRACT
 

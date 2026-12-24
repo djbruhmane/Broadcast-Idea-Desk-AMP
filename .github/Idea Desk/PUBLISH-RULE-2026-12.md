@@ -29,3 +29,7 @@
 - A new day still gets a new card (`YYYY-MM-DD.md`); a missed day still gets its own row in the catch-up file. A new standing rule still goes in its own new file, like this one.
 
 **Note for this session:** the desk also pushed five existing edits that were already in the working tree under `.github/SEO amper/` (AGENTS, CHANGELOG, MASTER-TEMPLATE, MASTER-TEMPLATE-BARE, README) in the same commit — they were in the tree and the rule is to push what is in the tree. If any of those were not meant to go, say so and they can be reverted.
+
+## Exception — targeted audit runs (2026-12-24)
+
+When Drew explicitly asks for a targeted audit-and-upgrade pass, the desk may edit existing prompt/config files in place when they are broken, ambiguous, missing, or dead. Every edit is named in the audit report. New runs still default to new files; this exception does not reopen live-surface edits, the append-only ledger, or history rewrites.

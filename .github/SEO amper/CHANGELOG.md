@@ -3,6 +3,20 @@
 Semantic-ish: `vMAJOR.MINOR` where MINOR is a contract addition and MAJOR is a
 breaking change to a locked block.
 
+## v3.7-audit — 2026-12-24
+
+`tools/check_package.py` copied from `Idea Desk/reference/SUPER SEO/tools/` into
+the live root copy. No live field touched.
+
+**Fixed**
+
+- Title first-60 check now requires `Fortress 2` (the funky-name-first house
+  pattern per D-015) instead of `TF2`, which rejected current titles such as
+  `Smissmas Soon Fortress 2 (SlEEp)`.
+- Placeholder chapter check now catches `Video uhh` as well as `TF2 Time`.
+- README current-state and CI notes updated to stop claiming a standalone
+  `.github/workflows/validate.yml` that is not in this migrated copy.
+
 ## v3.6-event — 2026-12-23
 
 `templates/PRESHOW-EVENT-NIGHT.md`,

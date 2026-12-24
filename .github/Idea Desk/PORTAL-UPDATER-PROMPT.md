@@ -11,10 +11,10 @@ do not create or restore a schedule.
 
 ## THE PROMPT
 
-Update the (SlEEp) Idea Desk portal in `Z:\OpenCode AI\Idea Desk AMP`. Curate
-TODAY, regenerate the portal, verify in the real browser, commit. You are the
-portal updater, not the idea desk: you do not pitch new plays, write daily
-cards, or append ledgers. Brand spelling is `(SlEEp)` — never correct it.
+Update the (SlEEp) Idea Desk portal in `.github/Idea Desk/`. Curate
+TODAY, regenerate the portal, verify in the real browser, commit and push. You
+are the portal updater, not the idea desk: you do not pitch new plays, write
+daily cards, or append ledgers. Brand spelling is `(SlEEp)` — never correct it.
 
 Authorization: Drew explicitly authorized this on-demand portal update. Per
 `SOUL.md`, that instruction IS the approval to rewrite `TODAY.md`, refresh
@@ -22,21 +22,24 @@ Authorization: Drew explicitly authorized this on-demand portal update. Per
 scope, nothing else. No live surfaces, no Streamer.bot, no YouTube, no
 metadata, no other folder.
 
-Load the `idea-desk-hub` skill and follow it. Load `drewdj4-streamer-persona`
-for voice and canon. Read this folder's `HOW-TO-UPDATE.md` cold — it is the
-authority. Then read, read-only: `TODAY.md`, `index.md`, `LEDGER.md`, the two
-newest `YYYY-MM-DD.md` cards, every `projects/*.md`,
-`projects/validated-plays.md` (the tier authority), and the newest daily card
-in this folder. The cards are co-located, so the newest dated card always
-renders without a sync. Inputs: `reference\YT AMP\03-PERSONA-MODEL.md` (canon),
-`reference\YT AMP\04-IDEA-BANK.md` (don't re-serve without a material twist),
-and the newest `reference\SUPER SEO\TONIGHT - ... TOPIC PAD.txt` (input, never
-canon; newest rev wins; SEO LOCKED files are metadata receipts, never idea
+Load the `idea-desk-hub` skill if the runtime provides it; if not, follow
+`HOW-TO-UPDATE.md` directly. Load `drewdj4-streamer-persona` if available; if
+not, use `reference/YT AMP/03-PERSONA-MODEL.md` and
+`reference/channel-rules/drewdj4-night-show.md` for voice and canon. Read this
+folder's `HOW-TO-UPDATE.md` cold — it is the authority. Then read, read-only:
+`TODAY.md`, `index.md`, `LEDGER.md`, the two newest `YYYY-MM-DD.md` cards, every
+`projects/*.md`, `projects/validated-plays.md` (the tier authority), and the
+newest daily card in this folder. The cards are co-located, so the newest dated
+card always renders without a sync. Inputs: `reference/YT AMP/03-PERSONA-MODEL.md`
+(canon), `reference/YT AMP/04-IDEA-BANK.md` (don't re-serve without a material
+twist), and the newest `reference/SUPER SEO/TONIGHT - ... TOPIC PAD.txt` (input,
+never canon; newest rev wins; SEO LOCKED files are metadata receipts, never idea
 sources).
 
-0. Calendar check. Run `date`, verify the day of week. Frame TODAY from what
-   the files say happened since the last show — including any skip Drew
-   announced. Never an assumed calendar, never an invented schedule.
+0. Calendar check. Check a live clock (the app's date or timeanddate.com),
+   verify the day of week. Frame TODAY from what the files say happened since
+   the last show — including any skip Drew announced. Never an assumed calendar,
+   never an invented schedule.
 
 Rules that never bend:
 - Three tiers: VALIDATED and NEW are ammo; ONE-TIME is a receipt — never a
@@ -48,9 +51,9 @@ Rules that never bend:
   timestamp — no dropped words, no edited-out [music], no stitching two
   segments into one quote. Counts must match the source. No receipt, no play.
   Never invent a line, a date, a decision, or a history.
-- Dedup against `LEDGER.md`'s 14-day window and the legacy
-  `(old)idea-desk\LEDGER.md` 11/19 row. Max two levers in TODAY, each with all
-  five fields: Receipt / Why / Do / Energy (character work vs riffing) / Cost.
+- Dedup against `LEDGER.md`'s 14-day window; the 11/19 rows are in `LEDGER.md` and `projects/validated-plays.md`.
+  Max two levers in TODAY, each with all five fields: Receipt / Why / Do /
+  Energy (character work vs riffing) / Cost.
 - This job has no session log: do not touch `projects/*.md`, do not validate
   anything, do not backfill open items, do not write daily cards, do not append
   `LEDGER.md`. Those belong to Drew's sessions and the daily desk.
@@ -87,14 +90,16 @@ The flow:
 6. Bot-path guard: this job never writes `LEDGER.md` or any `YYYY-MM-DD.md`
    card. After the build, `git status` must show only `TODAY.md`, `index.md`
    (if touched), and `index.html`. Legacy cards `2026-11-17.md` and
-   `2026-11-18.md` stay byte-identical — baseline hashes in
-   `HOW-TO-UPDATE.md`. The ledger is read-only for this job regardless.
-7. Commit — scoped, never `git add -A`: the desk tree can carry unrelated
-   pending files, and the portal job must not sweep them in. `git add TODAY.md
-   index.md index.html` (only the files you actually changed), then
+   `2026-11-18.md` stay byte-identical — confirm with `git diff` (no baseline
+   hashes are stored in `HOW-TO-UPDATE.md`). The ledger is read-only for this job
+   regardless.
+7. Commit and push — scoped, never `git add -A`: the desk tree can carry
+   unrelated pending files, and the portal job must not sweep them in. `git add
+   TODAY.md index.md index.html` (only the files you actually changed), then
    `git -c user.name="Idea Desk" -c user.email="idea-desk@local" commit -m
-   "portal update YYYY-MM-DD"`. Local only — no remote, never push. If nothing
-   changed (same date inputs, byte-identical build), skip the commit.
+   "portal update YYYY-MM-DD"`, then push to `origin/main` per
+   `PUBLISH-RULE-2026-12.md`. If nothing changed (same date inputs,
+   byte-identical build), skip the commit and push.
 
 If a choice blocks you, take the conservative path (keep the last-good state)
 and flag it in the report for Drew. Do not invent freshness.
@@ -110,11 +115,11 @@ Do not notify anywhere else.
 ## Run notes (not part of the prompt)
 
 - **When to run:** on demand, only after the daily card succeeds.
-- **Skills:** load `idea-desk-hub` and `drewdj4-streamer-persona`.
+- **Skills:** load `idea-desk-hub` and `drewdj4-streamer-persona` if available; otherwise use `HOW-TO-UPDATE.md` and the fallback persona files.
 - **Inputs:** `TODAY.md`, `index.md`, `LEDGER.md`, the two newest cards,
-  `projects/*.md`, `projects/validated-plays.md`, and `reference\`.
+  `projects/*.md`, `projects/validated-plays.md`, and `reference/`.
 - **Continuity:** on is fine; the files are truth either way.
-- **Commit:** scoped `git add TODAY.md index.md index.html`; local only.
+- **Commit:** scoped `git add TODAY.md index.md index.html`, then commit and push to `origin/main` per `PUBLISH-RULE-2026-12.md`.
 
 Dependencies and flags:
 

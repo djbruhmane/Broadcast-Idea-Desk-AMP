@@ -1,3 +1,8 @@
+# MEMORY
+
+> **GitHub edition (2026-12-24):** the active repo is on GitHub; the Codex runtime has no shell/`date` — use a live clock. The Windows/Z: notes below are historical local-machine facts. The thumbnail generator now lives at `../SOUL AMP/THUMBNAIL AMP-v2/`; `PROJECTS/DREWDJ4-SHOW-THUMBNAILS` is the old local path.
+
+§
 Machine: Windows 10 (19045), user CowMan64, 32GB, RTX 3060 Ti. Z: SAM 4TB ~1.2TB free; C: tight. C: audit workflow: Z:\HERMES\PROJECTS\C-Drive-Audit\.
 §
 Ollama: prefer GGUF-embedded chat template; OLLAMA_GO_TEMPLATE=1 forces Go syntax ({{ .Messages }}); raw Jinja2 fails ('function "content" not defined').

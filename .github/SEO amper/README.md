@@ -86,9 +86,7 @@ Prioritized by usefulness per hour. Items 1–7 and 11–12 are scaffolded here;
    test, the one focal element, and the four-word cap.
 10. **A CSV snapshot per month** — `data/snapshots/YYYY-MM.csv`. Metrics move;
     keep the month-end numbers so trend claims have a source.
-11. **CI that enforces the contract** — `.github/workflows/validate.yml` runs
-    `check_package.py` on changed JSON and rejects the banned brand tokens in
-    `proposals/` and `data/`. (Included; extend it with a CSV schema check.)
+11. **CI that enforces the contract** — the standalone `.github/workflows/validate.yml` named in the original repo is **not present** in this migrated copy. Run `python tools/check_package.py` locally, or wire the checker into the root `.github/workflows/`. Extend it with a CSV schema check if it earns its keep.
 12. **A `CHANGELOG.md`** — template versions (`v3.1`, `v3.2`) with the failure
     each change prevents.
 
@@ -124,25 +122,30 @@ ships 12 hashtags and the 20/24-tag base; expand in its §6c.
 
 ---
 
-## Current state (seeded 2026-12-01)
+## Current state (latest entry 2026-12-23)
 
-- **2026-12-02:** live/pre-show base added — `MASTER-TEMPLATE-LIVE.md` and
-  `data/package-live.example.json`. No live field touched.
-- Newest package in this workspace: **`gnWxCcnOI-4` — 2026-11-30**, status
-  **REVIEW + PROPOSAL ONLY** (`proposals/2026-12-01-gnWxCcnOI-4.md`). Live
-  metadata already carries a 79-char title with a `*VOD FIXED*` suffix, a
-  4-chapter block with a placeholder label (`TF2 Time`), 15/15 hashtags, and a
-  hidden-tag bank that still holds 6 Silver Pines ghosts and the `Smissmiss`
-  typo. Title/description/tag edits proposed; none applied.
-- Prior package: **`i-cLHOfiWmI` — 2026-11-18**, status **PROPOSAL ONLY**,
-  30-char title, raw save-menu thumbnail, 3 ghost tags.
-- Last applied batch: **2026-11-14**, six VODs, verified live.
-- Gold standard: **`6puu22mg3FQ`** — 91-char title, 1,446-char description,
-  15 hashtags, 6 chapters, 37 tags / 446 raw.
-- Channel bottleneck: **CTR 1.6%** on 55.9K impressions / 28 days. Metadata
-  fixes impressions; the thumbnail fixes the click.
-- Open doctrine conflict: **15-hashtag house lock vs SOUL v3's 3–5**. See
-  `docs/DECISIONS.md` D-004. Pick one and write it down.
+- **2026-12-23:** v3.6-event — `templates/PRESHOW-EVENT-NIGHT.md` and
+  `proposals/2026-12-23-live-setup-rustmas.md` (Rustmas on Rust live setup;
+  not applied). No live field touched.
+- **2026-12-01 seed:** newest VOD package in this workspace was then
+  **`gnWxCcnOI-4` — 2026-11-30**, status **REVIEW + PROPOSAL ONLY**
+  (`proposals/2026-12-01-gnWxCcnOI-4.md`; not present in this migrated copy).
+  Live metadata already carried a 79-char title with a `*VOD FIXED*` suffix,
+  a 4-chapter block with a
+  placeholder label (`TF2 Time`), 15/15 hashtags, and a hidden-tag bank that
+  still held 6 Silver Pines ghosts and the `Smissmiss` typo. Title/description/tag
+  edits proposed; none applied.
+- **2026-12-01 seed:** prior package was **`i-cLHOfiWmI` — 2026-11-18**,
+  status **PROPOSAL ONLY**, 30-char title, raw save-menu thumbnail, 3 ghost tags.
+- **2026-12-01 seed:** last applied batch was **2026-11-14**, six VODs, verified live.
+- **2026-12-01 seed:** gold standard **`6puu22mg3FQ`** — 91-char title,
+  1,446-char description, 15 hashtags, 6 chapters, 37 tags / 446 raw.
+- **2026-12-01 seed:** channel bottleneck **CTR 1.6%** on 55.9K impressions / 28 days.
+  Metadata fixes impressions; the thumbnail fixes the click.
+- **2026-12-01 seed:** open doctrine conflict **15-hashtag house lock vs SOUL v3's
+  3–5**. See `docs/DECISIONS.md` D-004. Pick one and write it down.
+- `data/vods.csv` is seeded through **2026-12-10**; uploads after that date are not
+  yet in the CSV.
 
 ---
 
@@ -180,8 +183,8 @@ git push -u origin main
 ├─ CHANGELOG.md
 ├─ .gitignore
 ├─ .gitattributes
-├─ .github/
-│  └─ workflows/validate.yml
+├─ .github/                  (not present in this migrated copy)
+│  └─ workflows/validate.yml (standalone CI; use root workflows)
 ├─ docs/
 │  ├─ DECISIONS.md
 │  └─ KEYWORDS.md          (seed; add dated clusters)

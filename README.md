@@ -2,7 +2,7 @@
 
 This repository holds two connected working systems for **(SlEEp) Night Show** / `drewdj4`. Both were migrated here from a local machine; both are live working documents, not archives.
 
-**`.github/` is a container here, not GitHub configuration.** Only `.github/workflows/blank.yml` is real GitHub configuration. Everything else under it is content. That is unusual and is deliberate: the paths are preserved from the migration, and moving them would break internal path references throughout both systems.
+**`.github/` is a container here, not GitHub configuration.** Only `.github/workflows/blank.yml` and `.github/workflows/pages.yml` are real GitHub configuration. Everything else under it is content. That is unusual and is deliberate: the paths are preserved from the migration, and moving them would break internal path references throughout both systems.
 
 ---
 
@@ -35,7 +35,7 @@ Its one rule: **applied truth beats any file.** A `PROPOSAL` or `LOCKED` header 
 
 They are the same show seen from two ends. The desk decides what happens on air; the packaging system decides how the recording of it is found and clicked. They share one persona canon, one brand spelling `(SlEEp)`, one set of links, and one hard rule against invented facts.
 
-**They should read each other and currently do not.** `SEO amper/data/vods.csv` knows which uploads exist and whether they have captions; the desk needs exactly that fact at the start of every run and instead has been inferring it. `Idea Desk/projects/validated-plays.md` knows which bits are already burned; packaging needs that before it writes a hook. The one-line fix is proposed in `Idea Desk/AUDIT-2026-12-16.md` §8.
+**They should read each other and currently do not.** `SEO amper/data/vods.csv` knows which uploads exist and whether they have captions; the desk needs exactly that fact at the start of every run and instead has been inferring it. `Idea Desk/projects/validated-plays.md` knows which bits are already burned; packaging needs that before it writes a hook. The one-line fix is proposed in `Idea Desk/AUDIT-2026-12-16.md` §8 and is still open as of `Idea Desk/AUDIT-2026-12-24.md`.
 
 ---
 
@@ -43,7 +43,8 @@ They are the same show seen from two ends. The desk decides what happens on air;
 
 ```
 .github/
-├─ workflows/blank.yml        Real GitHub config. Runs echo; validates nothing.
+├─ workflows/blank.yml        Placeholder CI. Runs echo; validates nothing.
+├─ workflows/pages.yml        Rebuilds and deploys the Idea Desk portal on push.
 ├─ Idea Desk/                 Content project A — the ammunition desk
 │  ├─ Tier 1:   AGENTS.md, SOUL.md, MEMORY.md, USER.md
 │  ├─ Runbooks: DAILY-DESK-PROMPT.md, PORTAL-UPDATER-PROMPT.md,
@@ -61,21 +62,24 @@ They are the same show seen from two ends. The desk decides what happens on air;
    ├─ docs/       DECISIONS.md, KEYWORDS.md
    ├─ ledger/     MEMORY.md, PLAYBOOK.md, REJECTED.md
    ├─ audits/     INDEX.md + frames/
+   ├─ tools/      check_package.py (copied from the reference archive 2026-12-24)
+   ├─ proposals/  2026-12-23-live-setup-rustmas.md
    ├─ archive/, assets/thumbnails/, templates/REPORTS.md
    └─ *.txt       historical LOCKED / PROPOSAL / BACKLOG artifacts
 
-   NOT present in this copy, though its README.md names them:
-   tools/check_package.py and proposals/ (the reference copy under
-   Idea Desk/reference/SUPER SEO/ has tools/check_package.py).
+   The root copy now carries `proposals/` and `tools/check_package.py`
+   (the checker was copied from the reference archive on 2026-12-24).
+   The standalone `.github/workflows/validate.yml` named by its README is
+   not present; the only workflows are `blank.yml` and `pages.yml`.
 ```
 
-**Known gaps in the migrated copy** — the root `SEO amper/README.md` describes a layout the repository does not fully hold:
+**Known gaps in the migrated copy:**
 
-- `SEO amper/tools/check_package.py` is named by that README but **not present** at the root copy (it exists only under `Idea Desk/reference/SUPER SEO/tools/`).
-- `SEO amper/proposals/` is named by that README but **not present** at the root copy.
-- `.github/workflows/validate.yml` is described as "Included" in that README; the only workflow here is `.github/workflows/blank.yml`.
+- `SEO amper/tools/check_package.py` is now present at the root copy; the reference copy under `Idea Desk/reference/SUPER SEO/tools/` remains the historical source.
+- `SEO amper/proposals/` is present and carries the 2026-12-23 Rustmas live-setup proposal.
+- `.github/workflows/validate.yml` is not present in this migrated copy; the root repository's only workflows are `.github/workflows/blank.yml` and `.github/workflows/pages.yml`. The SEO README now says so.
 
-These are documented here rather than patched, because this session adds files only and does not edit existing ones. Details in `Idea Desk/AUDIT-2026-12-16.md`.
+Details in `Idea Desk/AUDIT-2026-12-24.md`.
 
 ---
 
@@ -101,7 +105,7 @@ These are documented here rather than patched, because this session adds files o
 | See what happened and what it did | `SEO amper/data/vods.csv` |
 | Know which bits are already burned | `Idea Desk/projects/validated-plays.md` |
 | Get captions out of YouTube | `Idea Desk/RUNBOOK-2026-12.md` |
-| Read the current state of the repository | `Idea Desk/AUDIT-2026-12-16.md` |
+| Read the current state of the repository | `Idea Desk/AUDIT-2026-12-24.md` |
 | Read the 2026-12-16 full briefing | `Idea Desk/2026-12-16-BRIEFING.md` |
 | Know how the MD relates to `index.html` and GitHub Pages | `Idea Desk/PAGES-SETUP-2026-12.md` |
 | Plan festive, winter-season content | `Idea Desk/FESTIVE-LINEUP-2026-12.md` |

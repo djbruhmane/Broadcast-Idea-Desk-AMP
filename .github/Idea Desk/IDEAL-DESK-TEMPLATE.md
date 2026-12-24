@@ -113,7 +113,7 @@ A run produces two different kinds of improvement, and mixing them is why some c
 | **On-air** — a thing to try while streaming | The card, as a lever | Can it be done tonight, by him, with no new asset? |
 | **Off-air** — packaging, structure, reach, repository | The briefing, or a standing document | Does it need an edit, an upload, a decision or a file? |
 
-Discoverability and growth work does not go in a card. It goes in `SHOW-GROWTH-2026-12.md` or a successor, and the card at most points at it. `SOUL.md` line 125 bars "SEO-speak, content strategy, engagement, metrics theater" from the desk's output, and this split is how that rule is honoured without losing the work.
+Discoverability and growth work does not go in a card. It goes in `SHOW-GROWTH-2026-12.md` or a successor, and the card at most points at it. `SOUL.md` bars "SEO-speak, content strategy, engagement, metrics theater" from the desk's output, and this split is how that rule is honoured without losing the work.
 
 ---
 
