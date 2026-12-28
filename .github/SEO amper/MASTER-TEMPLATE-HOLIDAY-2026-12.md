@@ -150,7 +150,8 @@ https://djbruhmane.github.io/
 - **150-character snippet:** `visible hook = 150 − title_chars − 2`. Keep the
   first sentence short so the games land inside it:
   `{{GAME 1}}, {{GAME 2}} and {{GAME 3}} on the holiday late shift.` A 77-char
-  title leaves 71 chars — enough for that sentence, not for two.
+  title leaves 71 chars — count it; if the game names run long, shorten the
+  title or the sentence, never move the title out of line 1.
 - **Past tense for the night, present for the season frame.** No "welcome back",
   no "in this video", no "we're live", no `This stream never happened`.
 - **Real route only.** Games in the order they played. No game that did not
@@ -305,9 +306,10 @@ There is no third state. A change with no outcome read was decoration.
 
 ---
 
-## 10. Worked fill — 2026-12-14 `SHkPUE_z1Og` (already shipped; shape only)
+## 10. Worked fill — 2026-12-14 `SHkPUE_z1Og` (shape only; not applied)
 
-Not a live edit. Shows how the base trims to one real holiday night.
+Built as a proposal on 2026-12-15 from the live page. Shows how the base trims
+to one real holiday night. Not a live edit.
 
 **Title (77):**
 
@@ -315,7 +317,8 @@ Not a live edit. Shows how the base trims to one real holiday night.
 Game Alone Fortress 2 (SlEEp): TF2 Smissmas, Cheese Rolling & Probably Stolen
 ```
 
-**Hook (first sentence 67 chars, fits the 71 visible after the title):**
+**Hook (the 71 visible chars after the title carry the season, the game and the
+first yap):**
 
 ```text
 TF2 Smissmas opens the night, then the Yap before the Gap, a full Yapathon, Cheese Rolling down the hill with the Monster™LLC, and a winter Steam showcase. Probably Stolen week 7 closes the shop with The Butcher lurking on rent day — day 49, rent due today. Nine hours and twenty minutes of holiday chaos.
