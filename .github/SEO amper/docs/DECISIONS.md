@@ -29,6 +29,7 @@ files.
 | D-014 | **Live copy is present tense; the VOD copy is past tense.** `This stream never happened` is a punchline, not a live disclaimer. | 2026-12-02 live setup pasted the Nov 18 VOD hook, including the line, into a live page. | A live viewer reads a replay hook and a line that says the stream is fake. |
 | D-015 | **Title order is funky-name first:** `<funky name> Fortress 2 (SlEEp): <games/hook>`. The `TF2`-first order in `CANON.md` §4 is stale. | Drew, 2026-11-24 (`Hermes/profiles/seo-manager/memories/MEMORY.md:23`; `channel-rules/BASE-TEMPLATE-v7.md:60-64`). Live `93H-FnDq9Fs` and `Uf95PUpwh08` titles. | The checker and packages rejecting every current house title, or retitling live VODs back to `TF2`-first. |
 | D-016 | **Preserve the live point-block asterisk form; do not normalize `*` ↔ `**`.** | `93H-FnDq9Fs` live description is single (`*Need...*`, `*TL;DR:*`); the 2026-12-02 draft was double. | A cosmetic normalization that touches a verbatim block and creates a false diff. |
+| D-017 | **The site link sits in the link block as `REDEEMER: https://djbruhmane.github.io/`** after `CHECK OUT MY TWITCH:`; no standalone site line below the point block on new pages. Older pages keep their form (D-016). | Drew, 2026-12-28; live `h7-1tqhgPMI` (12/22) and `RY12uTOYqtg` (12/27) descriptions. | Agents pasting the retired site line below the point block and splitting the fixed block. |
 
 **Supersession note (2026-12-03, appended — D-003 is not rewritten):** D-003
 (`Titles are TF2-first`) is reversed by D-015. The `6puu22mg3FQ` search ranks in

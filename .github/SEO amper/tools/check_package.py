@@ -129,7 +129,6 @@ def check_description(desc: str, title: str, hashtags: list[str], r: Report) -> 
     order = [
         "GOD BLESS",
         "AYO YO YO!",
-        "https://djbruhmane.github.io/",
         # Live fields ship both **TL;DR:** and *TL;DR:*; accept either.
         "TL;DR:",
         "#drewdj4",
@@ -140,6 +139,15 @@ def check_description(desc: str, title: str, hashtags: list[str], r: Report) -> 
         r.error(f"description block markers missing: {missing}")
     elif positions != sorted(positions):
         r.error("description block order is wrong (must be links -> points -> site -> TL;DR -> hashtags)")
+    # 2026-12-28 (D-017): new pages carry the site as REDEEMER: in the link
+    # block (before AYO YO YO!); older pages carry it after the point block.
+    site = desc.find("https://djbruhmane.github.io/")
+    gb = desc.find("GOD BLESS")
+    tldr = desc.find("TL;DR:")
+    if site < 0 or gb < 0 or tldr < 0 or not (gb < site < tldr):
+        r.error("site URL must sit between GOD BLESS and TL;DR (REDEEMER: in the link block for new pages)")
+    elif site < desc.find("AYO YO YO!"):
+        r.note("site URL uses the REDEEMER link-block form (D-017)")
 
     tail = [ln.strip() for ln in lines if ln.strip()]
     if tail:

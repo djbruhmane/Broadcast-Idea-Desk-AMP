@@ -3,6 +3,29 @@
 Semantic-ish: `vMAJOR.MINOR` where MINOR is a contract addition and MAJOR is a
 breaking change to a locked block.
 
+## v3.9-redeemer — 2026-12-28
+
+`CANON.md` §3/§3a, `tools/check_package.py`, templates, `docs/DECISIONS.md`
+(D-017), `proposals/2026-12-28-RY12uTOYqtg.md`, `data/package-RY12uTOYqtg.json`.
+No live field touched.
+
+**Changed**
+
+- The site URL is now part of the GOD BLESS link block as
+  `REDEEMER: https://djbruhmane.github.io/` (after `CHECK OUT MY TWITCH:`), with
+  no standalone site line below the point block — the form live on 12/22 and
+  12/27. New pages use it; older pages keep their form (D-016).
+- `check_package.py` block-order check accepts the REDEEMER form and the old
+  site-below form (site URL must sit between GOD BLESS and TL;DR).
+- Templates (`MASTER-TEMPLATE*.md`, `templates/PRESHOW-EVENT-NIGHT.md`) carry
+  the new block.
+
+**Added**
+
+- `proposals/2026-12-28-RY12uTOYqtg.md` — Where the Snow VOD enhancement:
+  title A 81, description with hook + 6 chapters + REDEEMER block, 34 tags /
+  430 raw, Mode A 15 hashtags. Not applied.
+
 ## v3.8-holiday — 2026-12-24
 
 `MASTER-TEMPLATE-HOLIDAY-2026-12.md`. A holiday-season base template for VODs

@@ -52,11 +52,10 @@ https://djbruhmane.github.io/
 2. Hook                (2–4 sentences: games, what happened, persona voice)
 3. Chapters            (00:00 TUNE first, ascending, zero-padded)
 4. Optional next-stream / event line
-5. GOD BLESS + SUB / TIP / CHECK OUT MY TWITCH
+5. GOD BLESS + SUB / TIP / CHECK OUT MY TWITCH / REDEEMER
 6. Point-system block
-7. Site URL
-8. TL;DR
-9. Hashtag block       (last line, nothing after it)
+7. TL;DR
+8. Hashtag block       (last line, nothing after it)
 ```
 
 Links and the point block must **never** sit above the chapters. That was the
@@ -69,12 +68,9 @@ GOD BLESS
 SUB: https://www.youtube.com/channel/UCOO1k_PDmTEQT6TGnuIFuDA?sub_confirmation=1
 TIP: https://streamelements.com/drewdj45/tip
 CHECK OUT MY TWITCH: https://www.twitch.tv/drewdj4
-
+REDEEMER: https://djbruhmane.github.io/
 AYO YO YO! We got a Point System set up in chat for anyone to have fun with and interact with the stream. You gain a point every minute you watch as long as you are subbed, liked, and are engaging with the stream!!!
 **Need the full list in chat?** Type !Command or !C anytime.
-
-https://djbruhmane.github.io/
-
 **TL;DR:** Watch, chat, earn points, spend 'em on chaos, show control. Have fun with it, that's what we're here for. 🎉
 ```
 
