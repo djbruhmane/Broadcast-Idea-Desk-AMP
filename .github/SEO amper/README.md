@@ -36,6 +36,7 @@ Two corollaries, learned the hard way:
 | `MASTER-TEMPLATE.md` | The fill-in package builder for a new VOD | Start here every upload |
 | `MASTER-TEMPLATE-LIVE.md` | Pre-show/live builder: final title, category, present tense, no chapters until the stream ends | Use before Go Live; convert with `MASTER-TEMPLATE.md` after |
 | `MASTER-TEMPLATE-BARE.md` | Baseline VOD: fixed furniture and fill slots, 12 core hashtags, 20/24-tag base | Use when the VOD night is not written yet, then add only what happened |
+| `MASTER-TEMPLATE-HOLIDAY-2026-12.md` | Holiday-season base: 12 hashtags + 0–3 seats, maxed 37-tag / 432-raw bank, season line through Jan 7, 2027 | Use 2026-12-24 → 2027-01-07; retire to `MASTER-TEMPLATE-BARE.md` after |
 | `CANON.md` | Immutable brand assets, links, block order, verbatim furniture | Change only with Drew's named approval |
 | `docs/DECISIONS.md` | Settled calls + every known stale claim | Append; never silently rewrite history |
 | `templates/REPORTS.md` | Per-upload review, weekly audit, growth briefing, verify block | Output shapes, not suggestions |
@@ -110,6 +111,11 @@ Building a VOD and the night is not written yet? Start from
 `MASTER-TEMPLATE-BARE.md`: paste the fixed blocks and fill only the slots. It
 ships 12 hashtags and the 20/24-tag base; expand in its §6c.
 
+Holiday season (through 2027-01-07)? Start from
+`MASTER-TEMPLATE-HOLIDAY-2026-12.md`: the same fixed blocks, 12 hashtags ready
+for up to 3 night seats, and a maxed 37-tag / 432-raw bank you trim to the
+night.
+
 1. Copy `MASTER-TEMPLATE.md` → `proposals/YYYY-MM-DD-<video-id>.md`.
 2. Fill **Inputs** first: games actually played, length, publish date, caption
    count, thumbnail state. No guesses.
@@ -122,8 +128,11 @@ ships 12 hashtags and the 20/24-tag base; expand in its §6c.
 
 ---
 
-## Current state (latest entry 2026-12-23)
+## Current state (latest entry 2026-12-24)
 
+- **2026-12-24:** v3.8-holiday — `MASTER-TEMPLATE-HOLIDAY-2026-12.md`, the
+  holiday-season base (12 hashtags + 0–3 seats, 37-tag / 432-raw bank, season
+  line through Jan 7, 2027). No live field touched.
 - **2026-12-23:** v3.6-event — `templates/PRESHOW-EVENT-NIGHT.md` and
   `proposals/2026-12-23-live-setup-rustmas.md` (Rustmas on Rust live setup;
   not applied). No live field touched.
@@ -179,6 +188,7 @@ git push -u origin main
 ├─ MASTER-TEMPLATE.md
 ├─ MASTER-TEMPLATE-LIVE.md
 ├─ MASTER-TEMPLATE-BARE.md
+├─ MASTER-TEMPLATE-HOLIDAY-2026-12.md
 ├─ CANON.md
 ├─ CHANGELOG.md
 ├─ .gitignore

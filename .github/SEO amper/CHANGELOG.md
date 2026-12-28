@@ -3,6 +3,41 @@
 Semantic-ish: `vMAJOR.MINOR` where MINOR is a contract addition and MAJOR is a
 breaking change to a locked block.
 
+## v3.8-holiday — 2026-12-24
+
+`MASTER-TEMPLATE-HOLIDAY-2026-12.md`. A holiday-season base template for VODs
+from 2026-12-24 through 2027-01-07 (last Smissmas / Rustmas night). No live
+field touched.
+
+**Added**
+
+- Holiday base: title formula fixed with a holiday night-name frame; a
+  season-voiced description frame in CANON §3 order with a date-bound `🎄`
+  line; **12 core hashtags** in the description ready for 0–3 night seats; a
+  maxed **37-tag / 432-raw** holiday bank (20 show + 4 TF2 spine + 4 Smissmas
+  + 9 rotation seats) with a verified swap bench and per-night trim rule.
+- Worked fill from `SHkPUE_z1Og` (12/14): the bank trimmed 37 → 34 tags for the
+  night.
+
+**Changed**
+
+- `README.md` map, seven-step path, current state, and folder tree point to the
+  holiday template.
+
+**Prevents**
+
+- Rebuilding the tag field from a 20-tag skeleton every night during the season.
+- Shipping fewer than 12 hashtags or more than 15.
+- Keeping Smissmas tags, the `#Smissmas` seat, or the `🎄` line past Jan 7.
+- Copying a rotation seat (`rustmas`, `cheese rolling`, `tf2 classic`) onto a
+  night it did not air.
+
+**Open, not decided here**
+
+- Hashtag count: Mode A 15 or Mode B 3–5 — D-004 / O-001 (this template follows
+  the 12-hashtag Mode A base).
+- `CANON.md` §4 still prints the retired TF2-first title order.
+
 ## v3.7-audit — 2026-12-24
 
 `tools/check_package.py` copied from `Idea Desk/reference/SUPER SEO/tools/` into
