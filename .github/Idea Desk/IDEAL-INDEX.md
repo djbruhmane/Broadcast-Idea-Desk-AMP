@@ -1,6 +1,6 @@
 # IDEAL INDEX — the long-running threads
 
-**Updated 2026-12-29** · [Stream Stuffz notebook](ideals/stream-stuffz.md) · [TFT talk show](TFT-TALK-SHOW-BLUEPRINT-2026-12-24.md) · [Festive lineup](FESTIVE-LINEUP-2026-12.md)
+**Updated 2026-12-29** · [Stream Stuffz notebook](ideals/stream-stuffz.md) · [Teamfight Tactics blueprint — separate from Tit for Tat](TFT-TALK-SHOW-BLUEPRINT-2026-12-24.md) · [Festive lineup](FESTIVE-LINEUP-2026-12.md)
 
 ## The index
 
@@ -8,8 +8,9 @@
 |---|---|---|---|---|
 | 1 | [Pibble / Dreamcore](ideals/pibble-dreamcore.md) | cooking | Dec 23 | [Winter Void, 63 min](ideals/2026-12-23-dreamcore-winter-void-session.md) — confirm credit before using it |
 | 2 | [Stream Stuffz — freestyle workshop](ideals/stream-stuffz.md) | cooking | Dec 29 | Pick one seed below and give it an exit before writing more setup |
+| 3 | [Tit for Tat — TF talk show](ideals/tit-for-tat.md) | cooking | Dec 29 | Try Mikey’s fit check before booking Discord callers |
 
-**Linked daily cards:** none yet for either thread. The notebook is Drew's writing, not a transcript or proof that a bit landed.
+**Linked daily cards:** none yet for these threads. The notebook is Drew's writing, not a transcript or proof that a bit landed.
 
 ## What are we crafting?
 
