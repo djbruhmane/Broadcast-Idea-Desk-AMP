@@ -9,6 +9,7 @@
 | 1 | [Pibble / Dreamcore](ideals/pibble-dreamcore.md) | cooking | Dec 23 | [Winter Void, 63 min](ideals/2026-12-23-dreamcore-winter-void-session.md) — confirm credit before using it |
 | 2 | [Stream Stuffz — freestyle workshop](ideals/stream-stuffz.md) | cooking | Dec 29 | Pick one seed below and give it an exit before writing more setup |
 | 3 | [Tit for Tat — TF talk show](ideals/tit-for-tat.md) | cooking | Dec 29 | Try Mikey’s fit check before booking Discord callers |
+| 4 | [Who gets to play Casual?](ideals/casual-stacks.md) | cooking | Drew’s TF2 brief | Tit for Tat: would you call it a bad match if your team won? |
 
 **Linked daily cards:** none yet for these threads. The notebook is Drew's writing, not a transcript or proof that a bit landed.
 
