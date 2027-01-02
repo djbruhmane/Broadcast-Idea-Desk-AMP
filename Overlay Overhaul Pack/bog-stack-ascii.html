@@ -399,7 +399,7 @@ const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 
 /* ---------------- master parameters ---------------- */
-const SPEED   = Bog.num('speed', 1, .05, 4);       // dilates ALL time
+const SPEED   = Bog.num('speed', 1, .05, 4) * (matchMedia('(prefers-reduced-motion: reduce)').matches ? .45 : 1); // calm, smooth drift
 const HORIZON = Bog.num('horizon', .52, .15, .95);
 const GLOW    = Bog.flag('glow', true);
 const TRANS   = Bog.has('transparent');
@@ -1806,12 +1806,14 @@ function buildTerminal() {
     }
     g.font=font;g.textBaseline='top';
     // Warm banks and cool reflections, typeset into the existing static plate.
-    const lantern=mix(AMBER,CHART,.43), pool=mix(ICE,'#538FCC',.64);
+    const lantern=mix(AMBER,CHART,.22), pool=mix(ICE,'#538FCC',.34);
     function put(x,y,text,c,a){
       if(c===CHART && Math.cos(x*.21)<0) c=lantern;
       else if(c===OLIVE && Math.sin(x*.17)>.25) c=AMBER;
       else if(y>bank && (text==='~'||text==='-')) c=pool;
       else if(text==='+' && y>=bank) c=CHART;
+      if(y>=bank && y>=rows-1 && Math.abs(x-mid)>cols*.12 && L_GRID && (x+y)%4===0){c=pool;a=Math.max(a,.38);}
+      if(y>=bank && text==='+' && Math.abs(x-mid)>cols*.12){c=lantern;a=Math.max(a,.5);}
       g.globalAlpha=a;g.fillStyle=c;g.fillText(text,x*dx,y*dy);
     }
     const pick=s=>s[Math.floor(rand()*s.length)];
