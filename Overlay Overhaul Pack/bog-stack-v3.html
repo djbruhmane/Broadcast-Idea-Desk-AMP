@@ -543,7 +543,8 @@ function buildGlass() {
     beam.addColorStop(p, d < .1 ? rgba(GREEN,.12) : d < .2 ? BONE : d < .4 ? ICE : rgba(GREEN,.18));
   }
   glass = null;
-  if (!L_GRID || !L_STING || ST_BLUNT || !r || ST_SIZE > .7) return;
+  // Keep the horizon gradient without generating a portrait surround.
+  return;
   const n = Math.max(2,Math.ceil(r*2.4*RATIO));
   glass = Bog.sprite(n,n,g => {
     g.translate(n/2,n/2); g.scale(n/600,n/600);
